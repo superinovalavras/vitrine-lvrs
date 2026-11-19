@@ -82,15 +82,18 @@ export const SECOES: Secao[] = [
     slug: "/conexoes",
     paginas: [
       {
-        titulo: "Vitrine VDI", slug: "/conexoes/vitrine-vdi", status: "novo",
-        resumo: "O jeito mais rápido e direto de achar oportunidades: tecnologias, pesquisas, pesquisadores e startups.",
+        // Fase 4 (19/11/2026, estrutura/fase-4.md): vitrine do Vale dos Ipes, no laranja dele.
+        titulo: "Vitrine VDI", slug: "/conexoes/vitrine-vdi", status: "pronto", cor: "#e66f11",
+        resumo: "O jeito mais rápido e direto de achar oportunidades: pesquisas, pesquisadores e startups.",
       },
       {
         titulo: "Cinturão", slug: "/conexoes/cinturao", status: "novo",
         resumo: "A força do agro em Lavras: como o setor funciona e como investir nele, da agricultura familiar aos grandes produtores e dos métodos tradicionais aos de base tecnológica.",
       },
       {
-        titulo: "Sandbox", slug: "/conexoes/sandbox", status: "parcial",
+        // Identidade do Sandbox Lavras (marcas/sandbox).
+        titulo: "Sandbox", slug: "/conexoes/sandbox", status: "pronto",
+        logo: "/marca/sandbox-branco.webp", cor: "#1b8fa8",
         resumo: "O investidor traz uma solução para Lavras e a testa com segurança.",
       },
     ],

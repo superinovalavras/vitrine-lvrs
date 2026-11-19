@@ -1,3 +1,4 @@
+import { useSearchParams } from "react-router-dom";
 import Pagina from "@/components/Pagina";
 import Contato from "@/components/invista/Contato";
 import { ATENDIMENTO } from "@/data/menu";
@@ -8,6 +9,8 @@ import { ATENDIMENTO } from "@/data/menu";
  * da Secretaria.
  */
 export default function Atendimento() {
+  // "Tenho interesse" da Vitrine VDI chega como ?interesse=Startup: Nome.
+  const interesse = useSearchParams()[0].get("interesse");
   return (
     <Pagina titulo={ATENDIMENTO.titulo}>
       <header className="ini-topo">
@@ -16,7 +19,7 @@ export default function Atendimento() {
           <h1>{ATENDIMENTO.titulo}</h1>
         </div>
       </header>
-      <Contato porta={null} />
+      <Contato porta={null} mensagem={interesse ? `Tenho interesse em: ${interesse}` : undefined} />
     </Pagina>
   );
 }

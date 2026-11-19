@@ -211,6 +211,8 @@
 [data-vertical="cidade"] { --accent: 183 100% 32%; --accent-foreground: 178 95% 8%; }
 /* Vale dos Ipes (fase 3): o laranja da marca (marcas/vale-dos-ipes/IDENTIDADE.md). */
 [data-vertical="vale"] { --accent: 26 86% 48%; --accent-foreground: 0 0% 100%; }
+/* Sandbox Lavras (fase 4): o ambar do logo (marcas/sandbox), com texto petroleo. */
+[data-vertical="sandbox"] { --accent: 41 100% 47%; --accent-foreground: 191 82% 20%; }
 
 /* Cantos concavos que fundem a aba ativa na regua, como aba de navegador. */
 .aba-flare-e, .aba-flare-d {

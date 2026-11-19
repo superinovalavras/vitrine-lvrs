@@ -5,7 +5,7 @@ import { comEnfase } from "@/i18n/enfase";
 import { t } from "@/i18n/translations";
 import { EMAIL_CONTATO, PORTAS, PORTAS_ORDEM, SECRETARIO, WHATSAPP, type Porta } from "@/data/invista";
 
-export default function Contato({ porta }: { porta: Porta | null }) {
+export default function Contato({ porta, mensagem }: { porta: Porta | null; mensagem?: string }) {
   const { lang, L } = useLanguage();
   const [setor, setSetor] = useState<string>(porta ?? "agro");
   useEffect(() => { if (porta) setSetor(porta); }, [porta]);
@@ -90,7 +90,7 @@ export default function Contato({ porta }: { porta: Porta | null }) {
             <label>{L("Fase do investimento", "Investment stage")}
               <select name="fase">{fases.map((f) => <option key={f}>{f}</option>)}</select>
             </label>
-            <label>{L("Mensagem", "Message")}<textarea name="mensagem" rows={3} /></label>
+            <label>{L("Mensagem", "Message")}<textarea name="mensagem" rows={3} defaultValue={mensagem} key={mensagem} /></label>
             <button className="lv-btn" type="submit">{L("Enviar", "Send")}</button>
             <span className="obs">
               {L("Abre o seu programa de e-mail com a mensagem pronta.", "Opens your e-mail app with the message ready.")}

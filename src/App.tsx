@@ -10,6 +10,8 @@ import Pacto from "./pages/Pacto";
 import Secao, { EmObra } from "./pages/Secao";
 import Atendimento from "./pages/Atendimento";
 import ValeDosIpes from "./pages/ValeDosIpes";
+import Sandbox from "./pages/Sandbox";
+import VitrineVdi, { ItemVitrine } from "./pages/VitrineVdi";
 import NotFound from "./pages/NotFound";
 import RolaAoTrocar from "@/components/RolaAoTrocar";
 import { ATENDIMENTO, NOTICIAS, REDIRECIONA, SECOES } from "@/data/menu";
@@ -24,6 +26,9 @@ const PRONTAS: Record<string, ReactNode> = {
   // O Pacto e o LVRS+ (fase 3): a pagina do Pacto, enxuta, mora aqui.
   "/ecossistema/lvrs": <Pacto />,
   "/ecossistema/vale-dos-ipes": <ValeDosIpes />,
+  // Fase 4 (estrutura/fase-4.md). O Cinturao espera o site proprio.
+  "/conexoes/vitrine-vdi": <VitrineVdi />,
+  "/conexoes/sandbox": <Sandbox />,
 };
 
 /** Endereco antigo -> novo, mantendo ?busca e #ancora. */
@@ -60,6 +65,7 @@ const App = () => (
                 <Route key={p.slug} path={p.slug} element={p.externo ? <SaiPara url={p.externo} /> : PRONTAS[p.slug] ?? <EmObra secao={s} pagina={p} />} />
               )),
             )}
+            <Route path="/conexoes/vitrine-vdi/:id" element={<ItemVitrine />} />
             <Route path={NOTICIAS.slug} element={<EmObra pagina={{ titulo: NOTICIAS.titulo }} />} />
             <Route path={ATENDIMENTO.slug} element={<Atendimento />} />
             {Object.entries(REDIRECIONA).map(([de, para]) => (
