@@ -59,10 +59,10 @@ export const SECOES: Secao[] = [
         logo: "/marca/vale-dos-ipes-branco.webp", cor: "#e66f11",
       },
       {
-        // O Pacto e o LVRS+: uma pagina so (politica publica).
+        // O Pacto e o LVRS+: uma pagina so (politica publica). Sem logo nem
+        // amarelo aqui: a marca LVRS+ so aparece na pagina dela (regra 9).
         titulo: "LVRS+", slug: "/ecossistema/lvrs", status: "pronto",
         resumo: "O Pacto Lavras pela Inovação: missões, macrodesafios, os 12 projetos e a governança.",
-        logo: "/marca/lvrs-pacto-branco.webp", cor: "#ffcd00",
       },
       {
         titulo: "Prêmio de Inovação", slug: "/ecossistema/premio", status: "pronto",

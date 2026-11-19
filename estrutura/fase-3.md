@@ -84,13 +84,13 @@ Base de código existente: a página do Pacto (`src/pages/Pacto.tsx`) e as lista
 - **Vale dos Ipês** (`src/pages/ValeDosIpes.tsx`, cor laranja da marca): o que é, linha do tempo, mapa e Sistema Municipal.
   - Linha do tempo: `src/data/milestones.ts` refeito a partir da apresentação FINAL (86 marcos, 1873–2040,
     6 categorias, 3 capítulos). As fotos antigas seguem nos marcos que batem; os marcos novos estão sem foto.
-  - Mapa: OpenStreetMap de Lavras + lista dos 18 ambientes de inovação da linha do tempo. **Sem pinos ainda.**
+  - Mapa: ver Pendente.
   - Cadastro no Sistema Municipal: botão desligado ("Em breve") até o link existir.
 - `Iniciativas.tsx` ficou fora das rotas: guarda os cards de Lab, Launch e Academia até eles ganharem lugar novo.
 
 ## Pendente
 
-- Pinos do mapa: falta o mapa pronto (link ou arquivo com endereços).
+- Mapa: feito com Leaflet (`MapaAtores.tsx`, dados em `src/data/mapaAtores.ts`), 5 locais com pino (campus, aproximado) e 3 atores sem endereço (IF Sul de Minas, Mansão Jardim, Rhizoma). Falta confirmar endereços e incluir empresas de base tecnológica.
 - Link do cadastro no Sistema Municipal.
 - Lugar novo para Lavras Lab, Launch e Academia.
 - Fotos dos marcos que ficaram sem imagem (a maioria de 2025 a 2040 e alguns marcos novos).

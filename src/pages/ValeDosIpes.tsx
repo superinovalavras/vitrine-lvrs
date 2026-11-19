@@ -1,26 +1,17 @@
 import { Link } from "react-router-dom";
 import Pagina from "@/components/Pagina";
 import MilestonesSection from "@/components/MilestonesSection";
-import { MARCOS } from "@/data/milestones";
+import MapaAtores from "@/components/MapaAtores";
 
 /**
  * /ecossistema/vale-dos-ipes — fase 3 (estrutura/fase-3.md), na identidade do
  * Vale dos Ipes (marcas/vale-dos-ipes/IDENTIDADE.md): laranja, roxo e verde.
  *
  * Blocos: o que e · linha do tempo · mapa dos atores · Sistema Municipal.
- * O mapa ainda nao tem pinos: os ambientes listados saem da linha do tempo
- * (categoria "Ambientes de inovacao") ate o mapa pronto entrar. Depois da
- * fase A, quem se cadastrar no Sistema Municipal pode ser escolhido no admin
- * para aparecer aqui (com consentimento LGPD).
+ * O mapa (MapaAtores) le src/data/mapaAtores.ts. Depois da fase A, quem se
+ * cadastrar no Sistema Municipal pode ser escolhido no admin para aparecer
+ * nele (com consentimento LGPD).
  */
-
-/** Ambientes de inovacao da linha do tempo, sem repetir nome. */
-const AMBIENTES = MARCOS.filter((m) => m.cat === "amb")
-  .map((m) => ({ ano: m.ano, nome: m.texto.pt.replace(/^(Inauguração|Fundação|Projeto) d[oa] /, "") }))
-  .filter((a, i, l) => l.findIndex((b) => b.nome === a.nome) === i);
-
-/** Lavras no OpenStreetMap (gratuito, sem chave). */
-const MAPA = "https://www.openstreetmap.org/export/embed.html?bbox=-45.045%2C-21.290%2C-44.950%2C-21.205&layer=mapnik";
 
 export default function ValeDosIpes() {
   return (
@@ -56,22 +47,9 @@ export default function ValeDosIpes() {
           <span className="lv-tag">Mapa</span>
           <h2 className="lv-h2">Onde a inovação acontece.</h2>
           <p className="lv-lead">
-            Incubadoras, hubs, agências e empresas de base tecnológica: os lugares do Vale dos Ipês na cidade.
+            Universidades, incubadoras, hubs, agências e centros de pesquisa: os lugares do Vale dos Ipês na cidade. Toque num local para ver quem funciona ali.
           </p>
-          <div className="vdi-mapa-grid">
-            <div className="vdi-mapa-moldura">
-              <iframe title="Mapa de Lavras" src={MAPA} loading="lazy" />
-            </div>
-            <ul className="vdi-lugares">
-              {AMBIENTES.map((a) => (
-                <li key={a.nome}>
-                  <span className="vdi-ponto" aria-hidden="true" />
-                  <span>{a.nome}</span>
-                  <small>{a.ano}</small>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <MapaAtores />
         </div>
       </section>
 
