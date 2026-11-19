@@ -158,11 +158,11 @@ export const translations = {
   footer: {
     vision: { pt: "Governo de Lavras — Visão 2040", en: "Governo de Lavras — Vision 2040" },
     links: {
-      pt: ["Linha do tempo", "Contexto", "Ecossistema", "Galeria", "Invista em Lavras", "Iniciativas", "Contato"],
-      en: ["Timeline", "Context", "Ecosystem", "Gallery", "Invest in Lavras", "Initiatives", "Contact"],
+      pt: ["O Pacto", "Visão e missões", "Os 12 projetos", "Governança", "Invista em Lavras", "Vale dos Ipês", "Contato"],
+      en: ["The Pact", "Vision and missions", "The 12 projects", "Governance", "Invest in Lavras", "Vale dos Ipês", "Contact"],
     },
-    // As quatro primeiras sao secoes desta pagina (/pacto); as outras, paginas do site.
-    hrefs: ["#milestones", "#context", "#ecosystem", "#gallery", "/", "/ecossistema/lvrs", "/#contato"],
+    // As quatro primeiras sao secoes desta pagina (/ecossistema/lvrs); as outras, paginas do site.
+    hrefs: ["#pacto", "#vision-2040", "#projetos", "#governanca", "/", "/ecossistema/vale-dos-ipes", "/#contato"],
   },
 } as const;
 

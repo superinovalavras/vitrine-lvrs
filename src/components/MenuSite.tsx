@@ -41,11 +41,17 @@ export default function MenuSite() {
                 {s.titulo} <span className="seta" aria-hidden="true">▾</span>
               </Link>
               <div className="eco-drop">
-                {s.paginas.map((p) => (
-                  <Link key={p.slug} to={p.slug} aria-current={p.slug === pathname ? "page" : undefined}>
-                    {p.titulo}
-                  </Link>
-                ))}
+                {s.paginas.map((p) =>
+                  p.externo ? (
+                    <a key={p.slug} href={p.externo} target="_blank" rel="noopener noreferrer">
+                      {p.titulo} <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    <Link key={p.slug} to={p.slug} aria-current={p.slug === pathname ? "page" : undefined}>
+                      {p.titulo}
+                    </Link>
+                  ),
+                )}
               </div>
             </li>
           ))}
@@ -68,9 +74,15 @@ export default function MenuSite() {
             {SECOES.map((s) => (
               <div key={s.id}>
                 <h5><Link to={s.slug}>{s.titulo}</Link></h5>
-                {s.paginas.map((p) => (
-                  <Link key={p.slug} to={p.slug}>{p.titulo}</Link>
-                ))}
+                {s.paginas.map((p) =>
+                  p.externo ? (
+                    <a key={p.slug} href={p.externo} target="_blank" rel="noopener noreferrer">
+                      {p.titulo} <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    <Link key={p.slug} to={p.slug}>{p.titulo}</Link>
+                  ),
+                )}
               </div>
             ))}
             <div>

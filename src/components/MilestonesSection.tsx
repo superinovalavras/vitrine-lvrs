@@ -2,22 +2,21 @@ import { t } from "@/i18n/translations";
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { ERAS, MARCOS } from "@/data/milestones";
-import { VERTICAIS, type VerticalId } from "@/data/verticais";
+import { CATEGORIAS, ERAS, MARCOS, type Categoria } from "@/data/milestones";
 
 /**
- * Linha do tempo 1873–2025, rolavel na horizontal.
+ * Linha do tempo do Vale dos Ipes, 1873–2040, rolavel na horizontal.
  *
  * Interacao propria desta secao (nao repete o fade-up das outras):
  * - um ano grande acompanha o marco que esta no centro da trilha;
  * - uma barra de progresso enche conforme se avanca no tempo;
  * - as eras funcionam como capitulos clicaveis;
- * - o filtro por frente acende so os marcos daquela vertical, na cor dela;
+ * - o filtro por categoria acende so os marcos dela, na cor dela;
+ * - os 3 capitulos (nome Vale dos Ipes, Pacto, SRI) ganham titulo em destaque;
  * - no desktop da para arrastar a trilha com o mouse.
  */
 
-const COR: Record<VerticalId, string> = Object.fromEntries(VERTICAIS.map((v) => [v.id, v.cor])) as Record<VerticalId, string>;
-const FRENTES: VerticalId[] = ["pacto", "agro", "food", "tech", "sri"];
+const COR = Object.fromEntries(CATEGORIAS.map((c) => [c.id, c.cor])) as Record<Categoria, string>;
 
 const eraDoAno = (ano: string) => {
   const n = parseInt(ano, 10);
@@ -30,7 +29,7 @@ export default function MilestonesSection() {
   const itens = useRef<(HTMLLIElement | null)[]>([]);
   const [ativo, setAtivo] = useState(0);
   const [progresso, setProgresso] = useState(0);
-  const [frente, setFrente] = useState<VerticalId | null>(null);
+  const [frente, setFrente] = useState<Categoria | null>(null);
   const arraste = useRef<{ x: number; scroll: number; moveu: boolean } | null>(null);
 
   // Descobre qual marco esta no centro da trilha. rAF para nao recalcular a
@@ -110,7 +109,7 @@ export default function MilestonesSection() {
               {L("Histórico que inspira, futuro que desafia.", "A history that inspires, a future that challenges.")}
             </h2>
             <p className="mt-4 max-w-lg text-[14.5px] font-light leading-relaxed text-white/65">
-              {L("Da Escola Agrícola ao Pacto pela Inovação: 150 anos de marcos que fizeram de Lavras um ecossistema.", "From the Agricultural School to the Innovation Pact: 150 years of milestones that made Lavras an ecosystem.")}
+              {L("De 1873 a 2040: os marcos que fizeram de Lavras um ecossistema, e os próximos passos.", "From 1873 to 2040: the milestones that made Lavras an ecosystem, and the next steps.")}
             </p>
           </div>
 
@@ -149,10 +148,10 @@ export default function MilestonesSection() {
           })}
         </div>
 
-        {/* Filtro por frente */}
+        {/* Filtro por categoria */}
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px]">
           <span className="uppercase tracking-[0.16em] text-white/45">{L("Acender", "Highlight")}</span>
-          {FRENTES.map((f) => (
+          {CATEGORIAS.map(({ id: f, rotulo }) => (
             <button
               key={f}
               type="button"
@@ -163,7 +162,7 @@ export default function MilestonesSection() {
               }`}
             >
               <span className="h-2.5 w-2.5 rounded-full" style={{ background: COR[f] }} />
-              {f}
+              {t(rotulo, lang)}
             </button>
           ))}
         </div>
@@ -187,7 +186,7 @@ export default function MilestonesSection() {
             {/* A linha do tempo propriamente dita, atras dos pontos */}
             <span aria-hidden="true" className="pointer-events-none absolute left-0 right-0 top-[139.5px] h-px bg-white/15" />
             {MARCOS.map((mm, i) => {
-              const apagado = frente !== null && mm.aba !== frente;
+              const apagado = frente !== null && mm.cat !== frente;
               const centro = i === ativo;
               const novoAno = i === 0 || MARCOS[i - 1].ano !== mm.ano;
               return (
@@ -202,7 +201,7 @@ export default function MilestonesSection() {
                     type="button"
                     onClick={() => irPara(i)}
                     className="flex h-[112px] items-center justify-center overflow-hidden rounded-2xl bg-white p-3 transition-shadow duration-300"
-                    style={{ boxShadow: centro ? `0 0 0 2px ${COR[mm.aba]}, 0 12px 40px -12px ${COR[mm.aba]}` : undefined }}
+                    style={{ boxShadow: centro ? `0 0 0 2px ${COR[mm.cat]}, 0 12px 40px -12px ${COR[mm.cat]}` : undefined }}
                     aria-label={`${mm.ano}: ${t(mm.texto, lang)}`}
                   >
                     {mm.img ? (
@@ -214,13 +213,16 @@ export default function MilestonesSection() {
                   <span className="relative my-3 flex h-4 items-center">
                     <span
                       className={`h-3.5 w-3.5 rounded-full ring-4 ring-[hsl(var(--chrome))] transition-transform duration-300 ${centro ? "scale-150" : ""}`}
-                      style={{ background: COR[mm.aba] }}
+                      style={{ background: COR[mm.cat] }}
                     />
                     {novoAno && (
                       <span className="ml-3 text-[13px] font-semibold tabular-nums text-white/80">{mm.ano}</span>
                     )}
                   </span>
 
+                  {mm.capitulo && (
+                    <span className="mb-1.5 block text-[15px] font-semibold leading-snug text-accent">{mm.capitulo.titulo}</span>
+                  )}
                   <p className={`text-[13.5px] leading-[1.55] ${mm.destaque ? "font-medium text-white" : "font-light text-white/70"}`}>
                     {t(mm.texto, lang)}
                   </p>
@@ -251,13 +253,13 @@ export default function MilestonesSection() {
         </div>
       </div>
 
-      {/* Progresso de 1873 a 2025 */}
+      {/* Progresso do primeiro ao ultimo marco */}
       <div className="mx-auto mt-6 flex max-w-6xl items-center gap-4 px-5 text-[12px] tabular-nums text-white/45 sm:px-6">
-        <span>1873</span>
+        <span>{MARCOS[0].ano}</span>
         <div className="relative h-1 flex-1 overflow-hidden rounded-full bg-white/10">
           <div className="absolute inset-y-0 left-0 rounded-full bg-accent" style={{ width: `${Math.max(2, progresso * 100)}%` }} />
         </div>
-        <span>2025</span>
+        <span>{MARCOS[MARCOS.length - 1].ano}</span>
       </div>
     </section>
   );

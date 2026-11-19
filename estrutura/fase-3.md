@@ -71,3 +71,26 @@ Base de código existente: a página do Pacto (`src/pages/Pacto.tsx`) e as lista
 - Para onde vão Lavras Lab, Launch e Academia.
 - Link do cadastro no Sistema Municipal de Inovação.
 - Endereços e quem continua ativo no mapa de atores.
+
+## Feito no código (19/11/2026)
+
+- **Entrada `/ecossistema`**: cards novos com logo, cor e brilho de cada marca; Prêmio e SRI abrem o site deles em nova aba.
+- **Menu** (`src/data/menu.ts`): campos `externo`, `logo` e `cor`. Prêmio e SRI viram link externo (no menu com ↗).
+  `/pacto` e `/ecossistema/pacto` levam a `/ecossistema/lvrs` (navegador e 301 no `vercel.json`).
+  A página interna do SRI (`Sri.tsx`, `SetorSRI.tsx`) saiu.
+- **LVRS+** (`src/pages/Pacto.tsx` em `/ecossistema/lvrs`): hero e abas das missões, O Pacto, Visão + missões +
+  macrodesafios, os 12 projetos e o bloco novo de governança (`GovernancaSistema.tsx`), que liga ao Sistema
+  Municipal. Saíram contexto global, galeria e a seção Ecossistema (componentes apagados; estão no git).
+- **Vale dos Ipês** (`src/pages/ValeDosIpes.tsx`, cor laranja da marca): o que é, linha do tempo, mapa e Sistema Municipal.
+  - Linha do tempo: `src/data/milestones.ts` refeito a partir da apresentação FINAL (86 marcos, 1873–2040,
+    6 categorias, 3 capítulos). As fotos antigas seguem nos marcos que batem; os marcos novos estão sem foto.
+  - Mapa: OpenStreetMap de Lavras + lista dos 18 ambientes de inovação da linha do tempo. **Sem pinos ainda.**
+  - Cadastro no Sistema Municipal: botão desligado ("Em breve") até o link existir.
+- `Iniciativas.tsx` ficou fora das rotas: guarda os cards de Lab, Launch e Academia até eles ganharem lugar novo.
+
+## Pendente
+
+- Pinos do mapa: falta o mapa pronto (link ou arquivo com endereços).
+- Link do cadastro no Sistema Municipal.
+- Lugar novo para Lavras Lab, Launch e Academia.
+- Fotos dos marcos novos (2014 CAR, Zetta, Embrapii etc. que não tinham imagem; 2025–2040).

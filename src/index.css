@@ -209,6 +209,8 @@
 /* Cor do site da cidade (19/11/2026): o amarelo e do Pacto e so vale na pagina dele.
    Por enquanto, o mesmo teal do Agro; cada secao pode ganhar a sua na fase dela. */
 [data-vertical="cidade"] { --accent: 183 100% 32%; --accent-foreground: 178 95% 8%; }
+/* Vale dos Ipes (fase 3): o laranja da marca (marcas/vale-dos-ipes/IDENTIDADE.md). */
+[data-vertical="vale"] { --accent: 26 86% 48%; --accent-foreground: 0 0% 100%; }
 
 /* Cantos concavos que fundem a aba ativa na regua, como aba de navegador. */
 .aba-flare-e, .aba-flare-d {

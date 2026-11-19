@@ -7,10 +7,9 @@ import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-route
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import Invista from "./pages/Invista";
 import Pacto from "./pages/Pacto";
-import Iniciativas from "./pages/Iniciativas";
 import Secao, { EmObra } from "./pages/Secao";
 import Atendimento from "./pages/Atendimento";
-import Sri from "./pages/Sri";
+import ValeDosIpes from "./pages/ValeDosIpes";
 import NotFound from "./pages/NotFound";
 import RolaAoTrocar from "@/components/RolaAoTrocar";
 import { ATENDIMENTO, NOTICIAS, REDIRECIONA, SECOES } from "@/data/menu";
@@ -22,15 +21,21 @@ const queryClient = new QueryClient();
  * a fase delas nao chega. As demais rotas saem de src/data/menu.ts.
  */
 const PRONTAS: Record<string, ReactNode> = {
-  "/ecossistema/pacto": <Pacto />,
-  "/ecossistema/lvrs": <Iniciativas />,
-  "/ecossistema/sri": <Sri />,
+  // O Pacto e o LVRS+ (fase 3): a pagina do Pacto, enxuta, mora aqui.
+  "/ecossistema/lvrs": <Pacto />,
+  "/ecossistema/vale-dos-ipes": <ValeDosIpes />,
 };
 
 /** Endereco antigo -> novo, mantendo ?busca e #ancora. */
 function Redireciona({ para }: { para: string }) {
   const { search, hash } = useLocation();
   return <Navigate to={`${para}${search}${hash}`} replace />;
+}
+
+/** Pagina que e outro site (Premio, SRI): quem digita o endereco vai para la. */
+function SaiPara({ url }: { url: string }) {
+  window.location.replace(url);
+  return null;
 }
 
 /**
@@ -52,7 +57,7 @@ const App = () => (
             ))}
             {SECOES.flatMap((s) =>
               s.paginas.map((p) => (
-                <Route key={p.slug} path={p.slug} element={PRONTAS[p.slug] ?? <EmObra secao={s} pagina={p} />} />
+                <Route key={p.slug} path={p.slug} element={p.externo ? <SaiPara url={p.externo} /> : PRONTAS[p.slug] ?? <EmObra secao={s} pagina={p} />} />
               )),
             )}
             <Route path={NOTICIAS.slug} element={<EmObra pagina={{ titulo: NOTICIAS.titulo }} />} />

@@ -350,12 +350,49 @@ a.inv-aba-onde:hover .ir span { transform: translate(2px,-2px); }
 .atend-fixo .curto { display: none; }
 
 /* ---------- Paginas da obra: entrada de secao e pagina em construcao ---------- */
-.obra-portas { display: grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap: 16px; padding-bottom: 96px; }
-.obra-porta { display: flex; flex-direction: column; gap: .6rem; background: var(--card); border: 1px solid var(--borda); border-radius: var(--r); padding: 28px; color: var(--texto); text-decoration: none; transition: border-color .3s, transform .3s; }
-.obra-porta:hover { border-color: var(--ac); transform: translateY(-3px); }
-.obra-porta h2 { font-size: 1.35rem; font-weight: 600; }
-.obra-porta p { color: var(--suave); font-size: .95rem; }
-.obra-porta .ir { margin-top: auto; color: var(--ac); font-weight: 600; font-size: .9rem; }
+/* Cards da entrada de secao (fase 3). Cada card leva a cor da sua marca em --c. */
+.sec-portas { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr)); gap: 20px; padding-bottom: 110px; }
+.sec-porta {
+  position: relative; display: flex; flex-direction: column; overflow: hidden; isolation: isolate;
+  background: var(--card); border: 1px solid var(--borda); border-radius: calc(var(--r) + 6px);
+  color: var(--texto); text-decoration: none;
+  transition: border-color .35s, transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+  animation: sec-entra .7s cubic-bezier(.2,.8,.2,1) both;
+}
+.sec-porta::before { /* brilho da marca que cresce no hover */
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--c) 22%, transparent), transparent 60%);
+  opacity: .55; transition: opacity .4s;
+}
+.sec-porta:hover, .sec-porta:focus-visible {
+  border-color: color-mix(in srgb, var(--c) 70%, transparent); transform: translateY(-5px);
+  box-shadow: 0 24px 60px -28px color-mix(in srgb, var(--c) 75%, transparent);
+}
+.sec-porta:hover::before, .sec-porta:focus-visible::before { opacity: 1; }
+.sec-porta:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+.sec-porta-marca {
+  position: relative; display: flex; align-items: center; height: 150px; padding: 0 32px;
+  border-bottom: 1px solid color-mix(in srgb, var(--c) 30%, var(--borda));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 16%, var(--chrome)), var(--chrome) 70%);
+}
+.sec-porta-marca::after { /* fio na cor da marca que corre ao passar o mouse */
+  content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%;
+  background: var(--c); transform: scaleX(.12); transform-origin: left; transition: transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.sec-porta:hover .sec-porta-marca::after, .sec-porta:focus-visible .sec-porta-marca::after { transform: scaleX(1); }
+.sec-porta-marca img { max-height: 76px; max-width: 72%; width: auto; object-fit: contain; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.sec-porta:hover .sec-porta-marca img { transform: scale(1.04); }
+.sec-porta-sigla { font-size: 1.6rem; font-weight: 600; color: var(--c); }
+.sec-porta-txt { display: flex; flex-direction: column; gap: .7rem; flex: 1; padding: 26px 32px 30px; }
+.sec-porta h2 { font-size: 1.4rem; font-weight: 600; line-height: 1.2; }
+.sec-porta p { color: var(--suave); font-size: .97rem; }
+.sec-porta .ir { margin-top: auto; padding-top: .6rem; color: var(--c); font-weight: 600; font-size: .92rem; display: inline-flex; gap: .45rem; transition: gap .3s; }
+.sec-porta:hover .ir { gap: .8rem; }
+@keyframes sec-entra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (max-width: 560px) {
+  .sec-porta-marca { height: 120px; padding: 0 22px; }
+  .sec-porta-txt { padding: 22px 22px 26px; }
+}
 .obra { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: 120px; }
 .obra-aviso { color: var(--suave); border: 1px dashed var(--borda); border-radius: 999px; padding: .5rem 1.1rem; font-size: .9rem; }
 .ini-topo a.lv-tag { text-decoration: none; }
@@ -365,4 +402,62 @@ a.inv-aba-onde:hover .ir span { transform: translate(2px,-2px); }
   .inv-peca { opacity: 1; transform: none; }
   .lv-revela { opacity: 1; transform: none; }
   .inv-radar .rotas { stroke-dashoffset: 0; }
+}
+
+/* ---------- Vale dos Ipes (fase 3) ----------
+   Identidade em marcas/vale-dos-ipes/IDENTIDADE.md: laranja #e66f11, roxo
+   #6b2581, verde #94b338. Os fios lembram o tronco do ipe do logo. */
+.lv[data-vertical="vale"] { --vdi-laranja: #e66f11; --vdi-roxo: #6b2581; --vdi-verde: #94b338; }
+.vdi-topo {
+  position: relative; overflow: hidden; padding: 150px 0 80px;
+  background:
+    radial-gradient(60% 70% at 85% 30%, rgba(107,37,129,.45), transparent 70%),
+    radial-gradient(45% 55% at 10% 90%, rgba(230,111,17,.22), transparent 70%),
+    radial-gradient(35% 40% at 70% 95%, rgba(148,179,56,.18), transparent 70%),
+    var(--chrome);
+}
+.vdi-topo-grid { position: relative; display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; align-items: center; }
+.vdi-topo h1 { font-size: clamp(2.2rem,5vw,3.8rem); font-weight: 600; line-height: 1.08; margin: .5rem 0 1.2rem; letter-spacing: -.02em; }
+.vdi-topo .lv-tag { text-decoration: none; }
+.vdi-sub { margin-top: 1rem; color: var(--vdi-verde); font-weight: 600; }
+.vdi-logo { width: 100%; max-width: 380px; justify-self: center; filter: drop-shadow(0 20px 50px rgba(107,37,129,.5)); animation: vdi-flutua 7s ease-in-out infinite; }
+.vdi-atalhos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2rem; }
+.vdi-atalhos a { color: var(--texto); text-decoration: none; font-size: .88rem; font-weight: 500; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: .45rem 1rem; transition: border-color .3s, background .3s; }
+.vdi-atalhos a:hover { border-color: var(--vdi-laranja); background: rgba(230,111,17,.12); }
+.vdi-fio { position: absolute; pointer-events: none; opacity: .5; }
+.vdi-fio--l { left: -5%; top: 38%; width: 55%; height: 1px; background: linear-gradient(90deg, transparent, var(--vdi-laranja)); }
+.vdi-fio--r { right: -5%; top: 62%; width: 45%; height: 1px; background: linear-gradient(270deg, transparent, var(--vdi-roxo)); }
+.vdi-fio--v { right: 24%; top: 0; width: 1px; height: 100%; background: linear-gradient(180deg, transparent, var(--vdi-verde), transparent); opacity: .35; }
+@keyframes vdi-flutua { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+.vdi-mapa-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; margin-top: 32px; }
+.vdi-mapa-moldura { border-radius: calc(var(--r) + 6px); overflow: hidden; border: 1px solid var(--borda); min-height: 420px; background: var(--card); }
+.vdi-mapa-moldura iframe { display: block; width: 100%; height: 100%; min-height: 420px; border: 0; filter: grayscale(.35) contrast(1.05); }
+.vdi-lugares { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 420px; overflow-y: auto; }
+.vdi-lugares li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--borda); border-radius: 14px; padding: 12px 16px; font-size: .92rem; transition: border-color .3s; }
+.vdi-lugares li:hover { border-color: var(--vdi-laranja); }
+.vdi-lugares small { color: var(--fraco); font-variant-numeric: tabular-nums; }
+.vdi-ponto { width: 10px; height: 10px; border-radius: 50%; background: var(--vdi-laranja); box-shadow: 0 0 0 4px rgba(230,111,17,.18); }
+
+.vdi-sistema { background: var(--chrome); }
+.vdi-sistema-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; }
+.vdi-sistema p { color: var(--suave); margin-bottom: 1rem; max-width: 620px; }
+.vdi-cadastro {
+  position: relative; border-radius: calc(var(--r) + 6px); padding: 32px;
+  background: linear-gradient(150deg, rgba(107,37,129,.35), rgba(230,111,17,.12) 70%), var(--card);
+  border: 1px solid rgba(230,111,17,.35);
+}
+.vdi-cadastro h3 { font-size: 1.35rem; font-weight: 600; margin: .9rem 0 .4rem; }
+.vdi-cadastro p { margin-bottom: 1.4rem; }
+.vdi-cadastro-selo { display: inline-block; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; color: var(--vdi-verde); border: 1px solid rgba(148,179,56,.5); border-radius: 999px; padding: .3rem .8rem; }
+.vdi-btn-off { opacity: .45; cursor: not-allowed; }
+.vdi-btn-off:hover { transform: none; }
+.vdi-link { display: block; margin-top: 1.4rem; color: var(--ac); font-weight: 600; font-size: .9rem; text-decoration: none; }
+
+@media (max-width: 860px) {
+  .vdi-topo { padding: 120px 0 56px; }
+  .vdi-topo-grid, .vdi-mapa-grid, .vdi-sistema-grid { grid-template-columns: 1fr; }
+  .vdi-logo { max-width: 240px; justify-self: start; order: -1; }
+  .vdi-mapa-moldura, .vdi-mapa-moldura iframe { min-height: 320px; }
+  .vdi-lugares { max-height: none; }
 }

@@ -7,17 +7,14 @@ import BarraFina from "@/components/BarraFina";
 import { AbaPactoProvider, useAbaPacto } from "@/context/AbaPactoContext";
 import FaixaProjetos from "@/components/FaixaProjetos";
 import ProjetosDaAba from "@/components/ProjetosDaAba";
-import MilestonesSection from "@/components/MilestonesSection";
 import PactoSection from "@/components/PactoSection";
 import HeroPacto from "@/components/HeroPacto";
-import GlobalContextSection from "@/components/GlobalContextSection";
-import EcosystemSection from "@/components/EcosystemSection";
 import Vision2040Section from "@/components/Vision2040Section";
-import GallerySection from "@/components/GallerySection";
 import Footer from "@/components/Footer";
+import GovernancaSistema from "@/components/GovernancaSistema";
 
 /** Secoes que so existem na aba Pacto; um link para elas leva a aba Pacto. */
-const SECOES_DO_PACTO = ["context", "milestones", "pacto", "projetos", "vision-2040", "ecosystem", "gallery"];
+const SECOES_DO_PACTO = ["pacto", "vision-2040", "projetos", "governanca"];
 
 /** Fim das abas de missao: volta ao Pacto completo ou vai a home, que fala com quem investe. */
 function AtalhosDaAba() {
@@ -61,7 +58,8 @@ function AtalhosDaAba() {
 }
 
 /**
- * /pacto — o site que estava no ar ate 05/10/2026, agora como pagina do Pacto.
+ * /ecossistema/lvrs — o LVRS+, que e o Pacto Lavras pela Inovacao (fase 3).
+ * Era o site que estava no ar ate 05/10/2026, depois /pacto.
  *
  * Sairam daqui, porque passaram a morar em outras paginas:
  * - os cards dos programas (IniciativasSection) -> /iniciativas
@@ -106,16 +104,14 @@ const Pagina = () => {
             missao ficam com o hero, os projetos da missao e um atalho. */}
         {ativa === "pacto" ? (
           <>
-            {/* Ordem combinada em 24/09/2026 (contexto, historia, Pacto e os 12).
-                "Sobre Lavras", Localizacao e Dados da cidade sairam em 05/10/2026:
-                os mesmos dados ja estao na home. */}
-            <GlobalContextSection />
-            <MilestonesSection />
+            {/* LVRS+ = o Pacto, como politica publica (fase 3, 19/11/2026):
+                explicacao e governanca, visao + missoes + macrodesafios, os 12
+                projetos e o elo com o Sistema Municipal. Contexto global,
+                linha do tempo (foi para o Vale dos Ipes), Ecossistema e Galeria sairam. */}
             <PactoSection />
-            <FaixaProjetos />
             <Vision2040Section />
-            <EcosystemSection />
-            <GallerySection />
+            <FaixaProjetos />
+            <GovernancaSistema />
           </>
         ) : (
           <AtalhosDaAba />

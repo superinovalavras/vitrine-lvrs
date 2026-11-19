@@ -20,12 +20,19 @@ export type PaginaMenu = {
   status: Status;
   resumo?: string;
   siteAtual?: string;
+  /** A pagina e outro site: o menu e o card levam direto para la. */
+  externo?: string;
+  /** Logo (versao para fundo escuro) e cor da marca, usados no card da secao. */
+  logo?: string;
+  cor?: string;
 };
 
 export type Secao = {
   id: string;
   titulo: string;
   slug: string;
+  /** Uma frase de abertura na pagina de entrada da secao. */
+  resumo?: string;
   paginas: PaginaMenu[];
 };
 
@@ -43,13 +50,30 @@ export const SECOES: Secao[] = [
     id: "ecossistema",
     titulo: "Ecossistema",
     slug: "/ecossistema",
+    resumo: "Quem faz a inovação acontecer em Lavras: a comunidade, a política pública, quem se destaca e a rede regional.",
     paginas: [
-      { titulo: "Vale dos Ipês", slug: "/ecossistema/vale-dos-ipes", status: "novo" },
-      { titulo: "LVRS+", slug: "/ecossistema/lvrs", status: "pronto" },
-      { titulo: "Prêmio Inovação", slug: "/ecossistema/premio", status: "pronto", siteAtual: "https://premio.lvrs.com.br" },
-      { titulo: "Pacto e os 12 projetos", slug: "/ecossistema/pacto", status: "pronto" },
-      // Saiu da home em 19/11/2026 (era a porta "Sul de Minas").
-      { titulo: "SRI Sul de Minas", slug: "/ecossistema/sri", status: "pronto" },
+      // Fase 3 (19/11/2026, estrutura/fase-3.md): cada card na cor da propria marca.
+      {
+        titulo: "Vale dos Ipês", slug: "/ecossistema/vale-dos-ipes", status: "novo",
+        resumo: "O ecossistema de inovação e empreendedorismo de Lavras. É de quem inova na cidade, não de uma pessoa ou empresa.",
+        logo: "/marca/vale-dos-ipes-branco.webp", cor: "#e66f11",
+      },
+      {
+        // O Pacto e o LVRS+: uma pagina so (politica publica).
+        titulo: "LVRS+", slug: "/ecossistema/lvrs", status: "pronto",
+        resumo: "O Pacto Lavras pela Inovação: missões, macrodesafios, os 12 projetos e a governança.",
+        logo: "/marca/lvrs-pacto-branco.webp", cor: "#ffcd00",
+      },
+      {
+        titulo: "Prêmio de Inovação", slug: "/ecossistema/premio", status: "pronto",
+        resumo: "Reconhece pessoas, empresas e instituições que inovam em Lavras.",
+        externo: "https://premio.lvrs.com.br", logo: "/marca/premio-branco.webp", cor: "#0d8049",
+      },
+      {
+        titulo: "SRI Sul de Minas", slug: "/ecossistema/sri", status: "pronto",
+        resumo: "Lavras e mais cinco cidades atuando juntas como um Sistema Regional de Inovação.",
+        externo: "https://srisuldeminas.govup.io/", logo: "/sri/sri-logo-branco.png", cor: "#17A2C4",
+      },
     ],
   },
   {
@@ -99,7 +123,9 @@ export const ATENDIMENTO = { titulo: "Atendimento ao investidor", curto: "Atendi
 
 /** Enderecos antigos que continuam funcionando (tambem no vercel.json, como 301). */
 export const REDIRECIONA: Record<string, string> = {
-  "/pacto": "/ecossistema/pacto",
+  // O Pacto e o LVRS+ (fase 3): os enderecos do Pacto levam a pagina LVRS+.
+  "/pacto": "/ecossistema/lvrs",
+  "/ecossistema/pacto": "/ecossistema/lvrs",
   "/iniciativas": "/ecossistema/lvrs",
 };
 
