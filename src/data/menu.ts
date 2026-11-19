@@ -48,6 +48,8 @@ export const SECOES: Secao[] = [
       { titulo: "LVRS+", slug: "/ecossistema/lvrs", status: "pronto" },
       { titulo: "Prêmio Inovação", slug: "/ecossistema/premio", status: "pronto", siteAtual: "https://premio.lvrs.com.br" },
       { titulo: "Pacto e os 12 projetos", slug: "/ecossistema/pacto", status: "pronto" },
+      // Saiu da home em 19/11/2026 (era a porta "Sul de Minas").
+      { titulo: "SRI Sul de Minas", slug: "/ecossistema/sri", status: "pronto" },
     ],
   },
   {
@@ -85,6 +87,8 @@ export const SECOES: Secao[] = [
     paginas: [
       { titulo: "Festival", slug: "/viva-lavras/festival", status: "novo" },
       { titulo: "Circuito VDI", slug: "/viva-lavras/circuito-vdi", status: "novo" },
+      // A peca "Turismo e cultura" do mosaico da home leva para ca (19/11/2026).
+      { titulo: "Turismo", slug: "/viva-lavras/turismo", status: "novo" },
     ],
   },
 ];

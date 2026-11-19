@@ -6,7 +6,7 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { CIDADES, CONEXOES, type CidadeId } from "@/data/sri";
 
 /**
- * O que a porta "Sul de Minas" abre na home, na identidade do SRI Sul de Minas
+ * A pagina /ecossistema/sri (ate 19/11/2026 era a porta "Sul de Minas" da home), na identidade do SRI Sul de Minas
  * (pedido de 06/10/2026: "siga a identidade do SRI nessa parte, nao coloque a
  * logo do LVRS"). Noite como base, Eletrico como cor de conexao, Sora nos
  * titulos e Inter no texto, como manda o guia.
@@ -146,7 +146,7 @@ export default function SetorSRI() {
         <cite>{L("Manifesto do SRI Sul de Minas", "SRI Sul de Minas manifesto")}</cite>
       </blockquote>
 
-      <a className="sri-btn" href="#contato">
+      <a className="sri-btn" href="/atendimento">
         {L("Falar sobre operação regional", "Talk about regional operations")} →
       </a>
     </div>

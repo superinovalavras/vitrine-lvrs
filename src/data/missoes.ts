@@ -34,8 +34,8 @@ export const ABAS_PACTO: AbaPacto[] = [
     titulo: { pt: "Lavras, a capital brasileira do futuro do alimento.", en: "Lavras, the Brazilian capital of the future of food." },
     enfase: { pt: "futuro do alimento", en: "future of food" },
     descricao: {
-      pt: "Uma plataforma que combina ciência, produção, indústria, logística e qualidade de vida, com um ambiente institucional orientado a quem investe. Terra dos ipês, dos trilhos e de gente feliz.",
-      en: "A platform combining science, production, industry, logistics, and quality of life, with an investor-oriented institutional environment. Land of ipê trees, railways, and happy people.",
+      pt: "Uma plataforma que combina ciência, produção, indústria, logística e qualidade de vida, com um ambiente institucional orientado a quem investe.",
+      en: "A platform combining science, production, industry, logistics, and quality of life, with an investor-oriented institutional environment.",
     },
     fundo: "/fundos/fundo-pacto.jpg",
   },

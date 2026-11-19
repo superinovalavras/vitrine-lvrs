@@ -8,7 +8,7 @@ import Setor from "@/components/invista/Setor";
 import OndeSeInstalar from "@/components/invista/OndeSeInstalar";
 import Incentivos from "@/components/invista/Incentivos";
 import Passos from "@/components/invista/Passos";
-import ChamadaIniciativas from "@/components/invista/ChamadaIniciativas";
+import { Agenda, FaixaObservatorio, FaixaRevista } from "@/components/invista/Faixas";
 import Contato from "@/components/invista/Contato";
 import { semMovimento } from "@/components/invista/comum";
 import { PORTAS_ORDEM, type Porta } from "@/data/invista";
@@ -20,14 +20,18 @@ import { PORTAS_ORDEM, type Porta } from "@/data/invista";
  * repaginacao, 19/11/2026).
  *
  * A pessoa escolhe uma porta (Agro, Food, Tech, Sul de Minas) e a pagina
- * inteira veste a cor e a logo daquela vertical, pelo mesmo [data-vertical]
- * do resto do site. Antes da escolha, vale o amarelo do Pacto.
+ * inteira veste a cor e o simbolo daquela vertical, pelo mesmo [data-vertical]
+ * do resto do site. Antes da escolha, vale a cor do Agro (o setor que abre).
+ *
+ * 19/11/2026: a home fala de Lavras em geral. Sairam a identidade do Pacto
+ * (amarelo, arcos, logos LVRS+ por vertical) e a do Vale dos Ipes, a porta
+ * Sul de Minas (virou /ecossistema/sri) e o tom de "site da Prefeitura".
  *
  * Cada secao tem um efeito proprio, sem repetir (pedido de 24/09/2026):
  * hero = arcos que se desenham e fundo que troca no hover; numeros = contador;
  * cidade = pecas do mosaico que se encaixam; setor = cortina na cor da porta; mapa = rotas que se desenham; onde se
  * instalar = paineis que se abrem; incentivos = cartas que inclinam; passos =
- * linha que enche com a rolagem; iniciativas = logos que se afastam.
+ * linha que enche com a rolagem; faixas = Observatorio e revista.
  */
 
 /** /?setor=agro abre a home com a porta ja escolhida (vem das abas do Pacto). */
@@ -45,7 +49,7 @@ export default function Invista() {
   };
 
   return (
-    <div className="lv" data-vertical={porta ?? "pacto"}>
+    <div className="lv" data-vertical={porta ?? "agro"}>
       <a href="#conteudo" className="skip-to-content">Pular para o conteúdo</a>
       <MenuSite />
       <main id="conteudo">
@@ -56,10 +60,12 @@ export default function Invista() {
         <OndeSeInstalar />
         <Incentivos />
         <Passos />
-        <ChamadaIniciativas />
+        <FaixaObservatorio />
+        <FaixaRevista />
+        <Agenda />
         <Contato porta={porta} />
       </main>
-      <RodapeSimples fontes />
+      <RodapeSimples fontes semValeDosIpes />
     </div>
   );
 }

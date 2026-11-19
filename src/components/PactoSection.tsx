@@ -27,8 +27,8 @@ const CAPITULOS = [
   {
     titulo: { pt: "A essência", en: "The essence" },
     texto: {
-      pt: "Aqui, o saber e a solidariedade sempre andaram juntos. A ciência das universidades e a aprendizagem das escolas, entre as melhores do país, formaram talentos que acreditam na força do estudo e da inovação. É a terra dos ipês e das ideias, das mãos que trabalham e dos sonhos que florescem.",
-      en: "Here, knowledge and solidarity have always gone hand in hand. The science of the universities and the learning of schools among the best in the country have shaped talent that believes in study and innovation. The land of ipê trees and ideas, of working hands and blooming dreams.",
+      pt: "Aqui, o saber e a solidariedade sempre andaram juntos. A ciência das universidades e a aprendizagem das escolas, entre as melhores do país, formaram talentos que acreditam na força do estudo e da inovação.",
+      en: "Here, knowledge and solidarity have always gone hand in hand. The science of the universities and the learning of schools among the best in the country have shaped talent that believes in study and innovation.",
     },
   },
   {

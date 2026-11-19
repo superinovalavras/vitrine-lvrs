@@ -10,6 +10,7 @@ import Pacto from "./pages/Pacto";
 import Iniciativas from "./pages/Iniciativas";
 import Secao, { EmObra } from "./pages/Secao";
 import Atendimento from "./pages/Atendimento";
+import Sri from "./pages/Sri";
 import NotFound from "./pages/NotFound";
 import RolaAoTrocar from "@/components/RolaAoTrocar";
 import BotaoAtendimento from "@/components/BotaoAtendimento";
@@ -24,6 +25,7 @@ const queryClient = new QueryClient();
 const PRONTAS: Record<string, ReactNode> = {
   "/ecossistema/pacto": <Pacto />,
   "/ecossistema/lvrs": <Iniciativas />,
+  "/ecossistema/sri": <Sri />,
 };
 
 /** Endereco antigo -> novo, mantendo ?busca e #ancora. */

@@ -3,7 +3,7 @@ import { Reveal } from "@/hooks/useScrollReveal";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { comEnfase } from "@/i18n/enfase";
 import { t } from "@/i18n/translations";
-import { EMAIL_CONTATO, PORTAS, PORTAS_ORDEM, type Porta } from "@/data/invista";
+import { EMAIL_CONTATO, PORTAS, PORTAS_ORDEM, SECRETARIO, WHATSAPP, type Porta } from "@/data/invista";
 
 export default function Contato({ porta }: { porta: Porta | null }) {
   const { lang, L } = useLanguage();
@@ -47,7 +47,16 @@ export default function Contato({ porta }: { porta: Porta | null }) {
           <p className="lv-lead" style={{ marginBottom: 28 }}>
             {L("Superintendência de Inovação · Secretaria de Desenvolvimento Econômico, Urbanismo e Inovação de Lavras.", "Innovation Office · Lavras Department of Economic Development, Urban Planning and Innovation.")}
           </p>
+          {/* O secretario, com foto, para o contato ficar mais proximo (autorizado em 19/11/2026). */}
+          <div className="inv-secretario">
+            {SECRETARIO.foto ? <img src={SECRETARIO.foto} alt="" /> : <span className="sem-foto" aria-hidden="true">{SECRETARIO.nome[0]}</span>}
+            <span><b>{SECRETARIO.nome}</b><span>{SECRETARIO.cargo}</span></span>
+          </div>
           <div className="inv-opcoes">
+            <a className="inv-op" href={`https://wa.me/${WHATSAPP.numero}`} target="_blank" rel="noopener noreferrer">
+              <span className="i" aria-hidden="true">✆</span>
+              <span><b>WhatsApp</b><span>{WHATSAPP.exibicao}</span></span>
+            </a>
             <a className="inv-op" href={`mailto:${EMAIL_CONTATO}`}>
               <span className="i" aria-hidden="true">@</span>
               <span><b>E-mail</b><span>{EMAIL_CONTATO}</span></span>

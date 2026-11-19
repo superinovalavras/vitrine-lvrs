@@ -24,7 +24,7 @@ export default function Incentivos() {
             {comEnfase(L("Um governo que facilita, não só regula.", "A government that facilitates, not just regulates."), L("facilita", "facilitates"))}
           </h2>
           <p className="lv-lead">
-            {L("Lei Municipal de Desenvolvimento Econômico (2023) e marco legal do ecossistema de inovação (2025), somados aos programas do Estado de Minas Gerais.", "The Municipal Economic Development Law (2023) and the innovation ecosystem legal framework (2025), plus the State of Minas Gerais programs.")}
+            {L("A Lei de Inovação regulamenta o Sistema Municipal de Inovação.", "The Innovation Law regulates the Municipal Innovation System.")}
           </p>
         </Reveal>
         <div className="inv-inc-grid">

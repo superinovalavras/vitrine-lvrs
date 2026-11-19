@@ -33,7 +33,7 @@ export default function Passos() {
             {comEnfase(L("Do primeiro contato à operação.", "From first contact to operation."), L("operação", "operation"))}
           </h2>
           <p className="lv-lead">
-            {L("A Prefeitura acompanha a empresa em toda a jornada, com um ponto único de entrada e respostas coordenadas entre as secretarias.", "City Hall supports the company throughout the journey, with a single point of entry and coordinated answers across departments.")}
+            {L("Acompanhamento em toda a jornada, com um ponto único de entrada e respostas coordenadas.", "Support throughout the journey, with a single point of entry and coordinated answers.")}
           </p>
         </Reveal>
         <div className="inv-passos" ref={lista}>

@@ -95,6 +95,24 @@ layout continua no código.
       *Adiada em 19/11/2026: o Ramon faz depois, sozinho. Até lá, as páginas leem de `src/data/`;
       o que depende do banco (notícias automáticas, agenda pelo admin, cópia dos contatos) espera.*
 - [ ] **1. Home (Invista)**: repaginar com o mote "Capital do Futuro do Alimento".
+      *Revisão com o chefe em 19/11/2026 (feito, falta a revista e a foto):*
+      - Home fala de Lavras em geral: sem identidade do Pacto (amarelo, arcos, logos LVRS+ por vertical)
+        nem do Vale dos Ipês (logo saiu do rodapé da home). Cor inicial = Agro.
+      - Logos coloridas → símbolos próprios de agro (broto), food (grão de café) e tech (chip), em
+        `src/components/invista/Simbolo.tsx`.
+      - Sul de Minas saiu da home e virou `/ecossistema/sri` (conteúdo do SRI como estava).
+      - Mosaico: degradê mais forte; peça com página vira botão (Turismo → `/viva-lavras/turismo`,
+        as outras quando tiverem página). Card "Seu setor não está aqui?" ganhou o botão da revista.
+      - Setor: "A vocação certa para seu negócio / Futuro do mundo está aqui."; sem dados de Minas.
+        Agro: Tbit, INCT Café, LEMAF UFLA. Food: Gastronomia, CRAQC. Tech: sem Comau/TRW, Ipêtech.
+      - Incentivos: só terreno, licenciamento, sandbox e fundo; texto da Lei de Inovação (a "Lei
+        Municipal de Desenvolvimento Econômico" não existe). Soft landing sem "a Prefeitura".
+      - Fim da home: faixa do Observatório (painel para o investidor cruzar dados, empresas grandes
+        e pequenas) → faixa da revista → agenda (`src/data/agenda.ts`, manual) → contato com o
+        secretário (foto e nome autorizados), WhatsApp e e-mail.
+      - **Pendente:** link/arquivo da revista (`REVISTA.url` em `data/invista.ts`), foto e nome
+        completo do secretário (`SECRETARIO`), conferir o WhatsApp (o plano diz 8863-8608, sem o 9).
+      - **Regra do site inteiro:** a frase "terra dos ipês" é proibida (saiu de todo o código).
 - [ ] **2. Por que Lavras**: Visão 2040 + Observatório VDI.
 - [ ] **3. Ecossistema**: Vale dos Ipês, LVRS+, Prêmio, Pacto e projetos (lendo do banco).
 - [ ] **4. Conexões**: Vitrine VDI, Cinturão, Sandbox.

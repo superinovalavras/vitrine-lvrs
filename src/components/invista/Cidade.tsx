@@ -3,7 +3,8 @@ import { Reveal, useScrollReveal } from "@/hooks/useScrollReveal";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { comEnfase } from "@/i18n/enfase";
 import { t } from "@/i18n/translations";
-import { CIDADE } from "@/data/invista";
+import { Link } from "react-router-dom";
+import { CIDADE, REVISTA } from "@/data/invista";
 import { tx } from "./comum";
 
 // De onde cada peca do mosaico parte antes de se encaixar (px e graus).
@@ -27,27 +28,40 @@ export default function Cidade() {
           </p>
         </Reveal>
         <div ref={ref} className={`inv-mosaico${isVisible ? " montado" : ""}`}>
-          {CIDADE.map((c, i) => (
-            <article key={c.id} className={`inv-peca p-${c.id}`} style={espalha(i)}>
-              <img src={c.foto} alt={t(c.alt, lang)} loading="lazy" />
-              <div className="txt">
-                <h3>{t(c.titulo, lang)}</h3>
-                {c.valor && c.legenda && <p className="valor"><b>{tx(c.valor, lang)}</b>{t(c.legenda, lang)}</p>}
-                <p>{t(c.texto, lang)}</p>
-                {c.fonte && <small>{c.fonte}</small>}
-              </div>
-            </article>
-          ))}
-          <a href="#contato" className="inv-peca p-cta" style={espalha(CIDADE.length)}>
-            <svg className="arcos" viewBox="0 0 200 200" aria-hidden="true">
-              <circle cx="200" cy="0" r="46" /><circle cx="200" cy="0" r="82" /><circle cx="200" cy="0" r="118" />
-            </svg>
+          {CIDADE.map((c, i) => {
+            const miolo = (
+              <>
+                <img src={c.foto} alt={t(c.alt, lang)} loading="lazy" />
+                <div className="txt">
+                  <h3>{t(c.titulo, lang)}</h3>
+                  {c.valor && c.legenda && <p className="valor"><b>{tx(c.valor, lang)}</b>{t(c.legenda, lang)}</p>}
+                  <p>{t(c.texto, lang)}</p>
+                  {c.fonte && <small>{c.fonte}</small>}
+                  {c.pagina && <span className="ir">{L("Conhecer", "Explore")} <span aria-hidden="true">→</span></span>}
+                </div>
+              </>
+            );
+            // Peca com pagina vira botao; as outras ganham pagina depois.
+            return c.pagina ? (
+              <Link key={c.id} to={c.pagina} className={`inv-peca p-${c.id} com-link`} style={espalha(i)}>{miolo}</Link>
+            ) : (
+              <article key={c.id} className={`inv-peca p-${c.id}`} style={espalha(i)}>{miolo}</article>
+            );
+          })}
+          <div className="inv-peca p-cta" style={espalha(CIDADE.length)}>
             <div className="txt">
               <h3>{L("Seu setor não está aqui?", "Don't see your sector?")}</h3>
               <p>{L("Logística, varejo, construção, serviços: a gente apresenta a cidade para o seu negócio.", "Logistics, retail, construction, services: we'll introduce the city to your business.")}</p>
-              <span className="ir">{L("Fale com a gente →", "Talk to us →")}</span>
+              <div className="acoes">
+                <a className="ir" href="#contato">{L("Fale com a gente →", "Talk to us →")}</a>
+                {REVISTA.url ? (
+                  <a className="revista" href={REVISTA.url} target="_blank" rel="noopener noreferrer">{REVISTA.titulo} ↗</a>
+                ) : (
+                  <span className="revista breve">{REVISTA.titulo} · {L("em breve", "soon")}</span>
+                )}
+              </div>
             </div>
-          </a>
+          </div>
         </div>
       </div>
     </section>
