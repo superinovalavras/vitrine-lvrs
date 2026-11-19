@@ -325,5 +325,5 @@ export const WHATSAPP = { numero: "553588638608", exibicao: "+55 35 8863-8608" }
 export const SECRETARIO = {
   nome: "Rodolfo",
   cargo: "Secretário de Desenvolvimento Econômico, Urbanismo e Inovação",
-  foto: "",
+  foto: "/equipe/secretario.webp",
 };
