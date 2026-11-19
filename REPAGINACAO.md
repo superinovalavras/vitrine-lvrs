@@ -110,8 +110,8 @@ layout continua no código.
       - Fim da home: faixa do Observatório (painel para o investidor cruzar dados, empresas grandes
         e pequenas) → faixa da revista → agenda (`src/data/agenda.ts`, manual) → contato com o
         secretário (foto e nome autorizados), WhatsApp e e-mail.
-      - **Pendente:** link/arquivo da revista (`REVISTA.url` em `data/invista.ts`), foto e nome
-        completo do secretário (`SECRETARIO`). WhatsApp confirmado: +55 35 98863-8608. Agenda: estrutura pronta, conteúdo depois.
+      - **Pendente:** link/arquivo da revista (`REVISTA.url` em `data/invista.ts`). Foto, nome do
+        secretário e WhatsApp (+55 35 98863-8608) já estão. Agenda: estrutura pronta, conteúdo depois.
       - **Regra do site inteiro:** a frase "terra dos ipês" é proibida (saiu de todo o código).
 - [ ] **2. Por que Lavras**: Visão 2040 + Observatório VDI.
 - [ ] **3. Ecossistema**: Vale dos Ipês, LVRS+, Prêmio, Pacto e projetos (lendo do banco).
