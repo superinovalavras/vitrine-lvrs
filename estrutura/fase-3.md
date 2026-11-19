@@ -82,6 +82,7 @@ Base de código existente: a página do Pacto (`src/pages/Pacto.tsx`) e as lista
   macrodesafios, os 12 projetos e o bloco novo de governança (`GovernancaSistema.tsx`), que liga ao Sistema
   Municipal. Saíram contexto global, galeria e a seção Ecossistema (componentes apagados; estão no git).
 - **Vale dos Ipês** (`src/pages/ValeDosIpes.tsx`, cor laranja da marca): o que é, linha do tempo, mapa e Sistema Municipal.
+  Exceção à regra 9 decidida pelo Ramon em 19/11/2026: esta página fica com `data-vertical="vale"` (laranja), não "cidade".
   - Linha do tempo: `src/data/milestones.ts` refeito a partir da apresentação FINAL (86 marcos, 1873–2040,
     6 categorias, 3 capítulos). As fotos antigas seguem nos marcos que batem; os marcos novos estão sem foto.
   - Mapa: ver Pendente.
