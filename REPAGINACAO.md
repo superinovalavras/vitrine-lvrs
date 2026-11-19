@@ -92,6 +92,8 @@ layout continua no código.
         já aceita `vertical`; decidir na fase de cada seção.
 - [ ] **A. Banco e admin** (Opus): Supabase com as tabelas (textos, notícias, agenda, projetos,
       contatos), login, os 3 papéis com regras no banco (RLS) e a tela `/admin` básica.
+      *Adiada em 19/11/2026: o Ramon faz depois, sozinho. Até lá, as páginas leem de `src/data/`;
+      o que depende do banco (notícias automáticas, agenda pelo admin, cópia dos contatos) espera.*
 - [ ] **1. Home (Invista)**: repaginar com o mote "Capital do Futuro do Alimento".
 - [ ] **2. Por que Lavras**: Visão 2040 + Observatório VDI.
 - [ ] **3. Ecossistema**: Vale dos Ipês, LVRS+, Prêmio, Pacto e projetos (lendo do banco).
