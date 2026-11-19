@@ -82,7 +82,7 @@ export default function HeroPacto() {
       />
 
       {/* Os atalhos que ficavam aqui (sobre, ecossistema, contato, PT/EN) foram
-          para a BarraEcossistema, fixa no topo de todas as paginas. Este
+          para a MenuSite, fixa no topo de todas as paginas. Este
           espaco so reserva a altura dela. */}
       <div aria-hidden="true" className="h-14 shrink-0" />
 

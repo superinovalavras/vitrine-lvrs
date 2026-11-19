@@ -1,6 +1,6 @@
 import { t } from "@/i18n/translations";
 import type { CSSProperties, ReactNode } from "react";
-import BarraEcossistema from "@/components/BarraEcossistema";
+import MenuSite from "@/components/MenuSite";
 import RodapeSimples from "@/components/RodapeSimples";
 import { Reveal } from "@/hooks/useScrollReveal";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -88,7 +88,7 @@ export default function Iniciativas() {
   return (
     <div className="lv" data-vertical="pacto">
       <a href="#conteudo" className="skip-to-content">Pular para o conteúdo</a>
-      <BarraEcossistema pagina="iniciativas" />
+      <MenuSite />
       <main id="conteudo">
         <header className="ini-topo">
           <div className="lv-wrap">

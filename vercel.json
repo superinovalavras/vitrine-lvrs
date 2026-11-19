@@ -1,4 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/pacto", "destination": "/ecossistema/pacto", "permanent": true },
+    { "source": "/iniciativas", "destination": "/ecossistema/lvrs", "permanent": true }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

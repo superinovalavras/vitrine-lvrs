@@ -1,7 +1,7 @@
 import { t } from "@/i18n/translations";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import BarraEcossistema from "@/components/BarraEcossistema";
+import MenuSite from "@/components/MenuSite";
 import { useLanguage } from "@/i18n/LanguageContext";
 import BarraFina from "@/components/BarraFina";
 import { AbaPactoProvider, useAbaPacto } from "@/context/AbaPactoContext";
@@ -94,7 +94,7 @@ const Pagina = () => {
       <a href="#conteudo" className="skip-to-content">
         Pular para o conteúdo
       </a>
-      <BarraEcossistema pagina="pacto" />
+      <MenuSite />
       {/* A BarraFina continua: e ela que troca de aba longe do hero. Agora
           encaixa logo abaixo da barra do ecossistema. */}
       <BarraFina />

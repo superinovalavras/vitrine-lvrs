@@ -18,7 +18,7 @@ import logoVale from "@/assets/logo-vale-ipes.svg";
  *
  * Ordem das logos definida pelo Ramon: Prefeitura sempre primeiro.
  *
- * Desde 05/10/2026 fica logo abaixo da BarraEcossistema (top-11 = 44px), que
+ * Desde 05/10/2026 fica logo abaixo da MenuSite (top-11 = 44px), que
  * e fixa em todas as paginas.
  */
 export default function BarraFina() {

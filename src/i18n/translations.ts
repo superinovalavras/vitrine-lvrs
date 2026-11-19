@@ -162,7 +162,7 @@ export const translations = {
       en: ["Timeline", "Context", "Ecosystem", "Gallery", "Invest in Lavras", "Initiatives", "Contact"],
     },
     // As quatro primeiras sao secoes desta pagina (/pacto); as outras, paginas do site.
-    hrefs: ["#milestones", "#context", "#ecosystem", "#gallery", "/", "/iniciativas", "/#contato"],
+    hrefs: ["#milestones", "#context", "#ecosystem", "#gallery", "/", "/ecossistema/lvrs", "/#contato"],
   },
 } as const;
 
