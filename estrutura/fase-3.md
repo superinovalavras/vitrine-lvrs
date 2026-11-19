@@ -93,4 +93,4 @@ Base de código existente: a página do Pacto (`src/pages/Pacto.tsx`) e as lista
 - Pinos do mapa: falta o mapa pronto (link ou arquivo com endereços).
 - Link do cadastro no Sistema Municipal.
 - Lugar novo para Lavras Lab, Launch e Academia.
-- Fotos dos marcos novos (2014 CAR, Zetta, Embrapii etc. que não tinham imagem; 2025–2040).
+- Fotos dos marcos que ficaram sem imagem (a maioria de 2025 a 2040 e alguns marcos novos).
