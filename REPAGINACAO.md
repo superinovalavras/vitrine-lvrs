@@ -27,7 +27,7 @@ Hoje o site tem 3 rotas: `/` (Invista, 621 linhas num arquivo só), `/pacto`, `/
 **Atendimento ao investidor**, sem sair do site:
 - formulário em que o investidor diz quem é e o que procura;
 - envio de e-mail pelo próprio site;
-- WhatsApp da Secretaria de Desenvolvimento Econômico, Urbanismo e Inovação: +55 35 8863-8608.
+- WhatsApp da Secretaria de Desenvolvimento Econômico, Urbanismo e Inovação: +55 35 98863-8608.
   No site aparece o nome da secretaria, nunca o do servidor (Orientação 001/2026/CTTC).
 - Coletar dados exige aviso de LGPD e consentimento no formulário (guia em `documentos/`).
 
@@ -111,7 +111,7 @@ layout continua no código.
         e pequenas) → faixa da revista → agenda (`src/data/agenda.ts`, manual) → contato com o
         secretário (foto e nome autorizados), WhatsApp e e-mail.
       - **Pendente:** link/arquivo da revista (`REVISTA.url` em `data/invista.ts`), foto e nome
-        completo do secretário (`SECRETARIO`), conferir o WhatsApp (o plano diz 8863-8608, sem o 9).
+        completo do secretário (`SECRETARIO`). WhatsApp confirmado: +55 35 98863-8608. Agenda: estrutura pronta, conteúdo depois.
       - **Regra do site inteiro:** a frase "terra dos ipês" é proibida (saiu de todo o código).
 - [ ] **2. Por que Lavras**: Visão 2040 + Observatório VDI.
 - [ ] **3. Ecossistema**: Vale dos Ipês, LVRS+, Prêmio, Pacto e projetos (lendo do banco).

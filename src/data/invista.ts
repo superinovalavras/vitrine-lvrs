@@ -321,9 +321,9 @@ export const EMAIL_CONTATO = "superinovalavras@gmail.com";
 export const REVISTA = { url: "", titulo: "Revista da cidade" };
 
 /** Contato do Atendimento (decisoes de 19/11/2026; a fase 7 completa). */
-export const WHATSAPP = { numero: "553588638608", exibicao: "+55 35 8863-8608" };
+export const WHATSAPP = { numero: "5535988638608", exibicao: "+55 35 98863-8608" };
 export const SECRETARIO = {
-  nome: "Rodolfo",
+  nome: "Rodolfo Rosa Alvarenga",
   cargo: "Secretário de Desenvolvimento Econômico, Urbanismo e Inovação",
   foto: "/equipe/secretario.webp",
 };
