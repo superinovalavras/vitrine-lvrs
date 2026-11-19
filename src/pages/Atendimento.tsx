@@ -12,7 +12,7 @@ export default function Atendimento() {
     <Pagina titulo={ATENDIMENTO.titulo}>
       <header className="ini-topo">
         <div className="lv-wrap">
-          <span className="lv-tag">LVRS+</span>
+          <span className="lv-tag">Lavras</span>
           <h1>{ATENDIMENTO.titulo}</h1>
         </div>
       </header>

@@ -234,7 +234,7 @@ export default function Iniciativas() {
         </Grupo>
         <div style={{ height: 72 }} />
       </main>
-      <RodapeSimples />
+      <RodapeSimples comMarcas />
     </div>
   );
 }

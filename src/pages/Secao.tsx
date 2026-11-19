@@ -11,7 +11,7 @@ export default function Secao({ secao }: { secao: TSecao }) {
     <Pagina titulo={secao.titulo}>
       <header className="ini-topo">
         <div className="lv-wrap">
-          <span className="lv-tag">LVRS+</span>
+          <span className="lv-tag">Lavras</span>
           <h1>{secao.titulo}</h1>
         </div>
       </header>
@@ -35,7 +35,7 @@ export function EmObra({ secao, pagina }: { secao?: TSecao; pagina: Pick<PaginaM
     <Pagina titulo={pagina.titulo}>
       <header className="ini-topo">
         <div className="lv-wrap">
-          {secao ? <Link className="lv-tag" to={secao.slug}>{secao.titulo}</Link> : <span className="lv-tag">LVRS+</span>}
+          {secao ? <Link className="lv-tag" to={secao.slug}>{secao.titulo}</Link> : <span className="lv-tag">Lavras</span>}
           <h1>{pagina.titulo}</h1>
           {pagina.resumo && <p className="lv-lead">{pagina.resumo}</p>}
         </div>

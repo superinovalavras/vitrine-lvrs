@@ -7,16 +7,16 @@ export function useTitulo(titulo?: string) {
   useEffect(() => {
     if (!titulo) return;
     const antes = document.title;
-    document.title = `${titulo} | LVRS+`;
+    document.title = `${titulo} | Lavras`;
     return () => { document.title = antes; };
   }, [titulo]);
 }
 
 /**
  * Casca comum das paginas novas: menu, conteudo e rodape. A cor e a da
- * vertical (data-vertical), que por enquanto e a do Pacto em todas.
+ * vertical (data-vertical). O padrao e "cidade": o site e de Lavras, nao do Pacto.
  */
-export default function Pagina({ titulo, vertical = "pacto", children }: { titulo?: string; vertical?: string; children: ReactNode }) {
+export default function Pagina({ titulo, vertical = "cidade", children }: { titulo?: string; vertical?: string; children: ReactNode }) {
   useTitulo(titulo);
   return (
     <div className="lv" data-vertical={vertical}>

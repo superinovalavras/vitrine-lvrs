@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import SeletorIdioma from "@/components/SeletorIdioma";
+import BotaoAtendimento from "@/components/BotaoAtendimento";
 import { ATENDIMENTO, NOTICIAS, SECOES, secaoDe } from "@/data/menu";
 
 /**
@@ -10,6 +11,11 @@ import { ATENDIMENTO, NOTICIAS, SECOES, secaoDe } from "@/data/menu";
  * No computador, cada secao abre a sua lista ao passar o mouse ou ao receber
  * foco pelo teclado. No celular, o botao Menu abre todas as secoes de uma vez.
  * O mapa vem de src/data/menu.ts.
+ *
+ * O site e da cidade, nao do Pacto: no canto vai o nome Lavras, nunca o logo
+ * LVRS+ (que e a marca do Pacto e so aparece na pagina dele). 19/11/2026.
+ * O botao de Atendimento sai daqui, ao lado da barra, para herdar a cor da
+ * pagina (fora dela, ficava no amarelo do Pacto).
  */
 export default function MenuSite() {
   const { pathname } = useLocation();
@@ -24,11 +30,10 @@ export default function MenuSite() {
   }, [pathname]);
 
   return (
+    <>
     <nav className="eco" data-aberto={aberto ? "" : undefined} aria-label="Menu do site">
       <div className="eco-linha">
-        <Link className="eco-marca" to="/" aria-label="LVRS+, página inicial">
-          <img src="/marca/lvrs-pacto.png" alt="LVRS+" />
-        </Link>
+        <Link className="eco-marca" to="/" aria-label="Lavras, página inicial">Lavras</Link>
         <ul className="eco-site">
           {SECOES.map((s) => (
             <li key={s.id} className="eco-item">
@@ -78,5 +83,7 @@ export default function MenuSite() {
         </div>
       </div>
     </nav>
+    <BotaoAtendimento />
+    </>
   );
 }

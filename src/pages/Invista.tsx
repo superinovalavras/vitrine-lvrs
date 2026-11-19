@@ -21,7 +21,7 @@ import { PORTAS_ORDEM, type Porta } from "@/data/invista";
  *
  * A pessoa escolhe uma porta (Agro, Food, Tech, Sul de Minas) e a pagina
  * inteira veste a cor e o simbolo daquela vertical, pelo mesmo [data-vertical]
- * do resto do site. Antes da escolha, vale a cor do Agro (o setor que abre).
+ * do resto do site. Antes da escolha, vale a cor "cidade" (index.css).
  *
  * 19/11/2026: a home fala de Lavras em geral. Sairam a identidade do Pacto
  * (amarelo, arcos, logos LVRS+ por vertical) e a do Vale dos Ipes, a porta
@@ -49,7 +49,7 @@ export default function Invista() {
   };
 
   return (
-    <div className="lv" data-vertical={porta ?? "agro"}>
+    <div className="lv" data-vertical={porta ?? "cidade"}>
       <a href="#conteudo" className="skip-to-content">Pular para o conteúdo</a>
       <MenuSite />
       <main id="conteudo">
@@ -65,7 +65,7 @@ export default function Invista() {
         <Agenda />
         <Contato porta={porta} />
       </main>
-      <RodapeSimples fontes semValeDosIpes />
+      <RodapeSimples fontes />
     </div>
   );
 }

@@ -33,7 +33,7 @@
 /* ---------- Barra do ecossistema (a mesma em todas as paginas) ---------- */
 .eco { position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 44px; background: rgba(0,27,26,.88); backdrop-filter: blur(10px); border-bottom: 1px solid #1e4a47; font-size: .82rem; color: #fff; }
 .eco-linha { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; height: 44px; }
-.eco-marca img { height: 22px; }
+.eco-marca { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.15rem; letter-spacing: -.01em; }
 .eco-site { display: flex; gap: 2px; margin: 0 auto 0 22px; padding: 0; list-style: none; height: 100%; }
 .eco-item { position: relative; display: flex; align-items: center; }
 .eco-item > a { text-decoration: none; color: rgba(255,255,255,.72); padding: .3rem .7rem; border-radius: 999px; font-weight: 500; white-space: nowrap; }

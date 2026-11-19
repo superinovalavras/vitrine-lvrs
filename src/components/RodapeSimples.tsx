@@ -6,8 +6,12 @@ import logoGoverno from "@/assets/logo-governo-lavras.svg";
 import logoLvrs from "@/assets/logo-lvrs.svg";
 import logoVale from "@/assets/logo-vale-ipes.svg";
 
-/** Rodape curto de todas as paginas (o mapa vem de data/menu.ts). O Pacto segue com o Footer completo. */
-export default function RodapeSimples({ fontes, semValeDosIpes }: { fontes?: boolean; semValeDosIpes?: boolean }) {
+/**
+ * Rodape curto de todas as paginas (o mapa vem de data/menu.ts). O Pacto segue
+ * com o Footer completo. As marcas LVRS+ e Vale dos Ipes so aparecem com
+ * `comMarcas` (pagina LVRS+): o site e da cidade (19/11/2026).
+ */
+export default function RodapeSimples({ fontes, comMarcas }: { fontes?: boolean; comMarcas?: boolean }) {
   const { lang, L } = useLanguage();
   return (
     <footer className="lv-rodape">
@@ -15,8 +19,8 @@ export default function RodapeSimples({ fontes, semValeDosIpes }: { fontes?: boo
         {/* Ordem definida pelo Ramon: Prefeitura sempre primeiro. */}
         <div className="logos">
           <img src={logoGoverno} alt="Governo de Lavras" />
-          <img src={logoLvrs} alt="LVRS+" />
-          {!semValeDosIpes && <img src={logoVale} alt="Vale dos Ipês" />}
+          {comMarcas && <img src={logoLvrs} alt="LVRS+" />}
+          {comMarcas && <img src={logoVale} alt="Vale dos Ipês" />}
         </div>
         <nav aria-label={L("Rodapé", "Footer")}>
           <Link to="/">Início</Link>

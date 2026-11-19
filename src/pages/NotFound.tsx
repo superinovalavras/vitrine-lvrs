@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 
 const NotFound = () => (
   <div className="flex min-h-screen flex-col items-center justify-center bg-background px-6 text-center">
-    <img src="/marca/lvrs-pacto.png" alt="LVRS+" className="w-[min(260px,70vw)]" />
 
     <p className="mt-12 text-[13px] font-medium uppercase tracking-[0.22em] text-accent">
       Página não encontrada

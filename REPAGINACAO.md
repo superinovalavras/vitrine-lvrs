@@ -62,7 +62,9 @@ layout continua no código.
 6. **Um print por fase**, no fim. Durante o trabalho, a conferência é por texto/DOM.
 7. **Modelo:** Opus nas fases 0 e A (arquitetura). Nas outras, Sonnet.
 8. **Branch `repaginacao`**: o site no ar não quebra. A Vercel gera um link de prévia a cada push; o merge na `main` só acontece no fim.
-9. **Identidade:** continua a LVRS+ (`marcas/lvrs`). Cada seção usa a cor da sua vertical.
+9. **Identidade:** o site é **da cidade**, não do Pacto. O LVRS+ é a marca do Pacto: logo, amarelo e
+   arcos só na página do Pacto (e na de LVRS+). No menu vai "Lavras"; a cor padrão é `data-vertical="cidade"`
+   (teal, em `index.css`); agro/food/tech mantêm suas cores. *(Corrigido em 19/11/2026.)*
 
 ## Fases
 

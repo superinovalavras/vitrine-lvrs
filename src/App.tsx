@@ -13,7 +13,6 @@ import Atendimento from "./pages/Atendimento";
 import Sri from "./pages/Sri";
 import NotFound from "./pages/NotFound";
 import RolaAoTrocar from "@/components/RolaAoTrocar";
-import BotaoAtendimento from "@/components/BotaoAtendimento";
 import { ATENDIMENTO, NOTICIAS, REDIRECIONA, SECOES } from "@/data/menu";
 
 const queryClient = new QueryClient();
@@ -64,7 +63,6 @@ const App = () => (
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
-          <BotaoAtendimento />
         </BrowserRouter>
       </LanguageProvider>
     </TooltipProvider>
