@@ -117,8 +117,19 @@ layout continua no código.
       - **Regra do site inteiro:** a frase "terra dos ipês" é proibida (saiu de todo o código).
 - [ ] **2. Por que Lavras**: Visão 2040 + Observatório VDI.
 - [ ] **3. Ecossistema**: Vale dos Ipês, LVRS+, Prêmio, Pacto e projetos (lendo do banco).
+      *04 a 07/12/2026:* `/ecossistema` virou uma página só: 3 cards (Vale dos Ipês, Pacto pela
+      Inovação com o logo LVRS+, SRI) e, rolando, as três partes (`pages/Ecossistema.tsx`). Os
+      endereços antigos viram âncoras (`#vale-dos-ipes`, `#lvrs`, `#sri`). Prêmio saiu dos cards e
+      virou faixa no fim do Pacto (`FaixaPremio`). SRI voltou com o mapa das 6 cidades (`SetorSRI`).
+      Milestones com rolagem lateral (a página trava e anda para o lado). Falta: logos em boa
+      resolução (lista em `estrutura/checklist-fotos-e-links.pdf`) e o banco.
 - [ ] **4. Conexões**: Vitrine VDI, Cinturão, Sandbox.
-- [ ] **5. Empreenda**: Abra sua empresa, Banca de Ideias.
+- [x] **5. Empreenda**: trilha empreendedora + ferramentas.
+      *04 a 07/12/2026:* clicar em Empreenda abre `/empreenda/trilha` (`pages/Programas.tsx`,
+      dados em `data/programas-empreenda.ts`): trilha horizontal com rolagem lateral, bifurcação
+      Deeptech/Startup, programas nas cores de cada um, lacunas "em breve". Embaixo, as
+      Ferramentas (Banca, Abra sua empresa, Observatório; lista `FERRAMENTAS` em `menu.ts`).
+      Falta: fotos e links dos programas (checklist).
 - [ ] **6. Viva Lavras**: Festival, Circuito VDI.
 - [ ] **7. Atendimento**: formulário + e-mail com LGPD, WhatsApp da secretaria.
 - [ ] **8. Notícias e agenda**: busca automática agendada, filtro por tema, ocultar no admin; agenda manual.

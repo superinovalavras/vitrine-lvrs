@@ -12,10 +12,13 @@ import { localeDe } from "@/i18n/idiomas";
  * agenda. Depois vem o contato.
  */
 
-function Faixa({ tag, titulo, enfase, texto, botao, href, externo, visual }: {
+function Faixa({ tag, titulo, enfase, texto, botao, href, externo, visual, tema }: {
   tag: string; titulo: string; enfase: string; texto: string; botao: string;
   href?: string; externo?: boolean; visual: ReactNode;
+  /** Classe extra que veste a faixa inteira com a identidade do programa. */
+  tema?: string;
 }) {
+  const classe = `inv-faixa${tema ? ` ${tema}` : ""}`;
   const miolo = (
     <>
       <div>
@@ -27,11 +30,11 @@ function Faixa({ tag, titulo, enfase, texto, botao, href, externo, visual }: {
       <span className={`lv-btn${href ? "" : " breve"}`}>{botao}</span>
     </>
   );
-  if (!href) return <div className="inv-faixa">{miolo}</div>;
+  if (!href) return <div className={classe}>{miolo}</div>;
   return externo ? (
-    <a className="inv-faixa" href={href} target="_blank" rel="noopener noreferrer">{miolo}</a>
+    <a className={classe} href={href} target="_blank" rel="noopener noreferrer">{miolo}</a>
   ) : (
-    <Link className="inv-faixa" to={href}>{miolo}</Link>
+    <Link className={classe} to={href}>{miolo}</Link>
   );
 }
 
@@ -51,7 +54,10 @@ export function FaixaObservatorio() {
             )}
             botao={L("Conhecer o Observatório →", "Explore the Observatory →")}
             href="/por-que-lavras/observatorio"
-            visual={<span style={{ background: "#0A2540" }}><img src="/iniciativas/observatorio.png" alt="" /></span>}
+            // A faixa inteira veste o Observatorio (tema de verticais.ts): azul-marinho,
+            // verde de destaque e a logo grande.
+            tema="inv-faixa--obs"
+            visual={<img className="obs-logo" src="/iniciativas/observatorio.png" alt="" />}
           />
         </Reveal>
       </div>

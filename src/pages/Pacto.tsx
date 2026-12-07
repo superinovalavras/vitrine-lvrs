@@ -12,9 +12,10 @@ import HeroPacto from "@/components/HeroPacto";
 import Vision2040Section from "@/components/Vision2040Section";
 import Footer from "@/components/Footer";
 import GovernancaSistema from "@/components/GovernancaSistema";
+import FaixaPremio from "@/components/FaixaPremio";
 
 /** Secoes que so existem na aba Pacto; um link para elas leva a aba Pacto. */
-const SECOES_DO_PACTO = ["pacto", "vision-2040", "projetos", "governanca"];
+const SECOES_DO_PACTO = ["pacto", "vision-2040", "projetos", "governanca", "premio"];
 
 /** Fim das abas de missao: volta ao Pacto completo ou vai a home, que fala com quem investe. */
 function AtalhosDaAba() {
@@ -71,7 +72,7 @@ function AtalhosDaAba() {
  * consome tem que estar dentro do provider.
  */
 const Pagina = () => {
-  const { ativa, setAtiva } = useAbaPacto();
+  const { setAtiva } = useAbaPacto();
 
   // O rodape aponta para secoes que so existem na aba Pacto. Vindo de outra
   // aba, troca para o Pacto e rola ate a secao depois que ela aparece.
@@ -97,6 +98,18 @@ const Pagina = () => {
           encaixa logo abaixo da barra do ecossistema. */}
       <BarraFina />
       <main id="conteudo">
+        <ConteudoPacto />
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+/** Hero, abas e secoes do Pacto, sem menu nem rodape: tambem entra na pagina do Ecossistema. */
+function MioloPacto() {
+  const { ativa } = useAbaPacto();
+  return (
+    <>
         <HeroPacto />
         <ProjetosDaAba />
         {/* O conteudo geral do Pacto so aparece na aba Pacto (05/10/2026): igual
@@ -112,15 +125,30 @@ const Pagina = () => {
             <Vision2040Section />
             <FaixaProjetos />
             <GovernancaSistema />
+            {/* O Premio saiu dos cards do Ecossistema e mora aqui (04/12/2026). */}
+            <FaixaPremio />
           </>
         ) : (
           <AtalhosDaAba />
         )}
-      </main>
-      <Footer />
-    </div>
+    </>
   );
-};
+}
+
+export function ConteudoPacto() {
+  return <MioloPacto />;
+}
+
+/** O Pacto dentro da pagina do Ecossistema: com o proprio provider das abas e o amarelo do Pacto. */
+export function PactoEmbutido() {
+  return (
+    <AbaPactoProvider>
+      <div data-vertical="pacto" className="bg-background">
+        <MioloPacto />
+      </div>
+    </AbaPactoProvider>
+  );
+}
 
 const Pacto = () => (
   <AbaPactoProvider>

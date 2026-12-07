@@ -10,9 +10,12 @@ export default function RolaAoTrocar() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
     if (hash) {
-      // Espera a pagina nova montar antes de procurar a secao.
-      const id = window.setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView(), 60);
-      return () => window.clearTimeout(id);
+      // Espera a pagina nova montar antes de procurar a secao, e repete: partes
+      // que medem a propria altura depois de montar (trilha, milestones)
+      // empurram a secao para baixo.
+      const vai = () => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" as ScrollBehavior });
+      const ids = [60, 400, 1000].map((ms) => window.setTimeout(vai, ms));
+      return () => ids.forEach(window.clearTimeout);
     }
     window.scrollTo(0, 0);
   }, [pathname, hash]);

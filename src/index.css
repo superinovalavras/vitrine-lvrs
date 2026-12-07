@@ -112,9 +112,11 @@
   }
 
   /* Smooth scroll for anchor navigation */
+  /* clip, nao hidden: hidden no body cria outra area de rolagem e quebra o
+     position: sticky (trilha de /empreenda/trilha). */
   html, body {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   /* Focus visible for keyboard navigation */

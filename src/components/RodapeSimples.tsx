@@ -24,7 +24,7 @@ export default function RodapeSimples({ fontes, comMarcas }: { fontes?: boolean;
         </div>
         <nav aria-label={L("Rodapé", "Footer")}>
           <Link to="/">Início</Link>
-          {SECOES.map((s) => <Link key={s.id} to={s.slug}>{s.titulo}</Link>)}
+          {SECOES.map((s) => <Link key={s.id} to={s.abre ?? s.slug}>{s.titulo}</Link>)}
           <Link to={NOTICIAS.slug}>{NOTICIAS.curto}</Link>
           <Link to={ATENDIMENTO.slug}>{ATENDIMENTO.curto}</Link>
           <a href={URL_GESTAO}>{L("Painel de gestão", "Management panel")}</a>

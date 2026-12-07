@@ -3,7 +3,9 @@
   "redirects": [
     { "source": "/pacto", "destination": "/ecossistema/lvrs", "permanent": true },
     { "source": "/ecossistema/pacto", "destination": "/ecossistema/lvrs", "permanent": true },
-    { "source": "/iniciativas", "destination": "/ecossistema/lvrs", "permanent": true }
+    { "source": "/iniciativas", "destination": "/ecossistema/lvrs", "permanent": true },
+    { "source": "/empreenda/programas", "destination": "/empreenda/trilha", "permanent": true },
+    { "source": "/empreenda", "destination": "/empreenda/trilha", "permanent": false }
   ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

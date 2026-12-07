@@ -13,7 +13,7 @@
   --texto: #fff; --suave: rgba(255,255,255,.72); --fraco: rgba(255,255,255,.5);
   --ac: hsl(var(--accent)); --ac-txt: hsl(var(--accent-foreground));
   --r: 1.25rem;
-  background: var(--fundo); color: var(--texto); line-height: 1.55; overflow-x: hidden;
+  background: var(--fundo); color: var(--texto); line-height: 1.55; overflow-x: clip; /* clip, nao hidden: hidden quebra o sticky da trilha de Programas */
 }
 .lv-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 .lv em.s { font-family: 'Kaushan Script', cursive; font-style: normal; color: var(--ac); font-weight: 400; transition: color .4s; }
@@ -94,8 +94,44 @@
 .inv-porta::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--c); transform: scaleX(.18); transform-origin: left; transition: transform .4s; }
 .inv-porta:hover, .inv-porta:focus-visible, .inv-porta[aria-pressed="true"] { border-color: var(--c); transform: translateY(-4px); box-shadow: 0 18px 40px -18px var(--c); }
 .inv-porta:hover::before, .inv-porta[aria-pressed="true"]::before { transform: scaleX(1); }
-.inv-porta .inv-simbolo { height: 40px; width: 40px; margin-bottom: 14px; color: var(--c); }
+.inv-porta .inv-simbolo { height: 92px; width: 92px; margin: 2px auto 12px; color: var(--c); }
 .inv-simbolo { display: block; color: var(--ac); transition: color .4s; }
+.inv-simbolo .s-preenche { fill: color-mix(in srgb, currentColor 16%, transparent); }
+.inv-simbolo .s-nos { fill: currentColor; stroke: none; }
+/* Animacao dos simbolos nos cards da home, uma por vocacao (so dentro de .inv-porta). */
+.inv-porta .s-sol { transform-box: view-box; transform-origin: 50px 13px; animation: s-sol 12s linear infinite; }
+@keyframes s-sol { to { rotate: 360deg; } }
+.inv-porta .s-folha { transform-box: fill-box; animation: s-balanca 3.4s ease-in-out infinite; }
+.inv-porta .s-folha--d { transform-origin: 0% 100%; }
+.inv-porta .s-folha--e { transform-origin: 100% 100%; animation-name: s-balanca-e; animation-delay: -1.7s; }
+@keyframes s-balanca { 0%, 100% { rotate: 0deg; } 50% { rotate: -10deg; } }
+@keyframes s-balanca-e { 0%, 100% { rotate: 0deg; } 50% { rotate: 10deg; } }
+.inv-porta .s-broto { transform-box: fill-box; transform-origin: 50% 100%; animation: s-broto 3.4s ease-in-out infinite; }
+@keyframes s-broto { 0%, 100% { scale: .85; } 50% { scale: 1.1; } }
+.inv-porta .s-sulcos { opacity: .5; }
+.inv-porta .s-vapor { stroke-dasharray: 20; animation: s-vapor 2.6s ease-in-out infinite; }
+.inv-porta .s-vapor--2 { animation-delay: -.9s; }
+.inv-porta .s-vapor--3 { animation-delay: -1.7s; }
+@keyframes s-vapor {
+  0% { stroke-dashoffset: 20; opacity: 0; translate: 0 4px; }
+  40% { opacity: .9; }
+  100% { stroke-dashoffset: -20; opacity: 0; translate: 0 -4px; }
+}
+.inv-porta .s-grao { transform-box: fill-box; transform-origin: center; animation: s-pula 2.6s cubic-bezier(.3,0,.3,1) infinite; }
+@keyframes s-pula { 0%, 60%, 100% { translate: 0 0; rotate: 0deg; } 75% { translate: 0 -5px; rotate: -25deg; } }
+.inv-porta .s-trilha { opacity: .55; }
+.inv-porta .s-nucleo { animation: s-pulsa 1.8s ease-in-out infinite; }
+@keyframes s-pulsa { 0%, 100% { fill: transparent; } 50% { fill: color-mix(in srgb, currentColor 60%, transparent); } }
+.inv-porta .s-nos circle { animation: s-acende 1.8s ease-in-out infinite; }
+.inv-porta .s-nos circle:nth-child(even) { animation-delay: -.9s; }
+@keyframes s-acende { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+.inv-porta .s-sinal { stroke: #fff; stroke-width: 2.8; stroke-dasharray: 3 30; animation: s-corre 1.8s linear infinite; filter: drop-shadow(0 0 3px currentColor); }
+@keyframes s-corre { from { stroke-dashoffset: 3; } to { stroke-dashoffset: -30; } }
+@media (prefers-reduced-motion: reduce) {
+  .inv-porta .inv-simbolo * { animation: none !important; }
+  .inv-porta .s-sinal { display: none; }
+}
+.inv-porta { text-align: center; }
 .inv-porta b { display: block; font-size: 1rem; font-weight: 600; }
 .inv-porta span { display: block; font-size: .8rem; color: var(--suave); margin-top: .2rem; }
 
@@ -229,6 +265,17 @@ a.inv-aba-onde:hover .ir span { transform: translate(2px,-2px); }
 .inv-faixa-visual img { max-height: 110px; width: auto; }
 .inv-faixa:hover .inv-faixa-visual > span { transform: scale(1.03) rotate(-1deg); }
 .inv-faixa .lv-btn.breve { background: transparent; color: var(--suave); border: 1px dashed var(--borda); }
+/* Observatorio: a faixa toda no tema dele (verticais.ts), a espiral da logo girando ao fundo. */
+.inv-faixa--obs {
+  --ac: #00F5A0; --ac-txt: #0A2540; --texto: #FFFFFF; --suave: #B9C7D6;
+  position: relative; overflow: hidden; isolation: isolate;
+  background: radial-gradient(80% 120% at 85% 50%, #12355c, transparent 70%), #0A2540;
+  border-color: rgba(0,245,160,.18);
+}
+.inv-faixa--obs:hover { border-color: #00F5A0; }
+.inv-faixa--obs .inv-faixa-visual { place-items: center; min-height: 240px; }
+.inv-faixa--obs .obs-logo { width: 100%; max-width: 440px; max-height: none; height: auto; transition: transform .5s; }
+.inv-faixa--obs:hover .obs-logo { transform: scale(1.04); }
 .capa-revista { background: linear-gradient(150deg,var(--ac),color-mix(in srgb,var(--ac) 45%,#012928)); color: var(--ac-txt); font-size: 1.6rem; font-weight: 600; text-align: center; aspect-ratio: 3/4; max-width: 220px; justify-self: center; box-shadow: 0 24px 50px -20px rgba(0,0,0,.7); }
 /* Agenda */
 .inv-agenda { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(auto-fill,minmax(240px,1fr)); gap: 14px; }
@@ -382,6 +429,66 @@ a.inv-aba-onde:hover .ir span { transform: translate(2px,-2px); }
 .sec-porta:hover .sec-porta-marca::after, .sec-porta:focus-visible .sec-porta-marca::after { transform: scaleX(1); }
 .sec-porta-marca img { max-height: 76px; max-width: 72%; width: auto; object-fit: contain; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
 .sec-porta:hover .sec-porta-marca img { transform: scale(1.04); }
+/* Globo da Banca: ocupa a faixa toda, com o brilho roxo e laranja do reel por tras. */
+.sec-porta-marca:has(.globo-banca) {
+  padding: 0;
+  background: radial-gradient(70% 90% at 85% 0%, rgba(107,37,129,.55), transparent 70%),
+              radial-gradient(60% 80% at 0% 100%, rgba(230,111,17,.22), transparent 70%), var(--chrome);
+}
+.globo-banca { display: block; width: 100%; height: 100%; }
+.sec-porta-marca--centro { justify-content: center; }
+/* Foguete (card Programas): sobe um pouco e inclina no hover, com rastro na cor do card. */
+.sec-porta-foguete {
+  width: 64px; height: 64px; color: var(--c);
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--c) 45%, transparent));
+  transition: transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.sec-porta:hover .sec-porta-foguete, .sec-porta:focus-visible .sec-porta-foguete { transform: translate(8px,-8px) rotate(-6deg); }
+/* Arte do Programas: o foguete flutua e as estrelas passam na diagonal, dando a ideia de voo. */
+.sec-porta-marca:has(.arte-foguete), .sec-porta-marca:has(.arte-grafico) { padding: 0; }
+.arte-foguete { position: relative; width: 100%; height: 100%; overflow: hidden; display: grid; place-items: center; }
+.arte-foguete-estrela {
+  position: absolute; width: 2px; height: 14px; border-radius: 2px; transform: rotate(45deg);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--c) 80%, white), transparent);
+  opacity: 0; animation: foguete-estrela linear infinite;
+}
+@keyframes foguete-estrela {
+  0% { opacity: 0; translate: 40px -40px; }
+  20% { opacity: .7; }
+  100% { opacity: 0; translate: -70px 70px; }
+}
+.arte-foguete-nave { position: relative; animation: foguete-flutua 3.2s ease-in-out infinite; }
+.arte-foguete-rastro {
+  position: absolute; left: 6px; bottom: 6px; width: 46px; height: 8px; border-radius: 8px;
+  transform-origin: right center; transform: rotate(-45deg) translateX(-40px);
+  background: linear-gradient(to left, color-mix(in srgb, var(--c) 90%, white), transparent);
+  filter: blur(2px); animation: foguete-fogo .18s ease-in-out infinite alternate;
+}
+@keyframes foguete-flutua { 0%, 100% { translate: 0 0; } 50% { translate: 4px -7px; } }
+@keyframes foguete-fogo { from { opacity: .55; scale: .85 1; } to { opacity: 1; scale: 1.1 1; } }
+
+/* Arte do Abra sua empresa: barras amarelas crescem uma a uma por tras do escudo, como o grafico do simbolo. */
+.arte-grafico { position: relative; width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; }
+.arte-grafico-barras {
+  position: absolute; inset: 22px 28px 0; display: flex; align-items: flex-end; gap: 8px;
+  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+}
+.arte-grafico-barras span {
+  flex: 1; height: var(--h); border-radius: 6px 6px 0 0; transform-origin: bottom;
+  background: linear-gradient(to top, color-mix(in srgb, var(--c) 8%, transparent), color-mix(in srgb, var(--c) 38%, transparent));
+  animation: grafico-cresce 3.6s cubic-bezier(.2,.8,.2,1) infinite;
+}
+@keyframes grafico-cresce {
+  0% { transform: scaleY(.08); opacity: .3; }
+  35%, 75% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(.08); opacity: .3; }
+}
+.arte-grafico-escudo { position: relative; max-height: 84px !important; filter: drop-shadow(0 8px 24px rgba(0,0,0,.45)); }
+@media (prefers-reduced-motion: reduce) {
+  .sec-porta-foguete { transition: none; }
+  .arte-foguete-estrela, .arte-foguete-nave, .arte-foguete-rastro, .arte-grafico-barras span { animation: none; }
+  .arte-foguete-estrela { opacity: .4; }
+}
 .sec-porta-sigla { font-size: 1.6rem; font-weight: 600; color: var(--c); }
 .sec-porta-txt { display: flex; flex-direction: column; gap: .7rem; flex: 1; padding: 26px 32px 30px; }
 .sec-porta h2 { font-size: 1.4rem; font-weight: 600; line-height: 1.2; }
@@ -499,7 +606,7 @@ a.inv-aba-onde:hover .ir span { transform: translate(2px,-2px); }
    azul claro #1b8fa8 e ambar #f0a500. Os colchetes [ ] do logo sao o elemento
    grafico: o teste acontece dentro de limites claros. Pagina clara, ao
    contrario do resto do site, como o Launch tem o seu tema proprio. */
-.lv[data-vertical="sandbox"] { --sbx-fundo: #f6f6f6; --sbx-pet: #0e4d5c; --sbx-azul: #1b8fa8; --sbx-ambar: #f0a500; --sbx-suave: rgba(14,77,92,.78); --sbx-borda: rgba(14,77,92,.16); }
+.lv[data-vertical="sandbox"] { --sbx-fundo: #f6f6f6; --sbx-pet: #0a4d5d; --sbx-azul: #1b8fa8; --sbx-ambar: #f1a501; --sbx-suave: rgba(10,77,93,.78); --sbx-borda: rgba(10,77,93,.16); /* marcas/sandbox/IDENTIDADE.md */ }
 .sbx-topo, .sbx-manual, .sbx-chamada { background: var(--sbx-fundo); color: var(--sbx-pet); }
 .sbx-topo { position: relative; overflow: hidden; padding: 150px 0 88px; }
 .sbx-topo .lv-tag { color: var(--sbx-azul); text-decoration: none; }
@@ -636,3 +743,312 @@ a.inv-aba-onde:hover .ir span { transform: translate(2px,-2px); }
   .vv-busca { max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) { .vv-vazio-icone { animation: none; } }
+
+/* ===== Trilha empreendedora (/empreenda/trilha, estrutura/empreenda.md) =====
+   Horizontal e organica: a .th-tela fica presa (sticky) e o JS move o
+   .th-trilho para o lado. Um caminho curvo (SVG) se desenha ate a "frente";
+   cada etapa e um ponto nele, com um card pequeno que cresce no mouse/clique.
+   Posicoes calculadas em Programas.tsx. --prog vai de 0 a 1. */
+.th { --dt: #c3a6ff; --st: #f5b942; --topo: 72px; --lc: clamp(340px, 42vw, 580px); --lc-aberto: clamp(380px, 44vw, 620px); --z: 1.12; --mola: cubic-bezier(.34,1.32,.5,1); position: relative; }
+.th-tela { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; padding: var(--topo) 0 56px; }
+.th-palco { position: relative; flex: 1; min-height: 0; }
+.th-trilho { position: absolute; inset: 0 auto 0 0; height: 100%; will-change: transform; }
+.th-svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.th-svg path { fill: none; stroke-linecap: round; }
+.th-svg .fundo { stroke: var(--borda); stroke-width: 2; stroke-dasharray: 2 8; }
+.th-svg .linha { stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.th-svg .pr .linha { stroke: var(--ac); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ac) 60%, transparent)); }
+.th-svg .dt .linha { stroke: var(--dt); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--dt) 60%, transparent)); }
+.th-svg .st .linha { stroke: var(--st); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--st) 60%, transparent)); }
+/* Cada caminho com sua faixa larga e sua cor: deeptech lilas, startup ambar */
+.th-svg .dt .fundo, .th-svg .st .fundo { stroke-width: 16; stroke-dasharray: none; opacity: .16; }
+.th-svg .dt .fundo { stroke: var(--dt); }
+.th-svg .st .fundo { stroke: var(--st); }
+.th-svg .dt .linha, .th-svg .st .linha { stroke-width: 4; }
+.th-cam { position: absolute; z-index: 2; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 11px; border-radius: 999px; font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; color: #0b1a17; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+.th-cam.dt { background: var(--dt); }
+.th-cam.st { background: var(--st); }
+
+/* Névoa: duas manchas de luz que andam devagar com a rolagem */
+.th-nevoa span { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(70px); opacity: .16; pointer-events: none; }
+.th-nevoa span:first-child { background: var(--ac); left: -10vmax; top: 10%; transform: translateX(calc(var(--prog, 0) * 40vw)); }
+.th-nevoa span:last-child { background: var(--dt); right: -16vmax; bottom: -10%; transform: translateX(calc(var(--prog, 0) * -50vw)); }
+
+/* Estação: o ponto no caminho + o card */
+.th-est { --cor: var(--ac); position: absolute; width: var(--lc); max-height: var(--max); margin-left: -22px; display: flex; flex-direction: column; z-index: 1; }
+.th-est.cima { padding-bottom: 22px; justify-content: flex-end; }
+.th-est.baixo { padding-top: 22px; }
+.th-est.deeptech { --cor: var(--dt); }
+.th-est.startup { --cor: var(--st); }
+/* Aberto: zoom in. O card inteiro (letra inclusive) cresce a partir do ponto no
+   caminho; a altura maxima encolhe na mesma proporcao para caber na tela. */
+.th-est.cima .th-card { transform-origin: 22px 100%; }
+.th-est.baixo .th-card { transform-origin: 22px 0; }
+/* Aberto: o card ocupa a altura da tela (centralizado) para caber os programas,
+   e da zoom a partir da borda esquerda. O ponto do caminho some enquanto isso. */
+.th-est.aberto { width: var(--lc-aberto); top: 12px !important; bottom: 12px !important; max-height: none; padding: 0; justify-content: center; z-index: 5; }
+.th-est.aberto .th-card { transform-origin: 22px 50%; max-height: calc(100% / var(--z)); }
+.th-est.aberto[data-chegou] .th-card { transform: scale(var(--z)); }
+.th-est.aberto > .th-no, .th-est.aberto::before { opacity: 0; }
+.th-no { position: absolute; left: 14px; width: 16px; height: 16px; border-radius: 50%; background: var(--fundo); border: 2px solid var(--borda); transition: background .4s, border-color .4s, box-shadow .4s, transform .4s var(--mola); }
+.th-est.cima > .th-no { bottom: -8px; }
+.th-est.baixo > .th-no { top: -8px; }
+.th-est::before { content: ""; position: absolute; left: 21px; width: 2px; height: 16px; background: linear-gradient(var(--cor), transparent); opacity: 0; transition: opacity .4s; }
+.th-est.cima::before { bottom: 6px; transform: scaleY(-1); }
+.th-est.baixo::before { top: 6px; }
+.th-est[data-chegou] > .th-no { background: var(--cor); border-color: var(--cor); box-shadow: 0 0 0 6px color-mix(in srgb, var(--cor) 20%, transparent); animation: th-pulso 2.8s ease-in-out infinite; }
+.th-est[data-chegou]::before { opacity: .8; }
+@keyframes th-pulso { 50% { box-shadow: 0 0 0 11px color-mix(in srgb, var(--cor) 8%, transparent); } }
+
+.th-card { position: relative; min-height: 0; display: flex; flex-direction: column; /* Fundo solido: a linha do caminho nunca aparece atraves do card */
+  background: linear-gradient(color-mix(in srgb, var(--card) 88%, var(--cor) 12%), color-mix(in srgb, var(--card) 88%, var(--cor) 12%)), #07211e; border: 1px solid color-mix(in srgb, var(--cor) 22%, var(--borda)); border-radius: 22px; overflow: hidden;
+  filter: brightness(.6) saturate(.7); transform: translateY(10px) scale(.96); transition: filter .6s, transform .55s var(--mola), border-color .3s, box-shadow .4s; }
+.th-est.baixo .th-card { transform: translateY(-10px) scale(.96); }
+.th-est[data-chegou] .th-card, .th-est.aberto .th-card { filter: none; }
+.th-est[data-chegou] .th-card { transform: none; }
+.th-est[data-chegou] .th-card:hover, .th-est.aberto .th-card { border-color: var(--cor); box-shadow: 0 18px 50px rgba(0,0,0,.4), 0 0 0 1px var(--cor); }
+.th-cab { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 8px; padding: 26px 28px 22px; flex: none; }
+.th-cab:focus-visible { outline: 2px solid var(--cor); outline-offset: -3px; border-radius: 22px; }
+.th-rot { font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; color: var(--cor); font-weight: 700; }
+.th-tit { font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 600; line-height: 1.15; color: var(--texto); hyphens: auto; overflow-wrap: anywhere; }
+.th-sub { color: var(--suave); font-size: 1rem; line-height: 1.5; }
+.th-conta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--cor) 20%, var(--borda)); font-size: .9rem; font-weight: 600; color: var(--texto); }
+.th-mais { color: var(--cor); transition: transform .45s var(--mola); }
+.th-est.aberto .th-mais { transform: rotate(135deg); }
+.th-est.breve .th-card { background: #07211e; border-style: dashed; }
+.th-est.breve .th-tit { color: var(--suave); }
+.th-est.breve .th-conta { color: var(--fraco); }
+
+/* Abertura: o corpo vai de 0 a altura natural (grid 0fr -> 1fr), com mola */
+.th-corpo { display: grid; grid-template-rows: 0fr; min-height: 0; visibility: hidden; transition: grid-template-rows .5s var(--mola), visibility 0s .5s; }
+.th-est.aberto .th-corpo { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .5s var(--mola), visibility 0s; }
+.th-lista { list-style: none; margin: 0; padding: 0 16px; display: grid; gap: 8px; min-height: 0; overflow: hidden; }
+.th-est.aberto .th-lista { overflow-y: auto; padding-bottom: 12px; }
+.th-lista li { opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .4s var(--mola); }
+.th-est.aberto .th-lista li { opacity: 1; transform: none; }
+.th-est.aberto .th-lista li:nth-child(2) { transition-delay: .05s; }
+.th-est.aberto .th-lista li:nth-child(3) { transition-delay: .1s; }
+.th-est.aberto .th-lista li:nth-child(4) { transition-delay: .15s; }
+.th-est.aberto .th-lista li:nth-child(5) { transition-delay: .2s; }
+.th-prog { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "logo nome ir" "logo real ir"; align-items: center; column-gap: 12px; padding: 12px 14px; border-radius: 14px; text-decoration: none; color: var(--texto); background: rgba(255,255,255,.05); border: 1px solid var(--borda); transition: transform .25s var(--mola), border-color .2s; }
+a.th-prog:hover { transform: translateX(3px); border-color: var(--pc, var(--cor)); }
+.th-prog.marca { background: var(--pf); color: var(--pt); border-color: color-mix(in srgb, var(--pc) 35%, transparent); }
+.th-logo { grid-area: logo; height: 28px; width: auto; max-width: 96px; object-fit: contain; }
+.th-nome { grid-area: nome; font-weight: 600; font-size: 1rem; line-height: 1.25; overflow-wrap: anywhere; }
+.th-real { grid-area: real; font-size: .78rem; line-height: 1.3; opacity: .78; }
+.th-ir { grid-area: ir; display: inline-flex; align-items: center; gap: 2px; font-size: .72rem; font-weight: 700; color: var(--pc, var(--cor)); white-space: nowrap; }
+.th-prog.breve { background: transparent; border-style: dashed; color: var(--suave); }
+.th-selo { grid-area: ir; font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--fraco); border: 1px dashed var(--fraco); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+
+.th-barra { position: absolute; left: 24px; right: 24px; bottom: 24px; height: 3px; border-radius: 3px; background: var(--borda); }
+.th-barra span { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--prog, 0)); background: linear-gradient(90deg, var(--ac), var(--dt)); border-radius: 3px; }
+
+.th-topo { padding-bottom: 0; }
+.th-hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.th-h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem) !important; letter-spacing: -.02em; }
+.th-h1 em.s { font-size: 1.08em; padding: 0 .06em; }
+.th-grad { background: linear-gradient(100deg, var(--ac), #c3a6ff 70%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.th-legenda { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; }
+.th-legenda li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; background: rgba(255,255,255,.05); border: 1px solid var(--borda); }
+.th-legenda i { width: 10px; height: 10px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 10px var(--ac); }
+.th-legenda .dt i { background: #c3a6ff; box-shadow: 0 0 10px #c3a6ff; }
+.th-legenda .pr i { background: var(--texto); box-shadow: none; }
+.th-legenda .breve { color: var(--suave); border-style: dashed; }
+.th-legenda .breve i { background: transparent; border: 1.5px dashed var(--fraco); box-shadow: none; }
+/* Lampada do topo: o vidro se desenha, o filamento acende, os raios piscam e os
+   icones de negocio giram em volta. */
+.th-lamp { --lilas: #c3a6ff; position: relative; width: min(100%, 340px); aspect-ratio: 1; margin-left: auto; display: grid; place-items: center; }
+.th-lamp-luz { position: absolute; inset: 22%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--ac) 55%, transparent), transparent 68%); filter: blur(18px); opacity: 0; animation: th-acende 1s 1s ease-out forwards, th-respira 4s 2s ease-in-out infinite; }
+.th-lamp-svg { position: relative; width: 58%; overflow: visible; }
+.th-lamp-svg path, .th-lamp-svg line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.th-lamp-svg .vidro { stroke: var(--texto); stroke-width: 4; stroke-dasharray: 1; stroke-dashoffset: 1; animation: th-traca 1.2s .2s ease-out forwards; }
+.th-lamp-svg .filamento { stroke: var(--ac); stroke-width: 4; stroke-dasharray: 1; stroke-dashoffset: 1; animation: th-traca .7s .9s ease-out forwards; filter: drop-shadow(0 0 6px var(--ac)); }
+.th-lamp-svg .base { fill: var(--suave); opacity: 0; animation: th-aparece .4s .6s forwards; }
+.th-lamp-svg .base.b2 { fill: var(--lilas); animation-delay: .75s; }
+.th-lamp-svg .raio { stroke: #FFD45A; stroke-width: 4; opacity: 0; transform-box: fill-box; transform-origin: center; animation: th-raio 2.6s ease-in-out infinite; }
+.th-lamp-orbita { position: absolute; inset: 0; animation: th-gira 26s linear infinite; }
+.th-lamp-ic { --ang: calc(360deg / var(--n) * var(--i)); position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 1px solid var(--borda); transform: rotate(var(--ang)) translateY(-150px) rotate(calc(-1 * var(--ang))); opacity: 0; animation: th-aparece .5s forwards; animation-delay: calc(1.4s + var(--i) * .15s); }
+.th-lamp-ic svg { animation: th-gira 26s linear infinite reverse; }
+.th-lamp-ic.c0 { color: var(--ac); border-color: color-mix(in srgb, var(--ac) 40%, var(--borda)); }
+.th-lamp-ic.c1 { color: var(--lilas); border-color: color-mix(in srgb, var(--lilas) 40%, var(--borda)); }
+.th-lamp-ic.c2 { color: #FFD45A; border-color: color-mix(in srgb, #FFD45A 40%, var(--borda)); }
+@keyframes th-traca { to { stroke-dashoffset: 0; } }
+@keyframes th-aparece { to { opacity: 1; } }
+@keyframes th-acende { to { opacity: 1; } }
+@keyframes th-respira { 50% { transform: scale(1.12); opacity: .75; } }
+@keyframes th-raio { 0%, 100% { opacity: 0; transform: scale(.6); } 40%, 60% { opacity: .9; transform: scale(1); } }
+@keyframes th-gira { to { transform: rotate(360deg); } }
+
+/* Marcos do inicio (a ideia) e do fim (o mundo) da trilha */
+.th-marco { position: absolute; z-index: 2; transform: translate(-50%, -38px); /* centro do icone (76px) na linha */ display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; width: 200px; }
+.th-marco-ic { position: relative; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; color: var(--ac-txt); background: var(--ac); box-shadow: 0 0 0 8px color-mix(in srgb, var(--ac) 18%, transparent), 0 0 40px color-mix(in srgb, var(--ac) 55%, transparent); }
+.th-marco-ic::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid var(--ac); opacity: 0; animation: th-onda 2.4s ease-out infinite; }
+.th-marco.chegada { transform: translate(-50%, -46px); }
+.th-marco.chegada .th-marco-ic { width: 92px; height: 92px; background: linear-gradient(135deg, var(--ac), #c3a6ff); }
+.th-marco.chegada .th-marco-ic::after { border-color: #c3a6ff; }
+.th-marco.chegada:not([data-chegou]) .th-marco-ic { filter: grayscale(1) brightness(.5); box-shadow: none; }
+.th-marco.chegada:not([data-chegou]) .th-marco-ic::after { animation: none; }
+.th-marco.chegada .th-marco-ic { transition: filter .8s, box-shadow .8s; }
+/* Chegada: o icone salta, o globo gira e duas ondas se abrem */
+.th-marco.chegada[data-chegou] .th-marco-ic { animation: th-chega .9s var(--mola) both; }
+.th-marco.chegada[data-chegou] .th-marco-ic svg { animation: th-gira 6s linear infinite; }
+.th-marco.chegada[data-chegou] .th-marco-ic::before {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%;
+  border: 2px solid var(--ac); animation: th-onda 1.6s ease-out .3s 2 both;
+}
+.th-marco.chegada:not([data-chegou]) .th-marco-txt { opacity: .45; }
+.th-marco.chegada .th-marco-txt { transition: opacity .8s; }
+@keyframes th-chega { 0% { transform: scale(.6); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+.th-marco-txt { display: flex; flex-direction: column; gap: 2px; font-size: .8rem; color: var(--suave); }
+.th-marco-txt b { font-size: 1rem; color: var(--texto); font-weight: 600; }
+.th-marco.comeco .th-marco-txt { position: absolute; top: calc(100% + 4px); }
+.th-marco.comeco { padding-bottom: 0; }
+@keyframes th-onda { 0% { transform: scale(.9); opacity: .8; } 100% { transform: scale(1.5); opacity: 0; } }
+
+@media (max-width: 860px) {
+  .th-hero { grid-template-columns: 1fr; gap: 24px; }
+  .th-lamp { width: min(78%, 280px); margin: 0 auto; }
+  .th-lamp-ic { transform: rotate(var(--ang)) translateY(-118px) rotate(calc(-1 * var(--ang))); width: 38px; height: 38px; margin: -19px; }
+  }
+.tr-fim { margin: 48px 0 96px; padding: 32px; border-radius: 22px; background: var(--card); border: 1px solid var(--borda); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.tr-fim p { margin: 0; font-size: 1.1rem; font-weight: 600; max-width: 560px; }
+
+@media (max-width: 640px) {
+  .th { --topo: 64px; --lc: 78vw; --lc-aberto: 82vw; --z: 1.05; }
+  .th-cab { padding: 20px 20px 16px; }
+  .th-sub { font-size: .92rem; }
+  .th-logo { max-width: 64px; height: 20px; }
+  .th-tela { height: 100svh; padding-bottom: 48px; }
+  .tr-fim { padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .th-est, .th-card, .th-corpo, .th-lista li, .th-mais, .th-no { transition: none; animation: none; }
+  }
+
+/* Elemento de cada etapa: um icone no canto do card, que ganha vida no hover */
+.th-cab { position: relative; }
+.th-ico { position: absolute; top: 22px; right: 24px; width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; color: var(--cor); background: color-mix(in srgb, var(--cor) 14%, transparent); border: 1px solid color-mix(in srgb, var(--cor) 35%, transparent); transition: transform .5s var(--mola), background .4s, color .4s; }
+.th-ico svg { transition: transform .6s var(--mola); }
+.th-card:hover .th-ico, .th-est.aberto .th-ico { background: var(--cor); color: #0b1a17; transform: rotate(-8deg) scale(1.08); }
+.th-card:hover .th-ico svg, .th-est.aberto .th-ico svg { transform: rotate(8deg) scale(1.1); }
+.th-rot, .th-tit { padding-right: 72px; }
+.th-legenda .st i { background: var(--st, #f5b942); box-shadow: 0 0 10px #f5b942; }
+@media (max-width: 760px) { .th-ico { width: 42px; height: 42px; top: 18px; right: 18px; border-radius: 12px; } .th-ico svg { width: 20px; height: 20px; } .th-rot, .th-tit { padding-right: 54px; } }
+
+/* Ferramentas, embaixo da trilha */
+.ferr { scroll-margin-top: 80px; padding-top: 40px; }
+.ferr-topo { margin-bottom: 28px; }
+.ferr-topo h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; margin: 10px 0 12px; }
+.ferr .sec-portas { padding-bottom: 40px; }
+
+/* ===== Milestones do Vale dos Ipes (components/MilestonesSection.tsx) =====
+   A mesma rolagem da trilha: .ms-tela presa (sticky), o JS anda o .ms-trilho
+   para o lado e passa --prog e --acende (ate onde a linha acende). */
+.ms { --a: hsl(var(--accent)); position: relative; background: hsl(var(--chrome)); }
+.ms-tela { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; padding: 84px 0 18px; }
+.ms-nevoa span { position: absolute; width: 50vmax; height: 50vmax; border-radius: 50%; filter: blur(80px); opacity: .14; pointer-events: none; }
+.ms-nevoa span:first-child { background: var(--a); left: -14vmax; top: -10%; transform: translateX(calc(var(--prog, 0) * 50vw)); }
+.ms-nevoa span:last-child { background: #6b2581; right: -18vmax; bottom: -20%; transform: translateX(calc(var(--prog, 0) * -40vw)); }
+
+.ms-topo { position: relative; width: min(1180px, 100% - 40px); margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.ms-tag { font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--a); }
+.ms-h2 { margin-top: 10px; max-width: 560px; font-size: clamp(24px, 3.4vw, 42px); font-weight: 600; line-height: 1.08; letter-spacing: -.02em; }
+.ms-h2 em { font-style: italic; font-weight: 500; background: linear-gradient(90deg, var(--a), #b784d4, #94b338); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ms-ano-caixa { text-align: right; user-select: none; flex-shrink: 0; }
+.ms-ano { display: block; font-size: clamp(56px, 9vw, 120px); font-weight: 700; line-height: .85; letter-spacing: -.05em; color: var(--a); font-variant-numeric: tabular-nums; text-shadow: 0 0 40px color-mix(in srgb, currentColor 35%, transparent); }
+.ms-era-atual { display: block; margin-top: 8px; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+
+.ms-eras { position: relative; width: min(1180px, 100% - 40px); margin: 18px auto 0; display: flex; gap: 8px; overflow-x: auto; }
+.ms-eras button { flex-shrink: 0; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.15); font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,.7); transition: background .3s, color .3s, border-color .3s; }
+.ms-eras button span { margin-right: 8px; opacity: .6; font-variant-numeric: tabular-nums; }
+.ms-eras button:hover { border-color: rgba(255,255,255,.4); }
+.ms-eras button[aria-current] { background: var(--a); border-color: var(--a); color: #fff; }
+
+/* A foto se ajusta a altura do palco (unidade cqh): card de cima + de baixo sempre cabem */
+.ms-palco { position: relative; flex: 1; min-height: 0; margin: 14px 0 10px; container-type: size; }
+.ms-trilho { --fh: clamp(44px, calc(50cqh - 126px), 150px); }
+/* Marco que abre capitulo tem uma linha de titulo a mais: a foto cede o espaco */
+.ms-item:has(.ms-cap) .ms-foto:not(:hover) { height: calc(var(--fh) - 40px); }
+.ms-card:hover .ms-foto { height: min(calc(var(--fw) * var(--ar, .6)), 300px) !important; }
+.ms-trilho { position: absolute; inset: 0 auto 0 0; height: 100%; display: flex; padding: 0 50vw 0 calc(50vw - 22px); will-change: transform; }
+.ms-linha { position: absolute; left: 0; top: 50%; height: 2px; width: 100%; background: rgba(255,255,255,.12); border-radius: 2px; }
+.ms-linha--acesa { width: var(--acende, 0); height: 3px; margin-top: -.5px; background: linear-gradient(90deg, #94b338, var(--a) 60%, #b784d4); box-shadow: 0 0 14px color-mix(in srgb, var(--a) 70%, transparent); }
+
+.ms-item { position: relative; flex-shrink: 0; width: 250px; margin-right: -96px; height: 100%; transition: opacity .5s; }
+.ms-item.apagado { opacity: .14; }
+.ms-item:last-child { margin-right: 0; }
+.ms-no { position: absolute; left: 15px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px hsl(var(--chrome)); transition: transform .4s cubic-bezier(.34,1.5,.5,1), box-shadow .4s; z-index: 2; }
+.ms-item.ativo .ms-no { transform: scale(1.6); box-shadow: 0 0 0 4px hsl(var(--chrome)), 0 0 18px var(--c); }
+.ms-item::before { content: ""; position: absolute; left: 21px; width: 2px; height: 22px; background: linear-gradient(var(--c), transparent); opacity: .7; }
+.ms-item.cima::before { bottom: 50%; background: linear-gradient(to top, var(--c), transparent); }
+.ms-item.baixo::before { top: 50%; }
+
+.ms-card { position: absolute; left: 0; width: 100%; display: flex; flex-direction: column; gap: 10px; padding: 8px 8px 12px; text-align: left; border-radius: 18px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09); backdrop-filter: blur(6px); transition: transform .5s cubic-bezier(.34,1.32,.5,1), border-color .4s, box-shadow .4s, background .4s; }
+.ms-item.cima .ms-card { bottom: calc(50% + 22px); transform-origin: 22px 100%; }
+.ms-item.baixo .ms-card { top: calc(50% + 22px); transform-origin: 22px 0; }
+.ms-card:hover { border-color: color-mix(in srgb, var(--c) 55%, transparent); }
+.ms-item.ativo { z-index: 3; }
+.ms-item.ativo .ms-card { transform: scale(1.04); background: rgba(255,255,255,.08); border-color: var(--c); box-shadow: 0 18px 50px -18px var(--c); }
+
+/* Parada, a imagem preenche a caixa (cover). No hover a caixa cresce ate a
+   proporcao da imagem (--ar, medida no onLoad) e ela aparece inteira; o card
+   de cima cresce para cima e o de baixo para baixo, porque cada um esta preso a linha. */
+.ms-foto { --fw: 232px; display: block; height: var(--fh); border-radius: 12px; background: #fff; overflow: hidden; transition: height .55s cubic-bezier(.34,1.3,.5,1); }
+.ms-foto img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 6px; box-sizing: border-box; }
+.ms-card:hover .ms-foto, .ms-card:focus-visible .ms-foto { height: min(calc(var(--fw) * var(--ar, .6)), 300px); }
+.ms-card:hover .ms-p, .ms-card:focus-visible .ms-p { -webkit-line-clamp: unset; }
+.ms-item:hover { z-index: 6; }
+.ms-foto--ano { display: grid; place-items: center; }
+.ms-foto--ano { padding: 0; background: radial-gradient(circle at 25% 20%, color-mix(in srgb, var(--c) 55%, transparent), transparent 70%), linear-gradient(135deg, color-mix(in srgb, var(--c) 25%, #0b1d1a), #0b1d1a); color: var(--c); font-size: calc(var(--fh) * .48); font-weight: 700; letter-spacing: -.04em; }
+.ms-txt { display: flex; flex-direction: column; gap: 4px; padding: 0 6px; }
+.ms-ano-p { font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--c); font-variant-numeric: tabular-nums; }
+.ms-cap { font-size: 14px; font-weight: 600; line-height: 1.25; color: var(--a); }
+.ms-p { font-size: 13px; line-height: 1.5; font-weight: 300; color: rgba(255,255,255,.72); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ms-p { -webkit-line-clamp: 2; }
+.ms-item.destaque .ms-p { font-weight: 500; color: #fff; }
+.ms-item.ativo .ms-p { color: #fff; }
+
+.ms-base { position: relative; width: min(1180px, 100% - 40px); margin: 6px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.ms-filtro { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 11.5px; }
+.ms-filtro > span { text-transform: uppercase; letter-spacing: .16em; color: rgba(255,255,255,.45); }
+.ms-filtro button { display: flex; align-items: center; gap: 7px; padding: 4px 6px; font-weight: 500; text-transform: uppercase; letter-spacing: .1em; transition: opacity .3s; }
+.ms-filtro button[data-fora] { opacity: .4; }
+.ms-filtro i { width: 10px; height: 10px; border-radius: 50%; }
+.ms-prog { flex: 1; max-width: 360px; display: flex; align-items: center; gap: 12px; font-size: 12px; color: rgba(255,255,255,.45); font-variant-numeric: tabular-nums; }
+.ms-prog div { position: relative; flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; }
+.ms-prog i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--prog, 0)); background: linear-gradient(90deg, #94b338, var(--a), #b784d4); border-radius: 4px; }
+
+@media (max-width: 760px) {
+  .ms-tela { height: 100svh; padding-top: 76px; }
+  .ms-topo { align-items: flex-start; }
+  .ms-h2 { font-size: 22px; max-width: 60vw; }
+  .ms-ano { font-size: 52px; }
+  .ms-item { width: 220px; margin-right: -86px; }
+  .ms-foto { --fw: 202px; }
+  .ms-filtro { display: none; }
+  .ms-prog { max-width: none; }
+}
+
+/* Ecossistema numa pagina so: Vale dos Ipes, Pacto e SRI em sequencia */
+.eco-parte { scroll-margin-top: 56px; }
+.eco-portas { padding-bottom: 72px; }
+.eco-sri { padding: 96px 0; }
+.sri-botoes { position: relative; display: flex; flex-wrap: wrap; gap: 12px; }
+.sri-btn--linha { background: transparent !important; border: 1px solid rgba(23,162,196,.5); color: #F2F2EF !important; }
+
+/* Passar pelo marco: antes ele espera encolhido, perto da linha e sem cor;
+   quando a linha acesa chega, ele salta para o lugar (mola), ganha cor, a
+   haste cresce e o ponto solta uma onda. */
+.ms-item:not([data-passou]):not(.ativo) .ms-card { filter: grayscale(.85) brightness(.6); }
+.ms-item.cima:not([data-passou]):not(.ativo) .ms-card { transform: translateY(16px) scale(.92); }
+.ms-item.baixo:not([data-passou]):not(.ativo) .ms-card { transform: translateY(-16px) scale(.92); }
+.ms-card { transition: transform .7s cubic-bezier(.34,1.45,.5,1), filter .6s, border-color .4s, box-shadow .4s, background .4s; }
+.ms-item::before { transition: transform .5s ease-out; }
+.ms-item.cima::before { transform-origin: bottom; }
+.ms-item.baixo::before { transform-origin: top; }
+.ms-item:not([data-passou]):not(.ativo)::before { transform: scaleY(0); }
+.ms-item:not([data-passou]):not(.ativo) .ms-no { background: hsl(var(--chrome)); box-shadow: 0 0 0 4px hsl(var(--chrome)), inset 0 0 0 2px var(--c); }
+.ms-no::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--c); opacity: 0; }
+.ms-item[data-passou] .ms-no::after { animation: ms-onda .9s ease-out 1; }
+@keyframes ms-onda { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ms-card, .ms-item::before { transition: none; } .ms-item[data-passou] .ms-no::after { animation: none; } }

@@ -6,15 +6,15 @@ import type { ReactNode } from "react";
 import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import Invista from "./pages/Invista";
-import Pacto from "./pages/Pacto";
+import Ecossistema from "./pages/Ecossistema";
 import Secao, { EmObra } from "./pages/Secao";
 import Atendimento from "./pages/Atendimento";
-import ValeDosIpes from "./pages/ValeDosIpes";
 import Sandbox from "./pages/Sandbox";
 import VitrineVdi, { ItemVitrine } from "./pages/VitrineVdi";
+import Programas from "./pages/Programas";
 import NotFound from "./pages/NotFound";
 import RolaAoTrocar from "@/components/RolaAoTrocar";
-import { ATENDIMENTO, NOTICIAS, REDIRECIONA, SECOES } from "@/data/menu";
+import { ATENDIMENTO, FERRAMENTAS, NOTICIAS, REDIRECIONA, SECOES } from "@/data/menu";
 
 const queryClient = new QueryClient();
 
@@ -23,18 +23,18 @@ const queryClient = new QueryClient();
  * a fase delas nao chega. As demais rotas saem de src/data/menu.ts.
  */
 const PRONTAS: Record<string, ReactNode> = {
-  // O Pacto e o LVRS+ (fase 3): a pagina do Pacto, enxuta, mora aqui.
-  "/ecossistema/lvrs": <Pacto />,
-  "/ecossistema/vale-dos-ipes": <ValeDosIpes />,
   // Fase 4 (estrutura/fase-4.md). O Cinturao espera o site proprio.
   "/conexoes/vitrine-vdi": <VitrineVdi />,
+  // Fase 5 (estrutura/empreenda.md).
+  "/empreenda/trilha": <Programas />,
   "/conexoes/sandbox": <Sandbox />,
 };
 
-/** Endereco antigo -> novo, mantendo ?busca e #ancora. */
+/** Endereco antigo -> novo, mantendo ?busca e #ancora (a ancora de quem chega vale mais que a do destino). */
 function Redireciona({ para }: { para: string }) {
   const { search, hash } = useLocation();
-  return <Navigate to={`${para}${search}${hash}`} replace />;
+  const [caminho, ancora] = para.split("#");
+  return <Navigate to={`${caminho}${search}${hash || (ancora ? `#${ancora}` : "")}`} replace />;
 }
 
 /** Pagina que e outro site (Premio, SRI): quem digita o endereco vai para la. */
@@ -57,11 +57,13 @@ const App = () => (
           <RolaAoTrocar />
           <Routes>
             <Route path="/" element={<Invista />} />
-            {SECOES.map((s) => (
-              <Route key={s.slug} path={s.slug} element={<Secao secao={s} />} />
+            {SECOES.filter((s) => !REDIRECIONA[s.slug]).map((s) => (
+              <Route key={s.slug} path={s.slug} element={s.id === "ecossistema" ? <Ecossistema /> : <Secao secao={s} />} />
             ))}
+            {/* O endereco antigo de cada ferramenta leva ao site dela. */}
+            {FERRAMENTAS.map((p) => p.externo && <Route key={p.slug} path={p.slug} element={<SaiPara url={p.externo} />} />)}
             {SECOES.flatMap((s) =>
-              s.paginas.map((p) => (
+              s.paginas.filter((p) => !REDIRECIONA[p.slug]).map((p) => (
                 <Route key={p.slug} path={p.slug} element={p.externo ? <SaiPara url={p.externo} /> : PRONTAS[p.slug] ?? <EmObra secao={s} pagina={p} />} />
               )),
             )}

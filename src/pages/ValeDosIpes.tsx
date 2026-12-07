@@ -13,16 +13,17 @@ import MapaAtores from "@/components/MapaAtores";
  * nele (com consentimento LGPD).
  */
 
-export default function ValeDosIpes() {
+/** O conteudo, para a pagina do Ecossistema (04/12/2026: tudo numa pagina so). */
+export function ConteudoVale() {
   return (
-    <Pagina titulo="Vale dos Ipês" vertical="vale">
+    <>
       <header className="vdi-topo">
         <span className="vdi-fio vdi-fio--l" aria-hidden="true" />
         <span className="vdi-fio vdi-fio--r" aria-hidden="true" />
         <span className="vdi-fio vdi-fio--v" aria-hidden="true" />
         <div className="lv-wrap vdi-topo-grid">
           <div>
-            <Link className="lv-tag" to="/ecossistema">Ecossistema</Link>
+            <span className="lv-tag">Vale dos Ipês</span>
             <h1>O ecossistema de inovação de Lavras.</h1>
             <p className="lv-lead">
               O Vale dos Ipês é a rede de quem inova em Lavras: universidades, centros de pesquisa, empresas,
@@ -79,6 +80,14 @@ export default function ValeDosIpes() {
           </div>
         </div>
       </section>
+    </>
+  );
+}
+
+export default function ValeDosIpes() {
+  return (
+    <Pagina titulo="Vale dos Ipês" vertical="vale">
+      <ConteudoVale />
     </Pagina>
   );
 }

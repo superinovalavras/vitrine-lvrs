@@ -37,7 +37,7 @@ export default function MenuSite() {
         <ul className="eco-site">
           {SECOES.map((s) => (
             <li key={s.id} className="eco-item">
-              <Link to={s.slug} aria-current={s.id === atual ? "page" : undefined} aria-haspopup="true">
+              <Link to={s.abre ?? s.slug} aria-current={s.id === atual ? "page" : undefined} aria-haspopup="true">
                 {s.titulo} <span className="seta" aria-hidden="true">▾</span>
               </Link>
               <div className="eco-drop">
@@ -73,7 +73,7 @@ export default function MenuSite() {
           <div className="eco-grid">
             {SECOES.map((s) => (
               <div key={s.id}>
-                <h5><Link to={s.slug}>{s.titulo}</Link></h5>
+                <h5><Link to={s.abre ?? s.slug}>{s.titulo}</Link></h5>
                 {s.paginas.map((p) =>
                   p.externo ? (
                     <a key={p.slug} href={p.externo} target="_blank" rel="noopener noreferrer">

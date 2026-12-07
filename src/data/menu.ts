@@ -25,6 +25,13 @@ export type PaginaMenu = {
   /** Logo (versao para fundo escuro) e cor da marca, usados no card da secao. */
   logo?: string;
   cor?: string;
+  /** Animacao propria no lugar do logo (ver Porta em pages/Secao.tsx). */
+  arte?: "globo-banca" | "foguete" | "grafico-abra";
+  /** Logo ou arte centrada na faixa (simbolo sozinho, icone). */
+  centro?: boolean;
+  /** Fundo e texto do site da marca: o card inteiro veste a identidade dela. */
+  fundo?: string;
+  texto?: string;
 };
 
 export type Secao = {
@@ -33,6 +40,8 @@ export type Secao = {
   slug: string;
   /** Uma frase de abertura na pagina de entrada da secao. */
   resumo?: string;
+  /** Para onde o item do menu leva, quando nao e a pagina de entrada da secao. */
+  abre?: string;
   paginas: PaginaMenu[];
 };
 
@@ -50,7 +59,7 @@ export const SECOES: Secao[] = [
     id: "ecossistema",
     titulo: "Ecossistema",
     slug: "/ecossistema",
-    resumo: "Quem faz a inovação acontecer em Lavras: a comunidade, a política pública, quem se destaca e a rede regional.",
+    resumo: "Quem faz a inovação acontecer em Lavras: a comunidade, a política pública e a rede regional.",
     paginas: [
       // Fase 3 (19/11/2026, estrutura/fase-3.md): cada card na cor da propria marca.
       {
@@ -59,20 +68,18 @@ export const SECOES: Secao[] = [
         logo: "/marca/vale-dos-ipes-branco.webp", cor: "#e66f11",
       },
       {
-        // O Pacto e o LVRS+: uma pagina so (politica publica). Sem logo nem
-        // amarelo aqui: a marca LVRS+ so aparece na pagina dela (regra 9).
-        titulo: "LVRS+", slug: "/ecossistema/lvrs", status: "pronto",
+        // O Pacto e o LVRS+: uma pagina so (politica publica). 04/12/2026: o
+        // Ramon pediu o card com o nome e o logo do Pacto (LVRS+ em amarelo).
+        titulo: "Pacto pela Inovação", slug: "/ecossistema/lvrs", status: "pronto",
         resumo: "O Pacto Lavras pela Inovação: missões, macrodesafios, os 12 projetos e a governança.",
+        logo: "/marca/lvrs-pacto.png", cor: "#facc05",
       },
-      {
-        titulo: "Prêmio de Inovação", slug: "/ecossistema/premio", status: "pronto",
-        resumo: "Reconhece pessoas, empresas e instituições que inovam em Lavras.",
-        externo: "https://premio.lvrs.com.br", logo: "/marca/premio-branco.webp", cor: "#0d8049",
-      },
+      // 04/12/2026: o Ecossistema fica com 3 cards (Vale dos Ipes, Pacto e SRI);
+      // o Premio saiu daqui.
       {
         titulo: "SRI Sul de Minas", slug: "/ecossistema/sri", status: "pronto",
         resumo: "Lavras e mais cinco cidades atuando juntas como um Sistema Regional de Inovação.",
-        externo: "https://srisuldeminas.govup.io/", logo: "/sri/sri-logo-branco.png", cor: "#17A2C4",
+        logo: "/sri/sri-logo-branco.png", cor: "#17A2C4",
       },
     ],
   },
@@ -99,12 +106,22 @@ export const SECOES: Secao[] = [
     ],
   },
   {
+    // 04/12/2026: clicar em "Empreenda" leva direto a trilha; o menu tem a
+    // trilha e as ferramentas (Banca, Abra sua empresa, Observatorio e o que vier).
     id: "empreenda",
     titulo: "Empreenda",
     slug: "/empreenda",
+    abre: "/empreenda/trilha",
     paginas: [
-      { titulo: "Abra sua empresa", slug: "/empreenda/abra-sua-empresa", status: "novo", siteAtual: "https://abrasuaempresa.lvrs.com.br" },
-      { titulo: "Banca de Ideias", slug: "/empreenda/banca-de-ideias", status: "parcial", siteAtual: "https://ideias.lvrs.com.br" },
+      {
+        titulo: "Trilha empreendedora", slug: "/empreenda/trilha", status: "parcial",
+        resumo: "A trilha de quem empreende em Lavras, do primeiro evento à empresa que cresce, com os programas de cada etapa.",
+        arte: "foguete",
+      },
+      {
+        titulo: "Ferramentas", slug: "/empreenda/ferramentas", status: "novo",
+        resumo: "Ferramentas gratuitas para quem empreende: testar a ideia, abrir a empresa e conhecer o ecossistema em números.",
+      },
     ],
   },
   {
@@ -120,6 +137,34 @@ export const SECOES: Secao[] = [
   },
 ];
 
+/**
+ * Ferramentas de quem empreende (/empreenda/ferramentas). Cada uma e um site
+ * proprio e o card veste a identidade dele. Ferramenta nova entra aqui.
+ */
+export const FERRAMENTAS: PaginaMenu[] = [
+  {
+    titulo: "Banca de Ideias", slug: "/empreenda/banca-de-ideias", status: "pronto",
+    resumo: "Teste sua ideia de negócio com uma banca de pessoas simuladas, que avaliam, testam e indicam. Grátis.",
+    externo: "https://ideias.lvrs.com.br",
+    // Sem logo do Vale dos Ipes: a faixa mostra o globo das 1.000 pessoas, do reel da Banca.
+    arte: "globo-banca", cor: "#b45ccf", fundo: "#161418", texto: "#F3EEF5",
+  },
+  {
+    titulo: "Abra sua empresa", slug: "/empreenda/abra-sua-empresa", status: "pronto",
+    resumo: "O passo a passo para abrir sua empresa em Lavras, com o link de cada sistema.",
+    externo: "https://abrasuaempresa.lvrs.com.br",
+    // Identidade do site (marcas/abrasuaempresa): azul-marinho e amarelo.
+    logo: "/marca/abrasuaempresa-simbolo-branco.png", arte: "grafico-abra", cor: "#FFD700", fundo: "#003366", texto: "#FFFFFF",
+  },
+  {
+    titulo: "Observatório VDI", slug: "/empreenda/observatorio", status: "pronto",
+    resumo: "O censo do Vale dos Ipês: a maturidade das startups da cidade, medida a cada seis meses.",
+    externo: "https://observatorio.lvrs.com.br",
+    // Cores do site do Observatorio: azul profundo com verde de destaque.
+    logo: "/iniciativas/observatorio.png", cor: "#00F5A0", fundo: "#0A2540", texto: "#FFFFFF",
+  },
+];
+
 /** Fora das 5 secoes: aparecem no menu como link direto. */
 export const NOTICIAS = { titulo: "Notícias e agenda", curto: "Notícias", slug: "/noticias" };
 export const ATENDIMENTO = { titulo: "Atendimento ao investidor", curto: "Atendimento", slug: "/atendimento" };
@@ -127,9 +172,18 @@ export const ATENDIMENTO = { titulo: "Atendimento ao investidor", curto: "Atendi
 /** Enderecos antigos que continuam funcionando (tambem no vercel.json, como 301). */
 export const REDIRECIONA: Record<string, string> = {
   // O Pacto e o LVRS+ (fase 3): os enderecos do Pacto levam a pagina LVRS+.
-  "/pacto": "/ecossistema/lvrs",
-  "/ecossistema/pacto": "/ecossistema/lvrs",
-  "/iniciativas": "/ecossistema/lvrs",
+  "/pacto": "/ecossistema#lvrs",
+  "/ecossistema/pacto": "/ecossistema#lvrs",
+  "/iniciativas": "/ecossistema#lvrs",
+  // Ecossistema numa pagina so (04/12/2026): cada parte e uma ancora.
+  "/ecossistema/vale-dos-ipes": "/ecossistema#vale-dos-ipes",
+  "/ecossistema/lvrs": "/ecossistema#lvrs",
+  "/ecossistema/sri": "/ecossistema#sri",
+  // Empreenda (04/12/2026): a secao abre na trilha, que era /empreenda/programas.
+  "/empreenda": "/empreenda/trilha",
+  "/empreenda/programas": "/empreenda/trilha",
+  // As ferramentas ficam embaixo da trilha, na mesma pagina; o menu leva direto a elas.
+  "/empreenda/ferramentas": "/empreenda/trilha#ferramentas",
 };
 
 /** A secao a que um caminho pertence (para marcar o menu). */
