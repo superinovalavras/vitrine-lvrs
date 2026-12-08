@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useState, ReactNode } from "react";
 import { t, type Language } from "./translations";
 import { IDIOMAS, localeDe } from "./idiomas";
 
@@ -7,6 +7,8 @@ interface LanguageContextType {
   setLang: (l: Language) => void;
   /** Texto escrito na hora: L("Contato", "Contact"). Os outros idiomas vem do dicionario. */
   L: (pt: string, en: string) => string;
+  /** true dentro de SoPortugues: a pagina ainda nao foi traduzida e o seletor some. */
+  fixo?: boolean;
 }
 
 const LanguageContext = createContext<LanguageContextType>({
@@ -44,7 +46,8 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  useEffect(() => {
+  // Layout effect: roda antes do efeito de SoPortugues, que entao tem a ultima palavra.
+  useLayoutEffect(() => {
     document.documentElement.lang = localeDe(lang);
   }, [lang]);
 
@@ -54,3 +57,20 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
 };
 
 export const useLanguage = () => useContext(LanguageContext);
+
+/**
+ * Paginas que ainda nao foram traduzidas (fase 9 do REPAGINACAO.md): mostram
+ * tudo em portugues, inclusive as partes que vieram da home ja traduzidas, e
+ * escondem o seletor. A escolha da pessoa continua guardada e volta na home.
+ * Na fase 9, cada pagina traduzida sai daqui.
+ */
+export const SoPortugues = ({ children }: { children: ReactNode }) => {
+  const { lang, setLang } = useContext(LanguageContext);
+  useEffect(() => {
+    document.documentElement.lang = localeDe("pt");
+    return () => {
+      document.documentElement.lang = localeDe(lang);
+    };
+  }, [lang]);
+  return <LanguageContext.Provider value={{ lang: "pt", setLang, L: (pt) => pt, fixo: true }}>{children}</LanguageContext.Provider>;
+};

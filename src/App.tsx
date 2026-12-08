@@ -2,25 +2,32 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import type { ReactNode } from "react";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
 import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import Invista from "./pages/Invista";
-import Ecossistema from "./pages/Ecossistema";
 import Secao, { EmObra } from "./pages/Secao";
-import Atendimento from "./pages/Atendimento";
-import Sandbox from "./pages/Sandbox";
-import VitrineVdi, { ItemVitrine } from "./pages/VitrineVdi";
-import Programas from "./pages/Programas";
 import NotFound from "./pages/NotFound";
 import RolaAoTrocar from "@/components/RolaAoTrocar";
+import CabecalhoDaRota from "@/components/CabecalhoDaRota";
 import { ATENDIMENTO, FERRAMENTAS, NOTICIAS, REDIRECIONA, SECOES } from "@/data/menu";
+
+// A home e as paginas em construcao vem no pacote inicial; as paginas grandes
+// so baixam quando a pessoa entra nelas.
+const Ecossistema = lazy(() => import("./pages/Ecossistema"));
+const Atendimento = lazy(() => import("./pages/Atendimento"));
+const Sandbox = lazy(() => import("./pages/Sandbox"));
+const VitrineVdi = lazy(() => import("./pages/VitrineVdi"));
+const ItemVitrine = lazy(() => import("./pages/VitrineVdi").then((m) => ({ default: m.ItemVitrine })));
+const Programas = lazy(() => import("./pages/Programas"));
 
 const queryClient = new QueryClient();
 
 /**
  * Paginas que ja tem conteudo e entram no lugar do "em construcao" enquanto
  * a fase delas nao chega. As demais rotas saem de src/data/menu.ts.
+ * Pagina nova aqui entra tambem em PAGINAS_PRONTAS (src/data/seo.ts), que a
+ * tira do noindex e a poe no sitemap.
  */
 const PRONTAS: Record<string, ReactNode> = {
   // Fase 4 (estrutura/fase-4.md). O Cinturao espera o site proprio.
@@ -39,7 +46,9 @@ function Redireciona({ para }: { para: string }) {
 
 /** Pagina que e outro site (Premio, SRI): quem digita o endereco vai para la. */
 function SaiPara({ url }: { url: string }) {
-  window.location.replace(url);
+  useEffect(() => {
+    window.location.replace(url);
+  }, [url]);
   return null;
 }
 
@@ -53,8 +62,10 @@ const App = () => (
       <Toaster />
       <Sonner />
       <LanguageProvider>
-        <BrowserRouter>
+        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <RolaAoTrocar />
+          <CabecalhoDaRota />
+          <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Invista />} />
             {SECOES.filter((s) => !REDIRECIONA[s.slug]).map((s) => (
@@ -76,6 +87,7 @@ const App = () => (
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
         </BrowserRouter>
       </LanguageProvider>
     </TooltipProvider>

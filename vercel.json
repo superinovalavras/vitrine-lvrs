@@ -1,11 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
-    { "source": "/pacto", "destination": "/ecossistema/lvrs", "permanent": true },
-    { "source": "/ecossistema/pacto", "destination": "/ecossistema/lvrs", "permanent": true },
-    { "source": "/iniciativas", "destination": "/ecossistema/lvrs", "permanent": true },
+    { "source": "/pacto", "destination": "/ecossistema#lvrs", "permanent": true },
+    { "source": "/ecossistema/pacto", "destination": "/ecossistema#lvrs", "permanent": true },
+    { "source": "/iniciativas", "destination": "/ecossistema#lvrs", "permanent": true },
+    { "source": "/ecossistema/vale-dos-ipes", "destination": "/ecossistema#vale-dos-ipes", "permanent": true },
+    { "source": "/ecossistema/lvrs", "destination": "/ecossistema#lvrs", "permanent": true },
+    { "source": "/ecossistema/sri", "destination": "/ecossistema#sri", "permanent": true },
+    { "source": "/empreenda", "destination": "/empreenda/trilha", "permanent": false },
     { "source": "/empreenda/programas", "destination": "/empreenda/trilha", "permanent": true },
-    { "source": "/empreenda", "destination": "/empreenda/trilha", "permanent": false }
+    { "source": "/empreenda/ferramentas", "destination": "/empreenda/trilha#ferramentas", "permanent": true },
+    { "source": "/empreenda/banca-de-ideias", "destination": "https://ideias.lvrs.com.br", "permanent": false },
+    { "source": "/empreenda/abra-sua-empresa", "destination": "https://abrasuaempresa.lvrs.com.br", "permanent": false },
+    { "source": "/empreenda/observatorio", "destination": "https://observatorio.lvrs.com.br", "permanent": false }
   ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

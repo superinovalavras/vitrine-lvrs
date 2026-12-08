@@ -8,7 +8,7 @@ import { IDIOMAS } from "@/i18n/idiomas";
  * 06/10/2026). Fecha ao escolher, ao clicar fora ou com Esc.
  */
 export default function SeletorIdioma() {
-  const { lang, setLang, L } = useLanguage();
+  const { lang, setLang, L, fixo } = useLanguage();
   const [aberto, setAberto] = useState(false);
   const caixa = useRef<HTMLDivElement>(null);
   const atual = IDIOMAS.find((i) => i.id === lang)!;
@@ -26,6 +26,8 @@ export default function SeletorIdioma() {
       document.removeEventListener("keydown", esc);
     };
   }, [aberto]);
+
+  if (fixo) return null;
 
   return (
     <div className="idioma" ref={caixa} data-aberto={aberto ? "" : undefined}>

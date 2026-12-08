@@ -1,26 +1,25 @@
 import { Link } from "react-router-dom";
+import Pagina from "@/components/Pagina";
 
+/**
+ * Endereco que nao existe: com menu e rodape, para a pessoa seguir navegando.
+ * O noindex vem de CabecalhoDaRota (rota fora de src/data/seo.ts).
+ */
 const NotFound = () => (
-  <div className="flex min-h-screen flex-col items-center justify-center bg-background px-6 text-center">
-
-    <p className="mt-12 text-[13px] font-medium uppercase tracking-[0.22em] text-accent">
-      Página não encontrada
-    </p>
-    <h1 className="mt-4 max-w-lg text-[clamp(24px,5vw,34px)] font-medium leading-tight tracking-[-0.02em]">
-      Esse endereço não existe por aqui.
-    </h1>
-    <p className="mt-4 max-w-md text-[15px] font-light leading-relaxed text-white/65">
-      Pode ter sido um link antigo ou um erro de digitação.
-    </p>
-
-    <Link
-      to="/"
-      className="mt-10 inline-flex items-center gap-3 rounded-xl bg-accent px-8 py-4 text-[15px] font-semibold text-accent-foreground transition-transform hover:-translate-y-0.5"
-    >
-      Voltar para o início
-      <span aria-hidden="true">→</span>
-    </Link>
-  </div>
+  <Pagina titulo="Página não encontrada">
+    <header className="ini-topo">
+      <div className="lv-wrap">
+        <span className="lv-tag">Página não encontrada</span>
+        <h1>Esse endereço não existe por aqui.</h1>
+        <p className="lv-lead">Pode ter sido um link antigo ou um erro de digitação.</p>
+      </div>
+    </header>
+    <section className="lv-wrap obra">
+      <Link className="lv-btn" to="/">
+        Voltar para o início <span aria-hidden="true">→</span>
+      </Link>
+    </section>
+  </Pagina>
 );
 
 export default NotFound;
