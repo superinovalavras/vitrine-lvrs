@@ -58,7 +58,7 @@ body.no-palco .eco { transform: translateY(-100%); }
 .v1-hero .h1 .linha { display: block; overflow: hidden; padding-top: .16em; margin-top: -.16em; padding-bottom: .06em; margin-bottom: -.06em; }
 .v1-hero .h1 .linha > span { display: block; }
 .v1-hero .h1 .cor { color: var(--agro-txt); }
-.v1-hero .texto p { font-size: clamp(16px, min(1.5vw, 2.4vh), 21px); line-height: 1.55; max-width: 38ch; margin: min(28px, 3vh) 0 min(32px, 3.4vh); }
+.v1-hero .texto p:not(.h1) { font-size: clamp(16px, min(1.5vw, 2.4vh), 21px); line-height: 1.55; max-width: 38ch; margin: min(28px, 3vh) 0 min(32px, 3.4vh); }
 .v1-hero .acoes { display: flex; gap: 12px; flex-wrap: wrap; }
 .v1-hero .claro .h1, .v1-hero .claro p { color: var(--creme); }
 .v1-hero .claro .h1 .cor { color: #7fd08a; }
