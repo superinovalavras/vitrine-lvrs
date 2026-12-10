@@ -39,7 +39,7 @@ export function Porta({ pagina: p, ordem }: { pagina: PaginaMenu; ordem: number 
     "--c": p.cor ?? "hsl(var(--accent))",
     animationDelay: `${ordem * 90}ms`,
     ...(p.fundo && {
-      "--card": p.fundo, "--chrome": p.fundo,
+      "--cartao": p.fundo, "--faixa": p.fundo,
       "--texto": p.texto ?? "#fff",
       "--suave": `color-mix(in srgb, ${p.texto ?? "#fff"} 78%, transparent)`,
       "--borda": `color-mix(in srgb, ${p.texto ?? "#fff"} 16%, transparent)`,
