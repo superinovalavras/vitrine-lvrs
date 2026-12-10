@@ -888,9 +888,12 @@ a.th-prog:hover { transform: translateX(3px); border-color: var(--pc, var(--cor)
 
 /* A foto se ajusta a altura do palco (unidade cqh): card de cima + de baixo sempre cabem */
 .ms-palco { position: relative; flex: 1; min-height: 0; margin: 14px 0 10px; container-type: size; }
-.ms-trilho { --fh: clamp(44px, calc(50cqh - 126px), 150px); }
+.ms-trilho { --fh: clamp(0px, calc(50cqh - 146px), 150px); }
+/* Palco baixo (tela de notebook, janela curta): sem espaco para a foto, o card
+   fica so com o texto, para nao invadir a legenda embaixo (10/12/2026). */
+@container (max-height: 360px) { .ms-card .ms-foto { display: none; } }
 /* Marco que abre capitulo tem uma linha de titulo a mais: a foto cede o espaco */
-.ms-item:has(.ms-cap) .ms-foto:not(:hover) { height: calc(var(--fh) - 40px); }
+.ms-item:has(.ms-cap) .ms-foto:not(:hover) { height: max(28px, calc(var(--fh) - 24px)); }
 .ms-card:hover .ms-foto { height: min(calc(var(--fw) * var(--ar, .6)), 300px) !important; }
 .ms-trilho { position: absolute; inset: 0 auto 0 0; height: 100%; display: flex; padding: 0 50vw 0 calc(50vw - 22px); will-change: transform; }
 .ms-linha { position: absolute; left: 0; top: 50%; height: 2px; width: 100%; background: hsl(var(--tinta) / .12); border-radius: 2px; }
@@ -940,6 +943,13 @@ a.th-prog:hover { transform: translateX(3px); border-color: var(--pc, var(--cor)
 .ms-prog div { position: relative; flex: 1; height: 4px; border-radius: 4px; background: hsl(var(--tinta) / .1); overflow: hidden; }
 .ms-prog i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--prog, 0)); background: linear-gradient(90deg, #94b338, var(--a), #b784d4); border-radius: 4px; }
 
+/* Tela baixa: o titulo e o ano encolhem com a altura, e o palco ganha espaco */
+@media (max-height: 820px) {
+  .ms-tela { padding-top: 64px; }
+  .ms-h2 { font-size: clamp(22px, min(3.4vw, 5.4vh), 42px); }
+  .ms-ano { font-size: clamp(48px, min(9vw, 15vh), 120px); }
+  .ms-eras { margin-top: 12px; }
+}
 @media (max-width: 760px) {
   .ms-tela { height: 100svh; padding-top: 76px; }
   .ms-topo { align-items: flex-start; }
