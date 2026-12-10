@@ -65,21 +65,21 @@ export const SECOES: Secao[] = [
       {
         titulo: "Vale dos Ipês", slug: "/ecossistema/vale-dos-ipes", status: "novo",
         resumo: "O ecossistema de inovação e empreendedorismo de Lavras. É de quem inova na cidade, não de uma pessoa ou empresa.",
-        logo: "/marca/vale-dos-ipes-branco.webp", cor: "#e66f11",
+        logo: "/marca/vale-dos-ipes-branco.webp", cor: "#e66f11", fundo: "#012928", texto: "#FFFFFF",
       },
       {
         // O Pacto e o LVRS+: uma pagina so (politica publica). 04/12/2026: o
         // Ramon pediu o card com o nome e o logo do Pacto (LVRS+ em amarelo).
         titulo: "Pacto pela Inovação", slug: "/ecossistema/lvrs", status: "pronto",
         resumo: "O Pacto Lavras pela Inovação: missões, macrodesafios, os 12 projetos e a governança.",
-        logo: "/marca/lvrs-pacto.png", cor: "#facc05",
+        logo: "/marca/lvrs-pacto.png", cor: "#facc05", fundo: "#012928", texto: "#FFFFFF",
       },
       // 04/12/2026: o Ecossistema fica com 3 cards (Vale dos Ipes, Pacto e SRI);
       // o Premio saiu daqui.
       {
         titulo: "SRI Sul de Minas", slug: "/ecossistema/sri", status: "pronto",
         resumo: "Lavras e mais cinco cidades atuando juntas como um Sistema Regional de Inovação.",
-        logo: "/sri/sri-logo-branco.png", cor: "#17A2C4",
+        logo: "/sri/sri-logo-branco.png", cor: "#17A2C4", fundo: "#0F1E2E", texto: "#F2F2EF",
       },
     ],
   },
@@ -90,7 +90,7 @@ export const SECOES: Secao[] = [
     paginas: [
       {
         // Fase 4 (19/11/2026, estrutura/fase-4.md): vitrine do Vale dos Ipes, no laranja dele.
-        titulo: "Vitrine VDI", slug: "/conexoes/vitrine-vdi", status: "pronto", cor: "#e66f11",
+        titulo: "Vitrine VDI", slug: "/conexoes/vitrine-vdi", status: "pronto", cor: "#e66f11", fundo: "#012928", texto: "#FFFFFF",
         resumo: "O jeito mais rápido e direto de achar oportunidades: pesquisas, pesquisadores e startups.",
       },
       {
@@ -100,7 +100,7 @@ export const SECOES: Secao[] = [
       {
         // Identidade do Sandbox Lavras (marcas/sandbox).
         titulo: "Sandbox", slug: "/conexoes/sandbox", status: "pronto",
-        logo: "/marca/sandbox-branco.webp", cor: "#1b8fa8",
+        logo: "/marca/sandbox-branco.webp", cor: "#1b8fa8", fundo: "#0a4d5d", texto: "#FFFFFF",
         resumo: "O investidor traz uma solução para Lavras e a testa com segurança.",
       },
     ],

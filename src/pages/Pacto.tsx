@@ -89,7 +89,7 @@ const Pagina = () => {
 
   return (
     // A cor e sempre a do Pacto (amarelo): as missoes sao do Pacto, nao verticais.
-    <div id="topo" data-vertical="pacto" className="min-h-screen bg-background">
+    <div id="topo" data-vertical="pacto" data-tema="marca" className="min-h-screen bg-background">
       <a href="#conteudo" className="skip-to-content">
         Pular para o conteúdo
       </a>
@@ -143,7 +143,7 @@ export function ConteudoPacto() {
 export function PactoEmbutido() {
   return (
     <AbaPactoProvider>
-      <div data-vertical="pacto" className="bg-background">
+      <div data-vertical="pacto" data-tema="marca" className="bg-background text-foreground">
         <MioloPacto />
       </div>
     </AbaPactoProvider>

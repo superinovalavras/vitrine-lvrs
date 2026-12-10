@@ -1,84 +1,74 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Kaushan+Script&family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Identidade da cidade, v1 (marcas/lavras/Lavras-identidade-v1.pdf, 08/12/2026):
+   creme de fundo, verde profundo no texto, Anton em caixa alta nos titulos e
+   Inter no texto. "A forma fica, a cor muda": cada vocacao tem dois tons,
+   o vivo (blocos, logo, paineis) e o de texto (AA sobre o creme).
+   Fontes auto-hospedadas (@fontsource), importadas em main.tsx. */
 @layer base {
   :root {
-    /* Marca LVRS+ — valores amostrados do PDF da UONA. Ver marca/README.md */
-    --background: 178 95% 8%;      /* #012928 verde profundo */
-    --foreground: 0 0% 100%;
+    --background: 39 53% 93%;      /* #F6EFE2 creme */
+    --foreground: 160 62% 14%;     /* #0E3B2C verde profundo */
+    --chrome: 39 45% 89%;          /* faixa das abas, um tom abaixo do creme */
 
-    --chrome: 178 100% 5%;         /* #001B1A faixa das abas */
+    --card: 43 100% 99%;           /* #FFFDF8 branco quente */
+    --card-foreground: 160 62% 14%;
+    --popover: 43 100% 99%;
+    --popover-foreground: 160 62% 14%;
 
-    --card: 178 60% 11%;
-    --card-foreground: 0 0% 100%;
+    --primary: 160 62% 14%;
+    --primary-foreground: 39 53% 93%;
+    --secondary: 39 40% 88%;
+    --secondary-foreground: 160 62% 14%;
+    --muted: 39 35% 88%;
+    --muted-foreground: 160 22% 30%;
 
-    --popover: 178 95% 8%;
-    --popover-foreground: 0 0% 100%;
 
-    --primary: 151 82% 28%;        /* #0D8049 verde LVRS */
-    --primary-foreground: 0 0% 100%;
+    --glow: 127 47% 31%;
+    --gradient-start: 39 53% 93%;
+    --gradient-end: 39 45% 89%;
 
-    --secondary: 178 50% 14%;
-    --secondary-foreground: 0 0% 100%;
+    --destructive: 4 64% 45%;
+    --destructive-foreground: 43 100% 99%;
 
-    --muted: 178 30% 17%;
-    --muted-foreground: 0 0% 72%;
+    --border: 160 20% 80%;
+    --input: 160 20% 75%;
+    --ring: 160 62% 14%;
 
-    --accent: 48 100% 50%;         /* #FFCD00 amarelo — vertical Pacto, padrao */
-    --accent-foreground: 178 95% 8%;
+    --radius: 0.875rem;
 
-    --icon: 48 100% 50%;
-
-    --glow: 48 100% 50%;
-    --gradient-start: 178 95% 8%;
-    --gradient-end: 151 82% 28%;
-
-    --destructive: 358 63% 54%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 178 25% 20%;
-    --input: 163 25% 18%;
-    --ring: 147 25% 63%;
-
-    --radius: 1.25rem;
-
-    --sidebar-background: 168 60% 7%;
-    --sidebar-foreground: 145 30% 85%;
-    --sidebar-primary: 147 25% 63%;
-    --sidebar-primary-foreground: 168 60% 7%;
-    --sidebar-accent: 163 50% 10%;
-    --sidebar-accent-foreground: 145 30% 85%;
-    --sidebar-border: 163 25% 18%;
-    --sidebar-ring: 147 25% 63%;
+    --sidebar-background: 39 45% 89%;
+    --sidebar-foreground: 160 62% 14%;
+    --sidebar-primary: 160 62% 14%;
+    --sidebar-primary-foreground: 39 53% 93%;
+    --sidebar-accent: 39 35% 85%;
+    --sidebar-accent-foreground: 160 62% 14%;
+    --sidebar-border: 160 20% 80%;
+    --sidebar-ring: 160 62% 14%;
   }
 
-  .dark {
-    /* O site ja e escuro por padrao. Este bloco espelha :root para o caso de
-       algum componente shadcn ligar a classe .dark. */
-    --background: 178 95% 8%;
-    --foreground: 0 0% 100%;
-    --chrome: 178 100% 5%;
-    --card: 178 60% 11%;
-    --card-foreground: 0 0% 100%;
-    --popover: 178 95% 8%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 151 82% 28%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 178 50% 14%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 178 30% 17%;
-    --muted-foreground: 0 0% 72%;
-    --accent: 48 100% 50%;
-    --accent-foreground: 178 95% 8%;
-    --icon: 48 100% 50%;
-    --destructive: 358 63% 54%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 178 25% 20%;
-    --input: 178 25% 20%;
-    --ring: 48 100% 50%;
+  /* Superficie escura da identidade: verde profundo com texto creme. Vale para
+     o Pacto (LVRS+), o rodape e as secoes .escura. O destaque troca para o tom
+     claro da vocacao, que passa AA sobre o verde. */
+  .dark, [data-tema="escuro"], .lv-sec.escura, .sobre-foto, .inv-hero, .inv-peca, .inv-aba-onde {
+    --background: 160 62% 14%;
+    --foreground: 39 53% 93%;
+    --chrome: 160 66% 10%;
+    --card: 160 48% 19%;
+    --card-foreground: 39 53% 93%;
+    --popover: 160 66% 10%;
+    --popover-foreground: 39 53% 93%;
+    --primary: 39 53% 93%;
+    --primary-foreground: 160 62% 14%;
+    --secondary: 160 45% 20%;
+    --secondary-foreground: 39 53% 93%;
+    --muted: 160 40% 20%;
+    --muted-foreground: 39 25% 78%;
+    --border: 160 35% 26%;
+    --input: 160 35% 26%;
+    --ring: 39 53% 93%;
   }
 }
 
@@ -103,13 +93,28 @@
     hyphens: auto;
   }
 
-  /* Os titulos pediam 'Inter', que nunca foi carregada: caiam numa Arial
-     pesada. A fonte da marca carregada no site e a Poppins (ate 700). */
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', system-ui, sans-serif;
-    font-weight: 700;
+  /* Anton so nos titulos grandes (h1, h2), sempre em caixa alta. Do h3 para
+     baixo, Inter forte: Anton em corpo pequeno e caixa alta cansa a leitura. */
+  h1, h2 {
+    font-family: 'Anton', 'Inter Variable', system-ui, sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    line-height: 1;
+    /* Anton so tem peso 400: sem isto, font-weight 600/700 vira negrito falso. */
+    font-synthesis: none;
     text-wrap: balance;
   }
+  h3, h4, h5, h6 {
+    font-family: 'Inter Variable', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  ::selection { background: hsl(var(--foreground)); color: hsl(var(--background)); }
+  html { scrollbar-color: hsl(160 62% 14%) hsl(39 53% 93%); }
+  a { text-underline-offset: .2em; }
 
   /* Smooth scroll for anchor navigation */
   /* clip, nao hidden: hidden no body cria outra area de rolagem e quebra o
@@ -132,12 +137,13 @@
 
 @layer utilities {
   .font-display {
-    font-family: 'Poppins', system-ui, sans-serif;
-    font-weight: 700;
+    font-family: 'Anton', 'Inter Variable', system-ui, sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
   }
   /* Era justificado: no celular, a coluna estreita abria buracos entre as palavras. */
   .font-body {
-    font-family: 'Poppins', system-ui, sans-serif;
+    font-family: 'Inter Variable', system-ui, sans-serif;
   }
 
   .glow-primary {
@@ -196,25 +202,70 @@
   }
 }
 
-/* Cor por vertical. Trocam apenas --accent; todo componente dentro do wrapper
-   herda por cascata, sem precisar saber de cor. */
-/* --accent-foreground e o texto que vai POR CIMA da cor cheia. Escolhido por
-   medicao de contraste, nao por gosto (ver marca/README.md):
-   pacto escuro 10,37:1 · tech escuro 4,44:1 · food branco 4,57:1
-   sri branco 5,00:1 · agro escuro 4,66:1 (branco daria so 3,34 e reprova).
-   O tech passa apenas em texto grande — nao usar corpo de texto sobre ele. */
-[data-vertical="pacto"] { --accent: 48 100% 50%;  --accent-foreground: 178 95% 8%; }
-[data-vertical="tech"]  { --accent: 223 100% 66%; --accent-foreground: 178 95% 8%; }
-[data-vertical="food"]  { --accent: 358 63% 54%;  --accent-foreground: 0 0% 100%; }
-[data-vertical="sri"]   { --accent: 151 82% 28%;  --accent-foreground: 0 0% 100%; }
-[data-vertical="agro"]  { --accent: 183 100% 32%; --accent-foreground: 178 95% 8%; }
-/* Cor do site da cidade (19/11/2026): o amarelo e do Pacto e so vale na pagina dele.
-   Por enquanto, o mesmo teal do Agro; cada secao pode ganhar a sua na fase dela. */
-[data-vertical="cidade"] { --accent: 183 100% 32%; --accent-foreground: 178 95% 8%; }
-/* Vale dos Ipes (fase 3): o laranja da marca (marcas/vale-dos-ipes/IDENTIDADE.md). */
-[data-vertical="vale"] { --accent: 26 86% 48%; --accent-foreground: 0 0% 100%; }
-/* Sandbox Lavras (fase 4): o ambar do logo (marcas/sandbox), com texto petroleo. */
-[data-vertical="sandbox"] { --accent: 41 100% 47%; --accent-foreground: 191 82% 20%; }
+/* Cor por vertical. Cada [data-vertical] define seus tons (--v-*) e
+   recalcula --accent ali mesmo; todo componente dentro herda por cascata.
+   Tons de texto medidos contra o creme #F6EFE2 (>= 4,5:1) e o branco quente
+   sobre eles (accent-foreground, >= 4,5:1). Tons "escuro" medidos contra o
+   verde profundo #0E3B2C. Agro, food, tech e turismo vem da v1; pacto, sri,
+   vale e sandbox mantem a cor da propria marca. */
+:root, [data-vertical="cidade"], [data-vertical="agro"] {
+  --v-texto: 127 47% 31%; --v-vivo: 126 43% 42%; --v-escuro: 128 47% 66%; --v-escuro-fg: 160 62% 14%; }
+[data-vertical="food"]    { --v-texto: 4 64% 45%;    --v-vivo: 4 74% 56%;    --v-escuro: 7 100% 78%;  --v-escuro-fg: 160 62% 14%; }
+[data-vertical="tech"]    { --v-texto: 216 60% 46%;  --v-vivo: 215 65% 53%;  --v-escuro: 215 85% 76%; --v-escuro-fg: 160 62% 14%; }
+[data-vertical="turismo"] { --v-texto: 178 73% 26%;  --v-vivo: 177 69% 39%;  --v-escuro: 176 55% 60%; --v-escuro-fg: 160 62% 14%; }
+/* Pacto: o amarelo LVRS+ so funciona no escuro; no creme o texto vai em verde LVRS fechado. */
+[data-vertical="pacto"]   { --v-texto: 151 82% 22%;  --v-vivo: 48 100% 50%;  --v-escuro: 48 100% 50%; --v-escuro-fg: 160 62% 14%; }
+[data-vertical="sri"]     { --v-texto: 192 80% 28%;  --v-vivo: 192 79% 43%;  --v-escuro: 192 79% 60%; --v-escuro-fg: 160 62% 14%; }
+/* Vale dos Ipes: o laranja da marca (marcas/vale-dos-ipes/IDENTIDADE.md). */
+[data-vertical="vale"]    { --v-texto: 26 91% 35%;   --v-vivo: 26 86% 48%;   --v-escuro: 26 86% 58%;  --v-escuro-fg: 160 62% 14%; }
+/* Sandbox Lavras: o ambar do logo (marcas/sandbox). */
+[data-vertical="sandbox"] { --v-texto: 39 100% 27%;  --v-vivo: 41 100% 47%;  --v-escuro: 41 100% 50%; --v-escuro-fg: 191 82% 20%; }
+
+:root, [data-vertical] {
+  --accent: var(--v-texto); --accent-foreground: 43 100% 99%; --icon: var(--v-texto);
+  --accent-vivo: var(--v-vivo); --accent-escuro: var(--v-escuro); --accent-escuro-fg: var(--v-escuro-fg);
+}
+:is(.dark, [data-tema="escuro"], .lv-sec.escura, .sobre-foto, .inv-hero, .inv-peca, .inv-aba-onde), :is(.dark, [data-tema="escuro"], .lv-sec.escura, .sobre-foto, .inv-hero, .inv-peca, .inv-aba-onde) [data-vertical] {
+  --accent: var(--v-escuro); --accent-foreground: var(--v-escuro-fg); --icon: var(--v-escuro);
+}
+
+/* --- Programas com identidade propria ----------------------------------
+   Pedido do Ramon (10/12/2026): o site inteiro veste a identidade da cidade,
+   menos os programas que tem marca propria (Pacto/LVRS+, Vale dos Ipes, SRI,
+   Sandbox). Neles, o visual anterior volta intacto: petroleo, Poppins e a cor
+   viva da marca. O menu e o rodape continuam da cidade (bloco logo abaixo). */
+[data-tema="marca"], .lv[data-vertical="vale"], .lv[data-vertical="sri"], .lv[data-vertical="sandbox"] {
+  --background: 178 95% 8%; --foreground: 0 0% 100%; --chrome: 178 100% 5%;
+  --card: 177 69% 13%; --card-foreground: 0 0% 100%; --popover: 178 95% 8%; --popover-foreground: 0 0% 100%;
+  --primary: 151 82% 28%; --primary-foreground: 0 0% 100%; --secondary: 178 50% 14%; --secondary-foreground: 0 0% 100%;
+  --muted: 178 30% 17%; --muted-foreground: 0 0% 72%; --border: 176 42% 20%; --input: 176 42% 20%; --ring: 48 100% 50%;
+  --accent: var(--v-vivo); --accent-foreground: var(--v-marca-fg); --icon: var(--v-vivo);
+  --radius: 1.25rem;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+[data-vertical="pacto"]   { --v-marca-fg: 178 95% 8%; }
+[data-vertical="vale"]    { --v-marca-fg: 0 0% 100%; }
+[data-vertical="sri"]     { --v-marca-fg: 210 51% 12%; }
+[data-vertical="sandbox"] { --v-marca-fg: 191 82% 20%; }
+:is([data-tema="marca"], .lv[data-vertical="vale"], .lv[data-vertical="sri"], .lv[data-vertical="sandbox"]) :is(h1, h2) {
+  font-family: 'Poppins', system-ui, sans-serif; font-weight: 700; text-transform: none; line-height: 1.15; font-synthesis: weight;
+}
+:is([data-tema="marca"], .lv[data-vertical="vale"], .lv[data-vertical="sri"], .lv[data-vertical="sandbox"]) :is(h3, h4, h5, h6) {
+  font-family: 'Poppins', system-ui, sans-serif; letter-spacing: 0;
+}
+/* SRI tem paleta propria (Eletrico #17A2C4): o --accent antigo vinha do sri.css. */
+.lv[data-vertical="sri"] { --accent: 192 79% 43%; --icon: 192 79% 43%; }
+
+/* Menu e rodape sao sempre da cidade, mesmo dentro de um programa. */
+.eco, .lv-rodape {
+  --background: 39 53% 93%; --foreground: 160 62% 14%; --chrome: 39 45% 89%;
+  --card: 43 100% 99%; --card-foreground: 160 62% 14%; --popover: 43 100% 99%; --popover-foreground: 160 62% 14%;
+  --primary: 160 62% 14%; --primary-foreground: 39 53% 93%; --secondary: 39 40% 88%; --secondary-foreground: 160 62% 14%;
+  --muted: 39 35% 88%; --muted-foreground: 160 22% 30%; --border: 160 20% 80%; --input: 160 20% 75%; --ring: 160 62% 14%;
+  --v-texto: 127 47% 31%; --v-vivo: 126 43% 42%; --v-escuro: 128 47% 66%; --v-escuro-fg: 160 62% 14%;
+  --accent: var(--v-texto); --accent-foreground: 43 100% 99%; --icon: var(--v-texto); --accent-vivo: var(--v-vivo);
+  font-family: 'Inter Variable', system-ui, sans-serif;
+}
 
 /* Cantos concavos que fundem a aba ativa na regua, como aba de navegador. */
 .aba-flare-e, .aba-flare-d {
