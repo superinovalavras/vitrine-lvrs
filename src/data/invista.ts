@@ -40,7 +40,77 @@ export const HERO = {
     en: "Science, talent, logistics and a government that makes things easier. A territory ready for companies that want to grow with the city's economic vocation.",
   } as T,
   pergunta: { pt: "Principais vocações", en: "Key economic vocations" } as T,
+  /** Titulo da maquete v1, em linhas ("|"); as duas ultimas vao na cor do Agro. */
+  linhas: { pt: "A capital|brasileira do|futuro do|alimento.", en: "The Brazilian|capital of|the future|of food." } as T,
+  investir: { pt: "Quero investir", en: "I want to invest" } as T,
+  conhecer: { pt: "Conhecer a cidade", en: "Discover the city" } as T,
+  legenda: { pt: "Lavras, Sul de Minas", en: "Lavras, southern Minas Gerais" } as T,
+  alt: { pt: "Lavras vista do alto ao entardecer", en: "Lavras from above at dusk" } as T,
 };
+
+/**
+ * Painel das vocacoes da home (maquete v1, 08/12/2026): a frase em Anton fica
+ * atras do objeto recortado, com o cartao creme ao lado. `ajuste` guarda as
+ * posicoes que o Ramon acertou na maquete (--ax/--ay em %, --as escala).
+ */
+export type Vocacao = "agro" | "food" | "tech" | "turismo";
+type Ajuste = { ax: number; ay: number; as: number };
+export const VOCACOES: {
+  id: Vocacao; rotulo: string; frase: T; longa?: boolean; texto: T; mini: { valor: Texto; legenda: T }[];
+  objeto: string; alt: T; pagina: string; ajuste: { frase: Ajuste; objeto: Ajuste; texto: Ajuste };
+}[] = [
+  {
+    id: "agro", rotulo: "Agro",
+    frase: { pt: "Do Cerrado|ao celeiro|do mundo.", en: "From the|Cerrado to the|world's granary." },
+    texto: {
+      pt: "A ciência que tornou fértil o solo do Cerrado nasceu aqui, na antiga ESAL, hoje UFLA. Para insumos, máquinas, biológicos e agricultura de precisão, Lavras é laboratório e mercado ao mesmo tempo.",
+      en: "The science that made the Cerrado's soil fertile was born here, at the former ESAL, now UFLA. For inputs, machinery, biologicals and precision farming, Lavras is both laboratory and market.",
+    },
+    mini: [] as { valor: Texto; legenda: T }[],
+    objeto: "/inicio/obj-agro.webp", alt: { pt: "Muda de café saindo do torrão", en: "Coffee seedling growing from the soil" },
+    pagina: "/por-que-lavras/agro",
+    ajuste: { frase: { ax: -3.35, ay: 18.11, as: 1.117 }, objeto: { ax: 17.47, ay: 2.45, as: 1.187 }, texto: { ax: -0.25, ay: -11.74, as: 1 } },
+  },
+  {
+    id: "food", rotulo: "Food",
+    frase: { pt: "Muito além do|agronegócio.", en: "Far beyond|agribusiness." },
+    texto: {
+      pt: "A cadeia inteira do alimento: pesquisa, processamento, marca, logística e acesso a mercado. Laticínios funcionais, plant-based, panificação congelada, café especial e vinho de altitude.",
+      en: "The entire food chain: research, processing, branding, logistics and market access. Functional dairy, plant-based, frozen bakery, specialty coffee and high-altitude wine.",
+    },
+    mini: [],
+    objeto: "/inicio/obj-food.webp", alt: { pt: "Xícara de café com cerejas", en: "Cup of coffee with coffee cherries" },
+    pagina: "/por-que-lavras/food",
+    ajuste: { frase: { ax: -4.54, ay: 23.65, as: 1 }, objeto: { ax: -3.04, ay: 5.97, as: 0.875 }, texto: { ax: -0.64, ay: -7.76, as: 1 } },
+  },
+  {
+    id: "tech", rotulo: "Tech", longa: true,
+    frase: { pt: "A cidade que|constrói a|própria|tecnologia.", en: "The city|that builds|its own|technology." },
+    texto: {
+      pt: "Indústria de automação já instalada, startups que nascem da universidade e um governo que testa inovação com sandbox regulatório.",
+      en: "Automation industry already in place, startups born at the university, and a government that tests innovation through a regulatory sandbox.",
+    },
+    mini: [],
+    objeto: "/inicio/obj-tech.webp", alt: { pt: "Drone agrícola", en: "Agricultural drone" },
+    pagina: "/por-que-lavras/tech",
+    ajuste: { frase: { ax: -4.5, ay: 24.34, as: 1.181 }, objeto: { ax: 12.51, ay: 6.72, as: 1 }, texto: { ax: 0, ay: -20.22, as: 1 } },
+  },
+  {
+    id: "turismo", rotulo: "Turismo", longa: true,
+    frase: { pt: "Vem pela história.|Fica pela mesa.", en: "Come for the history.|Stay for the table." },
+    texto: {
+      pt: "Serra da Bocaina, represa do Funil, Estação Férrea, Igreja do Rosário e Casa de Cultura. Cidade média, com o campo logo ali.",
+      en: "Serra da Bocaina, the Funil reservoir, the Railway Station, Rosário Church and the Cultural House. A mid-sized city with the countryside right next door.",
+    },
+    mini: [
+      { valor: "14", legenda: { pt: "municípios vêm a Lavras comprar, estudar e resolver a vida", en: "municipalities come to Lavras to shop, study and get things done" } },
+      { valor: { pt: "62,7%", en: "62.7%" }, legenda: { pt: "do PIB da microrregião passa pela cidade", en: "of the micro-region's GDP flows through the city" } },
+    ],
+    objeto: "/inicio/obj-turismo.webp", alt: { pt: "Vinho, queijo, pão e mel", en: "Wine, cheese, bread and honey" },
+    pagina: "/viva-lavras/turismo",
+    ajuste: { frase: { ax: -1.74, ay: 24.43, as: 1.08 }, objeto: { ax: -2.68, ay: 1.73, as: 0.957 }, texto: { ax: -1.65, ay: -17.63, as: 1 } },
+  },
+];
 
 /** "cidade" e o fundo antes de escolher uma porta: Lavras vista do alto. */
 export const FUNDO_HERO: Record<Porta | "cidade", string> = {
@@ -167,7 +237,7 @@ export const PORTAS: Record<Porta, DadosPorta> = {
 };
 
 export const NUMEROS: { valor: number; formato: "mil" | "bi" | "int" | "idh"; legenda: T; fonte: string }[] = [
-  { valor: 111437, formato: "mil", legenda: { pt: "habitantes", en: "inhabitants" }, fonte: "IBGE, 2026" },
+  { valor: 111437, formato: "int", legenda: { pt: "habitantes", en: "inhabitants" }, fonte: "IBGE, 2026" },
   { valor: 238068, formato: "mil", legenda: { pt: "na região de influência (14 municípios)", en: "in the area of influence (14 municipalities)" }, fonte: "IBGE" },
   { valor: 3.92, formato: "bi", legenda: { pt: "PIB municipal", en: "municipal GDP" }, fonte: "IBGE, 2023" },
   { valor: 14735, formato: "int", legenda: { pt: "universitários na graduação", en: "undergraduate students" }, fonte: "INEP, 2024" },
@@ -306,9 +376,9 @@ export const INCENTIVOS: { nivel: T; titulo: T; texto: T }[] = [
 export const PASSOS: { titulo: T; texto: T }[] = [
   { titulo: { pt: "Conversa estratégica", en: "Strategic conversation" }, texto: { pt: "Entendemos o modelo de negócio, o prazo e o perfil do investimento.", en: "We learn about your business model, timeline and investment profile." } },
   { titulo: { pt: "Avaliação de território e viabilidade", en: "Site and feasibility assessment" }, texto: { pt: "Áreas disponíveis, infraestrutura, incentivos, mão de obra e enquadramento regulatório.", en: "Available sites, infrastructure, incentives, workforce and regulatory framework." } },
-  { titulo: { pt: "Visita e imersão no ecossistema", en: "Visit and ecosystem immersion" }, texto: { pt: "Encontros com a Prefeitura, universidades, empresas instaladas e áreas industriais.", en: "Meetings with City Hall, universities, established companies and industrial areas." } },
+  { titulo: { pt: "Visita e imersão no ecossistema", en: "Visit and ecosystem immersion" }, texto: { pt: "Encontros com universidades, empresas instaladas e áreas industriais.", en: "Meetings with universities, established companies and industrial areas." } },
   { titulo: { pt: "Estruturação e implantação", en: "Structuring and implementation" }, texto: { pt: "Apoio no licenciamento, nos incentivos, no recrutamento e na montagem da operação.", en: "Support with licensing, incentives, recruitment and setting up operations." } },
-  { titulo: { pt: "Parceria de longo prazo", en: "Long-term partnership" }, texto: { pt: "Relacionamento contínuo para expansão, novos produtos e conexão com pesquisa aplicada.", en: "An ongoing relationship for expansion, new products and links to applied research." } },
+  { titulo: { pt: "Parceria de longo prazo", en: "Long-term partnership" }, texto: { pt: "Expansão, novos produtos e conexão com pesquisa aplicada.", en: "Expansion, new products and links to applied research." } },
 ];
 
 /** Contato decidido em 05/10/2026. */
@@ -326,4 +396,13 @@ export const SECRETARIO = {
   nome: "Rodolfo Rosa Alvarenga",
   cargo: "Secretário de Desenvolvimento Econômico, Urbanismo e Inovação",
   foto: "/equipe/secretario.webp",
+};
+
+for (const v of VOCACOES) if (v.id !== "turismo") v.mini = PORTAS[v.id].mini;
+
+/** Capa da pagina de cada vocacao (modelo food.html da maquete v1). */
+export const CAPA_VOCACAO: Record<Porta, { imagem: string; alt: T; recorte: boolean }> = {
+  agro: { imagem: "/inicio/obj-agro.webp", alt: { pt: "Muda de café saindo do torrão", en: "Coffee seedling growing from the soil" }, recorte: true },
+  food: { imagem: "/inicio/capa-food.webp", alt: { pt: "Peça Food: xícara de café com cerejas", en: "Food piece: cup of coffee with coffee cherries" }, recorte: false },
+  tech: { imagem: "/inicio/obj-tech.webp", alt: { pt: "Drone agrícola", en: "Agricultural drone" }, recorte: true },
 };

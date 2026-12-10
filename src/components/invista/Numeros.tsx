@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type Ref } from "react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { t, type Language } from "@/i18n/translations";
@@ -27,7 +27,7 @@ function formata(v: number, f: string, lang: Language) {
 }
 
 function Contador({ valor, formato }: { valor: number; formato: string }) {
-  const { lang, L } = useLanguage();
+  const { lang } = useLanguage();
   const { ref, isVisible } = useScrollReveal(0.4);
   const [k, setK] = useState(0);
   useEffect(() => {
@@ -46,24 +46,35 @@ function Contador({ valor, formato }: { valor: number; formato: string }) {
     return () => { cancelAnimationFrame(raf); window.clearTimeout(fim); };
   }, [isVisible]);
   return (
-    <div ref={ref}>
-      <b>{formata(valor * k, formato, lang)}</b>
+    <b ref={ref as unknown as Ref<HTMLElement>}>{formata(valor * k, formato, lang)}</b>
+  );
+}
+
+/** Lavras em numeros (maquete v1): tabela de 3 colunas em fundo verde, as linhas se desenham ao entrar. */
+function Celula({ n, k }: { n: (typeof NUMEROS)[number]; k: number }) {
+  const { lang } = useLanguage();
+  const { ref, isVisible } = useScrollReveal(0.3);
+  return (
+    <div ref={ref} className={isVisible ? "in" : undefined} style={{ ["--d" as string]: `${k * 0.1}s` }}>
+      <Contador valor={n.valor} formato={n.formato} />
+      <span>{t(n.legenda, lang)}</span>
+      <small>{n.fonte}</small>
     </div>
   );
 }
 
 export default function Numeros() {
-  const { lang, L } = useLanguage();
+  const { L } = useLanguage();
   return (
-    <section className="inv-numeros" aria-label={L("Lavras em números", "Lavras in numbers")}>
-      <div className="lv-wrap inv-num-grid">
-        {NUMEROS.map((n) => (
-          <div key={n.legenda.pt} className="inv-num">
-            <Contador valor={n.valor} formato={n.formato} />
-            <span>{t(n.legenda, lang)}</span>
-            <small>{n.fonte}</small>
-          </div>
-        ))}
+    <section className="v1-numeros">
+      <div className="v1-wrap">
+        <div className="cab">
+          <h2 className="display">{L("Lavras em números.", "Lavras in numbers.")}</h2>
+          <p>{L("Cidade média no Sul de Minas, com o peso de um polo regional.", "A mid-sized city in southern Minas Gerais with the weight of a regional hub.")}</p>
+        </div>
+        <div className="tabela">
+          {NUMEROS.map((n, k) => <Celula key={n.legenda.pt} n={n} k={k} />)}
+        </div>
       </div>
     </section>
   );

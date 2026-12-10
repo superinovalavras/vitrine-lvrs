@@ -20,6 +20,7 @@ const Sandbox = lazy(() => import("./pages/Sandbox"));
 const VitrineVdi = lazy(() => import("./pages/VitrineVdi"));
 const ItemVitrine = lazy(() => import("./pages/VitrineVdi").then((m) => ({ default: m.ItemVitrine })));
 const Programas = lazy(() => import("./pages/Programas"));
+const Vocacao = lazy(() => import("./pages/Vocacao"));
 
 const queryClient = new QueryClient();
 
@@ -68,6 +69,8 @@ const App = () => (
           <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Invista />} />
+            {/* Paginas das vocacoes (maquete v1, 10/12/2026): "Ver Agro/Food/Tech" da home. */}
+            {(["agro", "food", "tech"] as const).map((v) => <Route key={v} path={`/por-que-lavras/${v}`} element={<Vocacao id={v} />} />)}
             {SECOES.filter((s) => !REDIRECIONA[s.slug]).map((s) => (
               <Route key={s.slug} path={s.slug} element={s.id === "ecossistema" ? <Ecossistema /> : <Secao secao={s} />} />
             ))}

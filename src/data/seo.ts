@@ -23,6 +23,12 @@ export const PADRAO = {
  */
 export const PAGINAS_PRONTAS = ["/conexoes/vitrine-vdi", "/empreenda/trilha", "/conexoes/sandbox"];
 
+const VOCACOES_SEO: Record<string, string> = {
+  Agro: "Do Cerrado ao celeiro do mundo: insumos, máquinas, biológicos e agricultura de precisão em Lavras.",
+  Food: "Muito além do agronegócio: a cadeia inteira do alimento, da pesquisa ao mercado, em Lavras.",
+  Tech: "A cidade que constrói a própria tecnologia: automação, startups da universidade e sandbox regulatório.",
+};
+
 export type MetaRota = {
   caminho: string;
   /** Sem titulo: o padrao da home. */
@@ -48,6 +54,10 @@ export function rotas(): MetaRota[] {
       const titulo = p.slug === "/conexoes/sandbox" ? "Sandbox Lavras" : p.titulo;
       lista.push({ caminho: p.slug, titulo, descricao: p.resumo ?? s.resumo ?? PADRAO.descricao, indexar: PAGINAS_PRONTAS.includes(p.slug) });
     }
+  }
+  // Paginas das vocacoes (src/pages/Vocacao.tsx), fora do menu: abrem pelo painel da home.
+  for (const [v, descricao] of Object.entries(VOCACOES_SEO)) {
+    lista.push({ caminho: `/por-que-lavras/${v.toLowerCase()}`, titulo: `${v} em Lavras`, descricao, indexar: true });
   }
   lista.push({ caminho: NOTICIAS.slug, titulo: NOTICIAS.titulo, descricao: PADRAO.descricao, indexar: false });
   lista.push({
