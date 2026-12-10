@@ -187,7 +187,8 @@ body.no-palco .eco { transform: translateY(-100%); }
   .v1-vocacoes .peca { height: auto; }
   .v1-vocacoes .peca, .v1-vocacoes .peca.longa { --fs: clamp(2.6rem, 13vw, 5rem); }
   .v1-vocacoes .frase > span { white-space: normal; }
-  .v1-vocacoes .objeto { flex: none; height: auto; margin-top: calc(var(--fs) * -1); }
+  /* Sem puxar o objeto para cima: no celular ele cobria a ultima linha da frase (o queijo no Food). */
+  .v1-vocacoes .objeto { flex: none; height: auto; margin-top: 12px; }
   .v1-vocacoes .objeto img { height: auto; width: 82%; max-width: 420px; }
   .v1-vocacoes .painel:not(.ativo) :is(.texto, .frase > span) { opacity: 1; transform: none; }
   .v1-vocacoes .painel[aria-hidden] { display: grid; }
