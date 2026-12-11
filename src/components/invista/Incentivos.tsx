@@ -7,7 +7,7 @@ import { INCENTIVOS } from "@/data/invista";
 export default function Incentivos() {
   const { lang, L } = useLanguage();
   return (
-    <section className="lv-sec escura">
+    <section className="lv-sec inv-incentivos">
       <div className="lv-wrap">
         <Reveal>
           <span className="lv-tag">{L("Incentivos", "Incentives")}</span>
@@ -20,7 +20,7 @@ export default function Incentivos() {
         </Reveal>
         <div className="inv-inc-grid">
           {INCENTIVOS.map((c) => (
-            <div key={c.titulo.pt} className="inv-inc">
+            <div key={c.titulo.pt} className={`inv-inc ${c.nivel.pt === "MUNICIPAL" ? "municipal" : "inovacao"}`}>
               <span className="n">{t(c.nivel, lang)}</span>
               <h3>{t(c.titulo, lang)}</h3>
               <p>{t(c.texto, lang)}</p>

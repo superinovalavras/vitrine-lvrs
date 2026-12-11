@@ -164,16 +164,19 @@ body.no-palco .eco { transform: translateY(-100%); }
 /* ---------- Blocos que ja existiam, no visual v1 (sem cards nem ícones) ---------- */
 .v1-home .lv-tag { color: var(--agro-txt); }
 .v1-home .lv-sec.escura .lv-tag { color: #9fd3a6; }
-/* Incentivos: lista editorial, uma linha por incentivo (numero | categoria e titulo | texto).
-   Na grade de 3 colunas o quarto ficava sozinho na segunda linha. */
-.v1-home .inv-inc-grid { display: block; perspective: none; margin-top: 48px; border-top: 1px solid var(--borda); counter-reset: inc; }
-.v1-home .inv-inc { counter-increment: inc; position: relative; display: grid; grid-template-columns: 5.5rem minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 32px; align-items: baseline;
-  background: none; border: 0; border-bottom: 1px solid var(--borda); border-radius: 0; padding: 30px 0; transform: none !important; transition: background .4s; }
-.v1-home .inv-inc::before { content: counter(inc, decimal-leading-zero); grid-row: 1 / 3; font: 400 clamp(2.6rem, 4vw, 3.6rem)/.9 var(--display); color: transparent; -webkit-text-stroke: 1.5px #9fd3a6; transition: color .4s; }
-.v1-home .inv-inc:hover::before { color: #9fd3a6; }
-.v1-home .inv-inc .n { grid-column: 2; }
-.v1-home .inv-inc h3 { grid-column: 2; font: 400 clamp(1.7rem, 2.6vw, 2.4rem)/1 var(--display); text-transform: uppercase; margin: 8px 0 0; }
-.v1-home .inv-inc p { grid-column: 3; grid-row: 1 / 3; align-self: center; margin: 0; font-size: 1rem; line-height: 1.55; max-width: 46ch; }
+/* Incentivos: secao clara (a home ja tem muito verde-escuro), 2 x 2 cards brancos.
+   A categoria tem cor propria: municipal no verde agro, inovacao no azul tech. */
+.v1-home .inv-incentivos { background: var(--creme); }
+.v1-home .inv-inc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; perspective: none; margin-top: 48px; }
+.v1-home .inv-inc { --cat: var(--agro-txt); position: relative; overflow: hidden; background: var(--branco); border: 1px solid rgb(14 59 44 / .12); border-radius: 14px; padding: 34px 36px 36px;
+  transform: none; transition: transform .4s var(--curva), box-shadow .4s, border-color .4s; }
+.v1-home .inv-inc.inovacao { --cat: var(--tech-txt); }
+.v1-home .inv-inc::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--cat); transform: scaleX(.18); transform-origin: 0 50%; transition: transform .6s var(--curva); }
+.v1-home .inv-inc:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgb(14 59 44 / .35); border-color: color-mix(in srgb, var(--cat) 35%, transparent); }
+.v1-home .inv-inc:hover::before { transform: scaleX(1); }
+.v1-home .inv-inc .n { color: var(--cat); }
+.v1-home .inv-inc h3 { font: 400 clamp(1.8rem, 2.6vw, 2.5rem)/1 var(--display); text-transform: uppercase; color: var(--verde); margin: 12px 0 14px; }
+.v1-home .inv-inc p { margin: 0; font-size: 1rem; line-height: 1.55; max-width: 48ch; color: rgb(14 59 44 / .78); }
 
 /* ---------- Celular (o 860 px da maquete) ---------- */
 @media (max-width: 860px) {
@@ -208,9 +211,8 @@ body.no-palco .eco { transform: translateY(-100%); }
   .v1-numeros .tabela { grid-template-columns: 1fr 1fr; }
   .v1-numeros .tabela > div { padding-left: 0 !important; padding-right: 12px; }
   .v1-numeros .tabela > div::after { display: none; }
-  .v1-home .inv-inc { grid-template-columns: 3.4rem minmax(0, 1fr); column-gap: 16px; padding: 24px 0; }
-  .v1-home .inv-inc::before { font-size: 2.4rem; }
-  .v1-home .inv-inc p { grid-column: 2; grid-row: auto; margin-top: 10px; }
+  .v1-home .inv-inc-grid { grid-template-columns: 1fr; gap: 14px; }
+  .v1-home .inv-inc { padding: 26px 24px 28px; }
 }
 /* Sem movimento: nada se esconde nem anda */
 @media (prefers-reduced-motion: reduce) {
