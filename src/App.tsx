@@ -17,6 +17,7 @@ const VitrineVdi = lazy(() => import("./pages/VitrineVdi"));
 const ItemVitrine = lazy(() => import("./pages/VitrineVdi").then((m) => ({ default: m.ItemVitrine })));
 const Programas = lazy(() => import("./pages/Programas"));
 const Vocacao = lazy(() => import("./pages/Vocacao"));
+const Revista = lazy(() => import("./pages/Revista"));
 
 /**
  * Paginas que ja tem conteudo e entram no lugar do "em construcao" enquanto
@@ -73,6 +74,7 @@ const App = () => (
         )}
         <Route path="/conexoes/vitrine-vdi/:id" element={<ItemVitrine />} />
         <Route path={NOTICIAS.slug} element={<EmObra pagina={{ titulo: NOTICIAS.titulo }} />} />
+        <Route path="/revista" element={<Revista />} />
         <Route path={ATENDIMENTO.slug} element={<Atendimento />} />
         {Object.entries(REDIRECIONA).map(([de, para]) => (
           <Route key={de} path={de} element={<Redireciona para={para} />} />

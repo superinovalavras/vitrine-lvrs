@@ -59,6 +59,13 @@ export function rotas(): MetaRota[] {
   for (const [v, descricao] of Object.entries(VOCACOES_SEO)) {
     lista.push({ caminho: `/por-que-lavras/${v.toLowerCase()}`, titulo: `${v} em Lavras`, descricao, indexar: true });
   }
+  // Revista digital (src/pages/Revista.tsx). Amostra: fora do Google ate a edicao completa.
+  lista.push({
+    caminho: "/revista",
+    titulo: "Revista: a capital brasileira do futuro do alimento",
+    descricao: "Folheie a revista de Lavras sobre o futuro do alimento.",
+    indexar: false,
+  });
   lista.push({ caminho: NOTICIAS.slug, titulo: NOTICIAS.titulo, descricao: PADRAO.descricao, indexar: false });
   lista.push({
     caminho: ATENDIMENTO.slug,
