@@ -1,7 +1,3 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, type ReactNode } from "react";
 import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { LanguageProvider } from "@/i18n/LanguageContext";
@@ -21,8 +17,6 @@ const VitrineVdi = lazy(() => import("./pages/VitrineVdi"));
 const ItemVitrine = lazy(() => import("./pages/VitrineVdi").then((m) => ({ default: m.ItemVitrine })));
 const Programas = lazy(() => import("./pages/Programas"));
 const Vocacao = lazy(() => import("./pages/Vocacao"));
-
-const queryClient = new QueryClient();
 
 /**
  * Paginas que ja tem conteudo e entram no lugar do "em construcao" enquanto
@@ -58,43 +52,37 @@ function SaiPara({ url }: { url: string }) {
  * Noticias e Atendimento. /pacto e /iniciativas viraram paginas de Ecossistema.
  */
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <LanguageProvider>
-        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-          <RolaAoTrocar />
-          <CabecalhoDaRota />
-          <Suspense fallback={null}>
-          <Routes>
-            <Route path="/" element={<Invista />} />
-            {/* Paginas das vocacoes (maquete v1, 10/12/2026): "Ver Agro/Food/Tech" da home. */}
-            {(["agro", "food", "tech"] as const).map((v) => <Route key={v} path={`/por-que-lavras/${v}`} element={<Vocacao id={v} />} />)}
-            {SECOES.filter((s) => !REDIRECIONA[s.slug]).map((s) => (
-              <Route key={s.slug} path={s.slug} element={s.id === "ecossistema" ? <Ecossistema /> : <Secao secao={s} />} />
-            ))}
-            {/* O endereco antigo de cada ferramenta leva ao site dela. */}
-            {FERRAMENTAS.map((p) => p.externo && <Route key={p.slug} path={p.slug} element={<SaiPara url={p.externo} />} />)}
-            {SECOES.flatMap((s) =>
-              s.paginas.filter((p) => !REDIRECIONA[p.slug]).map((p) => (
-                <Route key={p.slug} path={p.slug} element={p.externo ? <SaiPara url={p.externo} /> : PRONTAS[p.slug] ?? <EmObra secao={s} pagina={p} />} />
-              )),
-            )}
-            <Route path="/conexoes/vitrine-vdi/:id" element={<ItemVitrine />} />
-            <Route path={NOTICIAS.slug} element={<EmObra pagina={{ titulo: NOTICIAS.titulo }} />} />
-            <Route path={ATENDIMENTO.slug} element={<Atendimento />} />
-            {Object.entries(REDIRECIONA).map(([de, para]) => (
-              <Route key={de} path={de} element={<Redireciona para={para} />} />
-            ))}
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-          </Suspense>
-        </BrowserRouter>
-      </LanguageProvider>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <LanguageProvider>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <RolaAoTrocar />
+      <CabecalhoDaRota />
+      <Suspense fallback={null}>
+      <Routes>
+        <Route path="/" element={<Invista />} />
+        {/* Paginas das vocacoes (maquete v1, 10/12/2026): "Ver Agro/Food/Tech" da home. */}
+        {(["agro", "food", "tech"] as const).map((v) => <Route key={v} path={`/por-que-lavras/${v}`} element={<Vocacao id={v} />} />)}
+        {SECOES.filter((s) => !REDIRECIONA[s.slug]).map((s) => (
+          <Route key={s.slug} path={s.slug} element={s.id === "ecossistema" ? <Ecossistema /> : <Secao secao={s} />} />
+        ))}
+        {/* O endereco antigo de cada ferramenta leva ao site dela. */}
+        {FERRAMENTAS.map((p) => p.externo && <Route key={p.slug} path={p.slug} element={<SaiPara url={p.externo} />} />)}
+        {SECOES.flatMap((s) =>
+          s.paginas.filter((p) => !REDIRECIONA[p.slug]).map((p) => (
+            <Route key={p.slug} path={p.slug} element={p.externo ? <SaiPara url={p.externo} /> : PRONTAS[p.slug] ?? <EmObra secao={s} pagina={p} />} />
+          )),
+        )}
+        <Route path="/conexoes/vitrine-vdi/:id" element={<ItemVitrine />} />
+        <Route path={NOTICIAS.slug} element={<EmObra pagina={{ titulo: NOTICIAS.titulo }} />} />
+        <Route path={ATENDIMENTO.slug} element={<Atendimento />} />
+        {Object.entries(REDIRECIONA).map(([de, para]) => (
+          <Route key={de} path={de} element={<Redireciona para={para} />} />
+        ))}
+        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+      </Suspense>
+    </BrowserRouter>
+  </LanguageProvider>
 );
 
 export default App;
