@@ -1,4 +1,4 @@
-import type { Pagina } from "./paginas";
+import type { Pagina } from "./pecas";
 
 /** Uma folha A4 da revista, com o numero no pe (a capa e a contracapa nao levam). */
 export function Folha({ pagina, numero }: { pagina: Pagina; numero: number }) {

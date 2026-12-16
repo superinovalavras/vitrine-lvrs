@@ -187,8 +187,12 @@ export class Livro3D {
     if (!molde) return null;
     const c = molde.cloneNode(true) as HTMLElement;
     c.classList.add(n % 2 || this.o.uma ? "lado-dir" : "lado-esq");
-    // Sem isto a foto pode piscar no primeiro quadro da copia.
-    c.querySelectorAll("img").forEach((i) => { i.decoding = "sync"; });
+    // No molde a foto nao tem endereco (pecas.tsx); "sync" evita piscar no primeiro quadro.
+    c.querySelectorAll("img").forEach((i) => {
+      i.decoding = "sync";
+      i.loading = "eager";
+      if (i.dataset.src) i.src = i.dataset.src;
+    });
     return c;
   }
 

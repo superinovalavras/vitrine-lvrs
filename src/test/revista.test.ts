@@ -31,4 +31,9 @@ describe("revista: a folha que vira", () => {
   it("tem numero par de paginas, para a contracapa fechar sozinha", () => {
     expect(PAGINAS.length % 2).toBe(0);
   });
+
+  it("cada capitulo abre em par: foto na pagina par, titulo na impar", () => {
+    for (let n = 1; n <= 6; n++) expect(PAGINAS.findIndex((p) => p.id === `cap${n}`) % 2).toBe(0);
+    expect(new Set(PAGINAS.map((p) => p.id)).size).toBe(PAGINAS.length);
+  });
 });

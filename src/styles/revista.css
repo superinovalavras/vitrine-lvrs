@@ -173,6 +173,139 @@
 .rv-contracapa > div { position: absolute; inset: auto 8cqw 10cqw; text-align: center; }
 .rv-folha .rv-contracapa .nome { font: 400 14cqw/1 var(--display); text-transform: uppercase; margin-bottom: 2cqw; }
 
+/* ---------- Pecas dos capitulos (src/components/revista/pecas.tsx) ---------- */
+.rv-fundo-agro { background: var(--agro-txt); color: #fff; } .rv-fundo-food { background: var(--food-fundo); color: #fff; }
+.rv-fundo-tech { background: var(--tech); color: #fff; } .rv-fundo-turismo { background: var(--turismo); color: #fff; }
+.rv-miolo[class*="rv-fundo-"] ~ .rv-pe { color: #fff; }
+.rv-folha h4 { margin: 0; font: 700 2.9cqw/1.25 var(--inter); letter-spacing: -.01em; }
+.rv-entre { justify-content: space-between; }
+.rv-miolo section { display: grid; gap: 3cqw; align-content: start; }
+.rv-foto.topo { margin-top: -9cqw; }
+.rv-foto.fim { margin-bottom: -12cqw; }
+.rv-miolo:has(> .rv-foto.fim) ~ .rv-pe { color: #fff; text-shadow: 0 0 1cqw rgb(0 0 0 / .7); }
+.rv-foto.fim figcaption { padding-bottom: 8cqw; }
+.rv-par.fim { margin-bottom: 0; }
+
+.rv-abre { gap: 3.6cqw; }
+.rv-grande-num { font: 400 28cqw/1 var(--display); margin-left: -1cqw; }
+.rv-abre h2 { font-size: 9.8cqw; line-height: 1.14; text-wrap: balance; }
+
+.rv-numeros { display: grid; grid-template-columns: 1fr 1fr; gap: 3.4cqw 5cqw; }
+.rv-numeros:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+.rv-numeros dt { font: 400 6.3cqw/1.25 var(--display); text-transform: uppercase; white-space: nowrap; color: var(--cor, var(--food-txt)); }
+.rv-numeros:has(> :nth-child(3):last-child) dt { font-size: 5.8cqw; }
+.rv-ficha > div { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; padding: 1.15cqw 0; border-top: .2cqw solid rgb(14 59 44 / .22); }
+.rv-ficha dt { font-size: 2.2cqw; line-height: 1.35; }
+.rv-folha .rv-ficha dd { font-weight: 700; text-align: right; white-space: nowrap; line-height: 1.35; }
+.rv-entre > .rv-ficha > div { padding: 1.7cqw 0; } .rv-entre > .rv-ficha dt { font-size: 2.6cqw; }
+.rv-folha .rv-entre > .rv-ficha dd { font-size: 3.6cqw; color: var(--cor); }
+.rv-barras { display: grid; gap: 2cqw; }
+.rv-barras > div { display: grid; grid-template-columns: 1fr auto; gap: .8cqw 2cqw; align-items: baseline; }
+.rv-barras dt { font-size: 2.4cqw; font-weight: 600; }
+.rv-folha .rv-barras dd { font-size: 2.8cqw; font-weight: 700; }
+.rv-barras i { grid-column: 1 / -1; height: 2.6cqw; background: var(--cor); border-radius: .4cqw; }
+
+.rv-topicos { display: grid; grid-template-columns: 1fr 1fr; gap: 3.2cqw 5cqw; }
+.rv-topicos.uma, .rv-topicos.passos, .rv-topicos.etapas { grid-template-columns: 1fr; }
+.rv-topicos.uma { gap: 2cqw; }
+.rv-topicos p { margin-top: .8cqw; }
+.rv-folha .rv-topicos.uma h4 { font-size: 2.4cqw; }
+.contados { counter-reset: projeto; } .contados.seis { counter-reset: projeto 6; }
+.contados li { counter-increment: projeto; display: grid; grid-template-columns: 7.4cqw 1fr; }
+.contados li::before { content: counter(projeto); grid-row: 1 / 3; font: 400 6.2cqw/1 var(--display); color: var(--cor); }
+.contados.passos li, .contados.etapas li { grid-template-columns: 12cqw 1fr; grid-template-rows: auto 1fr; }
+.contados.passos li::before, .contados.etapas li::before { font-size: 10cqw; }
+.contados.passos { gap: 4.4cqw; } .contados.etapas { gap: 5cqw; }
+.rv-folha .passos h4, .rv-folha .etapas h4 { font-size: 3.4cqw; }
+.rv-folha .passos p { font-size: 2.6cqw; }
+
+.rv-podio { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3cqw 2cqw; }
+.rv-podio li { grid-column: span 2; font-weight: 600; line-height: 1.3; }
+.rv-podio:not(.tres) li:nth-child(n+4) { grid-column: span 3; }
+.rv-podio b { display: block; font: 400 11cqw/1.16 var(--display); text-transform: uppercase; color: var(--food-txt); }
+.rv-podio:not(.tres) li:nth-child(n+4) b { font-size: 8cqw; }
+
+.rv-linhas.claras li { border-color: rgb(14 59 44 / .25); }
+.rv-folha .rv-linhas.claras li { font-size: 2.8cqw; }
+.rv-folha .rv-linhas.largas li { padding: 2.8cqw 0; font-size: 4.2cqw; }
+.rv-placar.um { flex: none; } .rv-placar.um dt { font-size: 12.8cqw; }
+.rv-placar.lado { flex: none; flex-direction: row; justify-content: flex-start; gap: 10cqw; } .rv-placar.lado dt { font-size: 24cqw; line-height: 1.1; }
+.rv-folha .rv-siglas { font: 400 5cqw/1.3 var(--display); }
+.rv-siglario { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw 5cqw; }
+.rv-siglario b { display: block; font: 400 8cqw/1.25 var(--display); }
+.rv-quatro { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; }
+.rv-folha .rv-quatro li { padding: 2.6cqw; font-size: 3cqw; line-height: 1.25; font-weight: 700; border: .3cqw solid rgb(255 255 255 / .55); border-radius: 1cqw; }
+.rv-cidades { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1cqw 4cqw; }
+.rv-folha .rv-cidades li { font-size: 2.8cqw; font-weight: 700; }
+.rv-folha .rv-cidades li:first-child { color: var(--cor); }
+.rv-foto.mapa img { object-fit: contain; mix-blend-mode: multiply; }
+
+/* Faixas de cor cheia, uma por assunto */
+.rv-faixas { display: flex; flex-direction: column; }
+.rv-faixas header { display: grid; gap: 2.4cqw; padding-bottom: 5cqw; }
+.rv-faixas > section { flex: 1; margin-inline: -8cqw; padding: 4cqw 8cqw; align-content: center; gap: 2cqw; }
+.rv-faixas > section:last-child { margin-bottom: -12cqw; padding-bottom: 12cqw; flex-grow: 1.3; }
+.rv-faixas ~ .rv-pe { color: #fff; }
+.rv-folha .rv-faixas h4 { font: 400 4.8cqw/1.25 var(--display); text-transform: uppercase; }
+
+/* Texto de um lado, foto alta do outro */
+.rv-ladeada { display: grid; grid-template-columns: 1fr 34cqw; gap: 6cqw; }
+.rv-ladeada.larga { grid-template-columns: 1fr 42cqw; }
+.rv-ladeada > div { display: flex; flex-direction: column; gap: 2.6cqw; }
+.rv-ladeada > .rv-foto { margin: -9cqw -8cqw -12cqw 0; }
+.impar .rv-ladeada ~ .rv-pe { color: #fff; text-shadow: 0 0 1cqw rgb(0 0 0 / .7); }
+.rv-ladeada figcaption { padding-bottom: 8cqw; }
+.rv-folha .fala { font-size: 3.7cqw; line-height: 1.32; font-weight: 600; letter-spacing: -.01em; margin-block: auto; }
+.rv-folha .rv-assina b { display: block; font-size: 2.6cqw; }
+.caso { align-items: stretch; } .caso .rv-foto { border-radius: 1cqw; }
+
+/* Texto sobre foto de pagina inteira */
+.rv-sobre > div { position: absolute; inset: 0; padding: 9cqw 8cqw; display: flex; flex-direction: column; gap: 4cqw; background: linear-gradient(rgb(8 38 48 / .78) 50%, rgb(8 38 48 / .35) 72%, transparent 86%); }
+.rv-sobre blockquote { font: 400 9cqw/1.2 var(--display); text-transform: uppercase; text-wrap: balance; }
+.rv-sobre blockquote.maior { font-size: 10.8cqw; }
+.rv-sobre.inteiro > div { background: rgb(8 38 28 / .74); }
+.rv-sobre.base > div { justify-content: flex-end; padding-bottom: 16cqw; background: linear-gradient(transparent 38%, rgb(8 38 28 / .86) 66%); }
+.rv-sobre > .rv-foto figcaption { z-index: 1; background: none; }
+.rv-sobre > .rv-foto { z-index: auto; overflow: visible; }
+
+.rv-startups { display: flex; flex-direction: column; justify-content: space-between; }
+.rv-startups > section { display: grid; grid-template-columns: 20cqw 1fr; gap: 5cqw; align-items: center; }
+.rv-startups .marca { display: grid; place-items: center; height: 17cqw; padding: 2cqw; background: #fff; border-radius: 1cqw; }
+.rv-startups .marca img { max-width: 100%; max-height: 13cqw; object-fit: contain; }
+.rv-folha .rv-startups h4 { font: 400 3.5cqw/1.25 var(--display); text-transform: uppercase; }
+.rv-folha .rv-startups p { font-size: 2cqw; line-height: 1.38; } .rv-startups > section + section { border-top: .2cqw solid rgb(14 59 44 / .22); padding-top: 2cqw; } .rv-folha .rv-startups .quem { margin-bottom: .8cqw; }
+
+.rv-empresas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4cqw; }
+.rv-empresas img { height: 15cqw; max-width: 100%; object-fit: contain; object-position: left; margin-bottom: 2cqw; display: block; mix-blend-mode: multiply; }
+.rv-fecho.verde { background: var(--agro-txt); } .rv-fecho.tech { background: var(--tech); } .rv-fecho.turismo { background: var(--turismo); }
+.par:has(.rv-fecho) .rv-pe { color: #fff; }
+.rv-folha .rv-frase { font: 400 8.6cqw/1.25 var(--display); text-transform: uppercase; text-wrap: balance; }
+.rv-contato { display: grid; grid-template-columns: 26cqw 1fr; gap: 5cqw; align-items: center; }
+.rv-contato img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1cqw; }
+.rv-folha .rv-contato h4 { font-size: 3.6cqw; } .rv-contato a { color: inherit; font-weight: 700; text-underline-offset: .6cqw; }
+.rv-contato div { display: grid; gap: 1cqw; }
+.rv-contracapa .marcas { display: flex; align-items: center; justify-content: center; gap: 7cqw; margin-bottom: 8cqw; }
+.rv-contracapa .marcas img { height: 13cqw; max-width: 25cqw; object-fit: contain; }
+.rv-sumario .antes { display: flex; justify-content: space-between; }
+.rv-folha .rv-sumario .antes button { font-size: 2.4cqw; text-decoration: none; } .rv-sumario .antes span { font-weight: 400; margin-left: .6cqw; }
+.rv-conferir { background: #FFE27A; color: #3b2c00; border-radius: .4cqw; padding: 0 .6cqw; }
+
+.rv-topicos.tres { grid-template-columns: repeat(3, 1fr); gap: 4cqw; } .rv-folha .rv-topicos.tres h4 { font-size: 2.4cqw; }
+.rv-foto.alto img { object-position: 50% 12%; } .rv-foto.baixo img { object-position: 50% 88%; }
+/* Paginas de texto longo: mesma hierarquia, um ponto menor */
+.compacta { gap: 3.4cqw; } .compacta section, .rv-faixas.compacta > section { gap: 2cqw; }
+.rv-folha .compacta :is(p, li, .rv-ficha dt, .rv-ficha dd) { font-size: 2.06cqw; line-height: 1.44; }
+.rv-folha .compacta h3:not(.grande) { font-size: 5.4cqw; }
+.rv-folha .compacta .rv-lead.menor { font-size: 2.8cqw; line-height: 1.34; }
+.rv-folha .compacta .rv-linhas li { padding: 1.3cqw 0; font-size: 2.5cqw; }
+.rv-folha .compacta .rv-linhas.largas li { padding: 2.2cqw 0; font-size: 4cqw; }
+.rv-folha .compacta .rv-quatro li { font-size: 2.7cqw; padding: 2cqw; }
+.rv-folha .compacta .etapas h4 { font-size: 3cqw; } .compacta .contados.etapas { gap: 3.6cqw; }
+.rv-faixas.compacta header { padding-bottom: 3cqw; } .rv-faixas.compacta > section { padding-block: 2.4cqw; } .rv-faixas.compacta > section:last-child { padding-bottom: 9cqw; }
+.compacta .rv-barras { gap: 1.2cqw; } .compacta .rv-barras i { height: 2cqw; }
+.rv-folha .compacta .fala { font-size: 3.1cqw; } .rv-ladeada.larga.compacta { grid-template-columns: 1fr 38cqw; gap: 5cqw; }
+.rv-folha .compacta .rv-assina b { font-size: 2.5cqw; }
+
 /* ---------- Paineis ---------- */
 .rv-painel { position: absolute; inset: 0; z-index: 5; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--verde); }
 .rv-painel.texto { background: var(--branco); color: var(--verde); }
@@ -182,7 +315,7 @@
 .rv-miniaturas .item { position: relative; display: grid; gap: 8px; align-content: start; }
 .rv-miniaturas .item button { padding: 0; border: 0; background: none; color: inherit; text-align: left; font-size: 13px; line-height: 1.35; }
 .rv-miniaturas .item button::after { content: ""; position: absolute; inset: 0; }
-.rv-miniaturas .mini { aspect-ratio: 210 / 297; overflow: hidden; transition: transform .25s cubic-bezier(.16, 1, .3, 1); }
+.rv-miniaturas .mini { content-visibility: auto; aspect-ratio: 210 / 297; overflow: hidden; transition: transform .25s cubic-bezier(.16, 1, .3, 1); }
 .rv-miniaturas .item:hover .mini { transform: translateY(-4px); }
 .rv-miniaturas .item[data-atual] .mini { outline: 3px solid var(--creme); outline-offset: 3px; }
 
@@ -212,6 +345,27 @@
 .rv-leitura .rv-folha .rv-sumario li p { font-size: 17px; margin: 4px 0 0; }
 .rv-leitura .rv-folha .rv-capa-anos { position: static; gap: 12px; }
 .rv-leitura .rv-capa-anos i { height: 1px; }
+
+/* As pecas dos capitulos, em fluxo normal */
+.rv-leitura .rv-folha .compacta :is(p, li, .rv-ficha dt, .rv-ficha dd, .rv-linhas li, .rv-linhas.largas li, .rv-quatro li) { font-size: 19px; line-height: 1.55; }
+.rv-leitura .rv-folha .compacta h3:not(.grande) { font-size: 32px; } .rv-leitura .rv-folha .compacta .rv-lead.menor { font-size: 22px; line-height: 1.45; }
+.rv-leitura .rv-miolo { color: inherit; }
+.rv-leitura :is(.rv-miolo section, .rv-ladeada > div, .rv-faixas header, .rv-numeros, .rv-topicos, .rv-podio, .rv-siglario, .rv-quatro, .rv-cidades, .rv-empresas, .rv-contato, .rv-contato div) { display: block; margin: 0; padding: 0; background: none; color: inherit; }
+.rv-leitura .rv-folha :is(dt, .rv-topicos p, .rv-startups p, .rv-startups .quem, .rv-ficha dd, .rv-barras dd, .rv-quatro li, .rv-cidades li, .passos p, .rv-empresas p, .rv-linhas.claras li, .rv-linhas.largas li) { font-size: 19px; line-height: 1.5; }
+.rv-leitura .rv-folha :is(h4, .rv-topicos.uma h4, .passos h4, .etapas h4, .rv-startups h4, .rv-faixas h4, .rv-contato h4) { font: 700 22px/1.3 var(--inter); text-transform: none; margin: 24px 0 8px; }
+.rv-leitura .rv-folha :is(.rv-frase, .rv-siglas, .rv-numeros dt, .rv-podio b, .rv-siglario b, .rv-placar.um dt, .rv-placar.lado dt) { font-size: 28px; line-height: 1.2; margin: 16px 0 2px; color: inherit; }
+.rv-leitura .rv-folha :is(.fala) { font-size: 24px; line-height: 1.4; margin: 24px 0; }
+.rv-leitura .rv-folha .rv-assina b { font-size: 19px; }
+.rv-leitura .rv-ficha > div { padding: 8px 0; gap: 16px; border-width: 1px 0 0; } .rv-leitura .rv-folha .rv-ficha :is(dt, dd) { margin: 0; white-space: normal; color: inherit; }
+.rv-leitura .rv-folha .rv-barras :is(dt, dd) { margin: 0; } .rv-leitura .rv-barras { gap: 14px; margin: 16px 0; } .rv-leitura .rv-barras i { height: 12px; }
+.rv-leitura .contados li { display: block; } .rv-leitura .contados li::before { content: none; }
+.rv-leitura .contados h4::before { content: counter(projeto) ". "; }
+.rv-leitura .rv-folha .rv-quatro li { border: 0; padding: 0; margin: 0 0 6px; }
+.rv-leitura .rv-startups > section { display: block; } .rv-leitura .rv-startups .marca, .rv-leitura .rv-grande-num { display: none; }
+.rv-leitura :is(.rv-empresas img) { height: 90px; margin: 20px 0 10px; } .rv-leitura .rv-contato img { width: 160px; }
+.rv-leitura .rv-contracapa .marcas { gap: 24px; padding: 24px; background: var(--verde); border-radius: 8px; flex-wrap: wrap; } .rv-leitura .rv-contracapa .marcas img { height: 72px; max-width: 160px; }
+.rv-leitura .rv-foto.mapa img { object-fit: contain; }
+.rv-leitura .rv-folha .rv-sumario .antes { display: grid; gap: 8px; } .rv-leitura .rv-folha .rv-sumario .antes button { font-size: 19px; } .rv-leitura .rv-conferir { border-radius: 3px; padding: 0 4px; }
 
 @media (max-width: 760px) {
   .rv-acoes button span { display: none; }
