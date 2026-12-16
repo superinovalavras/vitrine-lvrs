@@ -14,7 +14,7 @@ export const CAP5B: Pagina[] = [
         </div>
         <Numeros itens={[
           ["111.437", "habitantes (estimativa do IBGE, 2026)"], ["564,7 km²", "de área territorial"],
-          ["R$ 3,92 bi", "de PIB municipal (IBGE, 2023)"], ["R$ 37.386", "de PIB por habitante (IBGE, 2023)"],
+          ["R$ 3,92 bi", "de PIB municipal (IBGE, 2023)"], ["R$ 37.387", "de PIB por habitante (IBGE, 2023)"],
           ["0,782", "de IDH, considerado alto (2010)"], ["Polo regional", "de serviços, ensino superior, indústria e agroalimento"],
         ]} />
         <p>Lavras tem papel central no Sul de Minas, como polo de serviços qualificados, formação de talentos e articulação econômica dos municípios vizinhos.</p>
