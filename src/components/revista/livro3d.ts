@@ -14,17 +14,30 @@ import { avancoPara, angulo, CURVA, limita, sombra, tiras } from "./dobra";
  *
  * `v` e a quantidade de folhas ja viradas. Com uma pagina por vez (celular),
  * cada pagina conta como uma folha e o lado esquerdo nao aparece.
+ *
+ * A camera tem duas distancias: longe, a revista inteira na mesa; perto, uma
+ * pagina so, de frente. `c` vai de 0 (longe) a 1 (perto) e `lado` de 0 (pagina
+ * esquerda) a 1 (direita). Os comandos so mudam os alvos; `tique` leva tudo ate
+ * la, quadro a quadro, e por isso um comando novo no meio do caminho emenda.
+ * Parada perto, a rolagem e a do navegador (ver `repousa`).
  */
 type Opcoes = {
   palco: HTMLElement; moldes: HTMLElement[]; folha: number; altura: number;
-  uma: boolean; plano: boolean; inicial: number; aoVirar: (pagina: number) => void;
+  uma: boolean; inicial: number; perto: boolean;
+  /** Tamanho da area visivel e largura da pagina vista de perto. */
+  area: { l: number; a: number }; larguraPerto: number;
+  aoVer: (pagina: number, perto: boolean, quer: boolean) => void;
 };
-type Voo = { folhas: Folheando[]; de: number; ate: number; p: number[] };
+type Queda = { partida: number[]; frente: boolean; solto: boolean; dura: number; t: number };
+type Voo = { folhas: Folheando[]; de: number; ate: number; p: number[]; queda?: Queda };
+type Mola = { x: number; vel: number; alvo: number };
+type Zona = { acao: "frente" | "tras" | "perto" | "lado"; lado: number; fy: number } | null;
 type Folheando = { el: HTMLElement; curva: number; dura: boolean; mostra: (p: number, z: number) => void };
 type Gesto = { id: number; x: number; y: number; puxando: boolean; frente: boolean; ultimo: number; quando: number; vel: number };
 
 const DURACAO = 1050;
 const ATRASO = 0.13;
+const RIGIDEZ = 12; // da camera: quanto maior, mais depressa ela chega
 
 const cria = (classe: string, pai?: HTMLElement, l?: number, a?: number) => {
   const d = document.createElement("div");
@@ -35,6 +48,13 @@ const cria = (classe: string, pai?: HTMLElement, l?: number, a?: number) => {
   return d;
 };
 const mistura = (a: number, b: number, t: number) => a + (b - a) * t;
+const mola = (x: number): Mola => ({ x, vel: 0, alvo: x });
+/** Mola sem balanco: acelera e freia sozinha, mesmo se o alvo muda no caminho. */
+function puxaMola(m: Mola, dt: number) {
+  const d = m.x - m.alvo, e = Math.exp(-RIGIDEZ * dt), k = (m.vel + RIGIDEZ * d) * dt;
+  m.x = m.alvo + (d + k) * e;
+  m.vel = (m.vel - RIGIDEZ * k) * e;
+}
 const ritmo = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 
 export class Livro3D {
@@ -43,6 +63,18 @@ export class Livro3D {
   private ultima: number;
   private voo: Voo | null = null;
   private quadro = 0;
+  private antes = 0;
+  private quer: boolean;        // a pessoa prefere ver uma pagina de perto
+  private c: Mola;
+  private lado: Mola;
+  private y = mola(0);          // deslocamento vertical, quando perto
+  private repouso = false;      // parada perto, com a rolagem do navegador
+  private folga = 0;            // meia barra de rolagem, para nada pular de lado
+  private ampliacao: number;
+  private topo: number;         // `y` que mostra o alto da pagina
+  private altoPerto: number;
+  private mesa: HTMLElement;
+  private tampo: HTMLElement;
   private prontas = new Map<number, Folheando>();
   private espera = 0;
   private gesto: Gesto | null = null;
@@ -63,6 +95,14 @@ export class Livro3D {
     const n = o.moldes.length;
     this.ultima = o.uma ? n - 1 : n / 2;
     this.v = this.alvo = this.folhaDe(o.inicial);
+    this.quer = o.perto;
+    this.c = mola(0);
+    this.lado = mola(o.uma ? 1 : o.inicial % 2);
+    this.ampliacao = o.larguraPerto / o.folha;
+    this.altoPerto = o.altura * this.ampliacao + 36;
+    this.topo = Math.max(0, (this.altoPerto - o.area.a) / 2);
+    this.y = mola(this.topo);
+    this.mesa = o.palco.closest<HTMLElement>(".rv-mesa") ?? o.palco;
     const { folha: L, altura: A, palco } = o;
     this.borda = Math.max(2, Math.round(L * 0.011));
     this.tabua = Math.max(2, L * 0.009);
@@ -71,10 +111,10 @@ export class Livro3D {
     palco.replaceChildren();
     // Inclinado, o texto perde nitidez em tela comum: a pagina parada e desenhada
     // com o dobro do tamanho e reduzida. Tela de celular ja tem pontos de sobra.
-    palco.classList.toggle("fina", !o.plano && window.devicePixelRatio < 2);
-    palco.style.width = `${L * (o.uma ? 1 : 2)}px`;
-    palco.style.height = `${A}px`;
+    palco.classList.toggle("fina", window.devicePixelRatio < 2);
+    this.medePalco();
     palco.style.perspective = `${Math.round(L * 6.5)}px`;
+    this.tampo = cria("rv-tampo", palco, L * (o.uma ? 1.18 : 2.46), A * 1.13);
     this.cena = cria("rv-cena", palco);
     this.chao = cria("rv-chao", this.cena, L, A);
     this.lombada = cria("rv-lombada", this.cena, this.grosso + this.tabua * 2, A + this.borda * 2);
@@ -82,28 +122,54 @@ export class Livro3D {
     this.lombada.setAttribute("aria-hidden", "true");
     this.esq = new Lado(this.cena, L, A, this.borda, this.tabua, this.grosso, true);
     this.dir = new Lado(this.cena, L, A, this.borda, this.tabua, this.grosso, false);
-    this.assenta();
+    this.poe(this.esquerda(this.v), this.direita(this.v));
+    this.salta();
+    this.avisa(o.inicial);
 
     const ouve = { signal: this.fim.signal };
-    if (!o.plano) {
-      palco.addEventListener("pointerdown", this.aperta, ouve);
-      palco.addEventListener("pointermove", this.move, ouve);
-      palco.addEventListener("pointerup", this.solta, ouve);
-      palco.addEventListener("pointercancel", this.solta, ouve);
-      palco.addEventListener("click", this.clica, { ...ouve, capture: true });
-    }
+    palco.addEventListener("pointerdown", this.aperta, ouve);
+    palco.addEventListener("pointermove", this.move, ouve);
+    palco.addEventListener("pointerup", this.solta, ouve);
+    palco.addEventListener("pointercancel", this.solta, ouve);
+    palco.addEventListener("click", this.clica, { ...ouve, capture: true });
   }
 
   destroi() {
     this.fim.abort();
     cancelAnimationFrame(this.quadro);
     window.clearTimeout(this.espera);
+    this.mesa.classList.remove("perto", "corta");
     this.o.palco.replaceChildren();
   }
 
-  proxima() { this.vai(this.alvo + 1); }
-  anterior() { this.vai(this.alvo - 1); }
-  ir(pagina: number) { this.vai(this.folhaDe(pagina)); }
+  /** De perto, da esquerda para a direita e so um passo de lado; o resto vira a folha. */
+  proxima() {
+    if (this.deLado(0)) this.vai(this.alvo, 1);
+    else this.vai(this.alvo + 1, 0);
+  }
+  anterior() {
+    if (this.deLado(1)) this.vai(this.alvo, 0);
+    else this.vai(this.alvo - 1, this.quer ? 1 : 0);
+  }
+  ir(pagina: number) { this.vai(this.folhaDe(pagina), pagina % 2); }
+
+  aproxima(lado = this.lado.alvo, fy = 0) {
+    if (this.fechada(this.alvo)) return;
+    this.desperta();
+    this.quer = true;
+    this.lado.alvo = this.o.uma ? 1 : lado;
+    // Chega com o trecho tocado no meio da tela, sem passar do fim da pagina.
+    this.y.alvo = limita((0.5 - fy) * this.o.altura * this.ampliacao, -this.topo, this.topo);
+    if (this.c.x < 0.05) this.y.x = this.y.alvo;
+    this.avisa();
+    this.segue();
+  }
+  afasta() {
+    this.desperta();
+    this.quer = false;
+    this.avisa();
+    this.segue();
+  }
 
   /* ---------- Paginas ---------- */
 
@@ -128,14 +194,100 @@ export class Livro3D {
 
   /* ---------- Animacao ---------- */
 
-  private vai(v: number) {
-    this.alvo = limita(v, 0, this.ultima);
-    // Ja virando: a folha no ar acelera e a proxima sai quando ela pousar.
-    if (this.voo || this.alvo === this.v) return;
-    if (this.calmo) { this.pousa(this.alvo); return; }
-    const frente = this.alvo > this.v;
-    this.decola(this.alvo);
-    this.anima(frente);
+  private fechada(v: number) { return v === 0 || v === this.ultima; }
+  private deLado(de: number) {
+    return this.quer && !this.o.uma && !this.fechada(this.alvo) && this.lado.alvo === de;
+  }
+
+  private avisa(pagina = this.v === 0 ? 1 : this.o.uma ? this.v + 1 : 2 * this.v + (this.fechada(this.v) ? 0 : this.lado.alvo)) {
+    this.o.aoVer(pagina, this.quer && !this.fechada(this.v), this.quer);
+  }
+
+  private vai(v: number, lado: number) {
+    if (v < 0 || v > this.ultima) return;
+    const mudou = v !== this.alvo || (!this.o.uma && lado !== this.lado.alvo);
+    if (!mudou) return;
+    this.desperta();
+    this.alvo = v;
+    if (!this.o.uma) this.lado.alvo = lado;
+    this.y.alvo = this.topo;
+    if (v === this.v && !this.voo) this.avisa();
+    this.segue();
+  }
+
+  /** Poe a animacao para andar ou, sem animacao, vai direto ao destino. */
+  private segue() {
+    if (this.calmo) { if (this.alvo !== this.v) this.pousa(this.alvo); this.salta(); return; }
+    if (this.quadro) return;
+    this.antes = performance.now();
+    this.o.palco.classList.add("movendo");
+    this.quadro = requestAnimationFrame(this.passo);
+  }
+
+  private passo = (agora: number) => {
+    const dt = limita((agora - this.antes) / 1000, 0, 0.05);
+    this.antes = agora;
+    this.quadro = 0;
+    if (this.tique(dt)) this.quadro = requestAnimationFrame(this.passo);
+  };
+
+  /** Um quadro. Devolve falso quando tudo chegou ao lugar. */
+  private tique(dt: number) {
+    this.cai(dt);
+    // So vira depois de se afastar o bastante para a folha caber na tela.
+    if (!this.voo && this.alvo !== this.v && this.c.x < 0.35) {
+      const frente = this.alvo > this.v;
+      this.decola(this.alvo);
+      this.larga(frente);
+    }
+    const voo = this.voo, q = voo?.queda;
+    // A camera ja volta a se aproximar com a folha terminando de pousar.
+    const pousando = q && this.alvo === (q.frente ? voo.ate : voo.de) && voo.p.every((p) => Math.abs((q.frente ? 1 : 0) - p) < 0.3);
+    const livre = voo ? pousando : this.alvo === this.v;
+    this.c.alvo = this.quer && livre && !this.fechada(this.alvo) ? 1 : 0;
+    const molas = [this.c, this.lado, this.y];
+    molas.forEach((m) => puxaMola(m, dt));
+    const chegou = Math.abs(this.c.x - this.c.alvo) < 0.0015 && Math.abs(this.lado.x - this.lado.alvo) < 0.0015
+      && (this.c.alvo === 0 || Math.abs(this.y.x - this.y.alvo) < 0.5);
+    if (chegou && !voo && this.alvo === this.v) { this.salta(); return false; }
+    this.desenha();
+    return !chegou || !!q || (!voo && this.alvo !== this.v);
+  }
+
+  /** Para a camera no destino. */
+  private salta() {
+    this.c.alvo = this.quer && !this.fechada(this.v) ? 1 : 0;
+    [this.c, this.lado, this.y].forEach((m) => { m.x = m.alvo; m.vel = 0; });
+    this.o.palco.classList.remove("movendo");
+    if (this.c.x === 1) this.repousa();
+    this.desenha();
+    this.prepara();
+  }
+
+  private medePalco() {
+    this.o.palco.style.width = `${this.o.folha * (this.o.uma ? 1 : 2)}px`;
+    this.o.palco.style.height = `${this.o.altura}px`;
+  }
+
+  /** Parada perto: o palco fica do tamanho da pagina e quem rola e o navegador. */
+  private repousa() {
+    this.repouso = true;
+    this.mesa.classList.add("perto");
+    this.o.palco.style.width = "100%";
+    this.o.palco.style.height = `${Math.max(this.altoPerto, this.o.area.a)}px`;
+    this.folga = (this.mesa.offsetWidth - this.mesa.clientWidth) / 2;
+    this.mesa.scrollTop = this.topo - this.y.x;
+  }
+  private desperta() {
+    if (!this.repouso) return;
+    this.y = mola(this.topo - this.mesa.scrollTop);
+    this.repouso = false;
+    this.folga = 0;
+    this.mesa.scrollTop = 0;
+    this.mesa.classList.remove("perto");
+    this.medePalco();
+    this.o.palco.classList.add("movendo");
+    this.desenha();
   }
 
   /** Solta as folhas entre a posicao atual e `para`; num salto, vao em leque. */
@@ -169,7 +321,7 @@ export class Livro3D {
   /** Enquanto a pessoa le, monta as duas folhas vizinhas: assim virar nao engasga. */
   private prepara() {
     window.clearTimeout(this.espera);
-    if (this.calmo || this.o.plano) return;
+    if (this.calmo) return;
     const uteis = [this.v, this.v - 1].filter((k) => k >= 0 && k < this.ultima);
     this.prontas.forEach((f, k) => { if (!uteis.includes(k)) { f.el.remove(); this.prontas.delete(k); } });
     const proxima = () => {
@@ -183,48 +335,38 @@ export class Livro3D {
     this.espera = window.setTimeout(proxima, 200);
   }
 
-  private anima(frente: boolean) {
+  /** Larga a folha que esta no ar: ela termina a virada (ou volta) sozinha. */
+  private larga(frente: boolean) {
     const voo = this.voo;
     if (!voo) return;
-    const n = voo.folhas.length;
-    const partida = [...voo.p], chegada = frente ? 1 : 0;
-    const falta = Math.max(...partida.map((p) => Math.abs(chegada - p)));
+    const falta = Math.max(...voo.p.map((p) => Math.abs((frente ? 1 : 0) - p)));
     const solto = falta < 0.999; // veio da mao: desacelera, sem arrancar de novo
-    const dura = DURACAO * (solto ? mistura(0.35, 1, falta) : 1);
-    const total = 1 + ATRASO * (n - 1);
-    let t = 0, antes = performance.now();
-    const passo = (agora: number) => {
-      const pressa = this.alvo !== (frente ? voo.ate : voo.de) && !solto ? 2.4 : 1;
-      t += (Math.min(agora - antes, 50) / dura) * pressa;
-      antes = agora;
-      voo.p = partida.map((p, i) => {
-        const x = limita(t - ATRASO * (frente ? i : n - 1 - i));
-        return mistura(p, chegada, solto ? 1 - (1 - x) ** 3 : ritmo(x));
-      });
-      if (t < total) {
-        this.desenha();
-        this.quadro = requestAnimationFrame(passo);
-      } else this.pousa(frente ? voo.ate : voo.de);
-    };
-    this.quadro = requestAnimationFrame(passo);
+    const dura = DURACAO * (this.quer ? 0.8 : 1) * (solto ? mistura(0.35, 1, falta) : 1);
+    voo.queda = { partida: [...voo.p], frente, solto, dura, t: 0 };
+    this.segue();
+  }
+
+  private cai(dt: number) {
+    const voo = this.voo, q = voo?.queda;
+    if (!voo || !q) return;
+    const n = voo.folhas.length, destino = q.frente ? voo.ate : voo.de;
+    // Pediram outra pagina: a folha no ar se apressa e a proxima ja sai.
+    q.t += ((dt * 1000) / q.dura) * (this.alvo !== destino && !q.solto ? 2.4 : 1);
+    voo.p = q.partida.map((p, i) => {
+      const x = limita(q.t - ATRASO * (q.frente ? i : n - 1 - i));
+      return mistura(p, q.frente ? 1 : 0, q.solto ? 1 - (1 - x) ** 3 : ritmo(x));
+    });
+    if (q.t >= 1 + ATRASO * (n - 1)) this.pousa(destino);
   }
 
   private pousa(v: number) {
-    cancelAnimationFrame(this.quadro);
     const guardadas = [...this.prontas.values()];
     this.voo?.folhas.forEach((f) => { if (guardadas.includes(f)) f.el.style.visibility = "hidden"; else f.el.remove(); });
     this.voo = null;
     const mudou = v !== this.v;
     this.v = v;
-    this.assenta();
-    if (mudou) this.o.aoVirar(v === 0 ? 1 : this.o.uma ? v + 1 : 2 * v);
-    if (this.alvo !== v) this.vai(this.alvo);
-  }
-
-  private assenta() {
-    this.poe(this.esquerda(this.v), this.direita(this.v));
-    this.desenha();
-    this.prepara();
+    this.poe(this.esquerda(v), this.direita(v));
+    if (mudou) this.avisa();
   }
 
   private poe(esq: number, dir: number) {
@@ -234,7 +376,7 @@ export class Livro3D {
 
   /** Poe tudo no lugar para a posicao atual: folhas no ar, miolo, sombras e camera. */
   private desenha() {
-    const { folha: L, altura: A, uma, plano } = this.o;
+    const { folha: L, altura: A, uma } = this.o;
     const voo = this.voo, u = this.ultima;
     const media = voo ? voo.p.reduce((a, b) => a + b, 0) / voo.p.length : 0;
     const v = voo ? mistura(voo.de, voo.ate, media) : this.v;
@@ -250,13 +392,20 @@ export class Livro3D {
       this.dir.mostra((T * limita(u - 1 - v, 0, u - 2)) / (u - 2), b * inicio, inicio, voo ? voo.ate < u : v < u);
     }
 
-    const lombadaX = uma ? -L / 2 : (L / 2) * (final - inicio);
-    const tomba = plano ? 0 : 21;
-    const gira = plano ? 0 : 27 * (inicio - final);
-    const desce = plano ? 0 : fechado * (T / 2);
-    this.cena.style.transform = `rotateX(${tomba}deg) rotateY(${gira}deg) translate3d(${lombadaX}px, ${-A / 2}px, ${desce}px)`;
+    // De longe, o livro inclinado na mesa; de perto, a pagina de frente.
+    const c = this.c.x, longe = 1 - c, zoom = this.ampliacao ** c;
+    const foco = uma ? 0 : c * (0.5 - this.lado.x) * L;
+    const y = this.repouso ? 0 : this.y.x * c;
+    const lombadaX = (uma ? -L / 2 : (L / 2) * (final - inicio)) + foco;
+    const tomba = 21 * longe, gira = 27 * (inicio - final) * longe;
+    const camera = `translate3d(${this.folga}px, ${y}px, 0) scale(${zoom}) rotateX(${tomba}deg)`;
+    this.cena.style.transform = `${camera} rotateY(${gira}deg) translate3d(${lombadaX}px, ${-A / 2}px, ${fechado * (T / 2) * longe}px)`;
+    this.tampo.style.transform = `${camera} translate3d(calc(-50% + ${foco}px), -50%, ${-T - b * 2 - 4}px)`;
+    this.mesa.classList.toggle("corta", c > 0.02);
+    this.esq.apaga(c * this.lado.x * 0.62);
+    this.dir.apaga(uma ? 0 : c * (1 - this.lado.x) * 0.62);
 
-    this.lombada.style.visibility = fechado > 0.02 && !plano ? "visible" : "hidden";
+    this.lombada.style.visibility = fechado > 0.02 ? "visible" : "hidden";
     // Fechado na capa, a lombada e vista pela esquerda; na contracapa, pela direita.
     this.lombada.style.transform = inicio > 0
       ? `translate3d(0, ${-this.borda}px, ${-T - b * 2}px) rotateY(-90deg)`
@@ -355,18 +504,27 @@ export class Livro3D {
 
   private move = (e: PointerEvent) => {
     const g = this.gesto;
-    if (!g || g.id !== e.pointerId) return;
+    if (!g) { if (e.pointerType === "mouse") this.mostraCursor(e); return; }
+    if (g.id !== e.pointerId) return;
     const dx = e.clientX - g.x;
     if (!g.puxando) {
       if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(e.clientY - g.y)) return;
       // Puxou de novo antes de a anterior pousar: ela pousa ja.
-      if (this.voo) { this.alvo = this.alvo > this.v ? this.voo.ate : this.voo.de; this.pousa(this.alvo); }
+      if (this.voo) { const q = this.voo.queda; this.alvo = q && !q.frente ? this.voo.de : this.voo.ate; this.pousa(this.alvo); }
       g.frente = dx < 0;
+      // De perto, com a outra pagina ao lado, basta deslizar ate ela.
+      if (this.deLado(g.frente ? 0 : 1)) {
+        this.gesto = null;
+        this.engoleClique = true;
+        if (g.frente) this.proxima(); else this.anterior();
+        return;
+      }
       const para = this.v + (g.frente ? 1 : -1);
       if (para < 0 || para > this.ultima) { this.gesto = null; return; }
       g.puxando = true;
       this.engoleClique = true;
       this.o.palco.setPointerCapture(e.pointerId);
+      this.desperta();
       this.alvo = para;
       if (!this.calmo) this.decola(para);
     }
@@ -376,13 +534,12 @@ export class Livro3D {
     if (!this.voo) return;
     // A borda da folha acompanha o dedo, de onde quer que ele tenha comecado.
     const quadro = this.o.palco.getBoundingClientRect();
-    const L = this.o.folha, meio = quadro.left + quadro.width / 2;
+    const L = this.o.folha * this.ampliacao ** this.c.x, meio = quadro.left + quadro.width / 2;
     const x = g.x - meio;
     const curso = this.o.uma ? L * 0.85 : limita(L + (g.frente ? x : -x), L * 0.9, L * 2);
     const borda = g.frente ? 1 + (2 * Math.min(dx, 0)) / curso : -1 + (2 * Math.max(dx, 0)) / curso;
     this.voo.p = [avancoPara(limita(borda, -1, 1), this.voo.folhas[0].curva)];
-    cancelAnimationFrame(this.quadro);
-    this.quadro = requestAnimationFrame(() => this.desenha());
+    this.segue();
   };
 
   private solta = (e: PointerEvent) => {
@@ -397,21 +554,42 @@ export class Livro3D {
     const vira = !volta && (rapido || longe);
     const destino = vira ? this.alvo : this.v;
     this.alvo = destino;
-    if (!this.voo) { if (this.calmo) this.pousa(destino); return; }
-    cancelAnimationFrame(this.quadro);
-    this.anima(destino === this.voo.ate);
+    if (vira) {
+      if (!this.o.uma) this.lado.alvo = this.quer && !g.frente ? 1 : 0;
+      this.y.alvo = this.topo;
+    }
+    if (this.voo) this.larga(destino === this.voo.ate);
+    else this.segue();
   };
+
+  /** O que um toque faz naquele ponto: o canto vira, o resto da pagina aproxima. */
+  private zona(e: MouseEvent): Zona {
+    const alvo = e.target as HTMLElement;
+    const pagina = alvo.closest<HTMLElement>(".rv-parada");
+    if (!pagina || alvo.closest("a, button, [data-pagina]")) return null;
+    if (this.fechada(this.alvo)) return { acao: this.alvo === 0 ? "frente" : "tras", lado: 0, fy: 0 };
+    const q = pagina.getBoundingClientRect();
+    const fx = (e.clientX - q.left) / q.width, fy = (e.clientY - q.top) / q.height;
+    const canto = (fora: number) => fora > 0.93 || (fora > 0.76 && (fy < 0.16 || fy > 0.84));
+    const { uma } = this.o, direita = uma || this.dir.contem(pagina), lado = direita ? 1 : 0;
+    if (this.quer && !uma && lado !== this.lado.alvo) return { acao: "lado", lado, fy };
+    if (canto(direita ? fx : 1 - fx)) return { acao: direita ? "frente" : "tras", lado, fy };
+    if (uma && canto(1 - fx)) return { acao: "tras", lado, fy };
+    return this.quer ? null : { acao: "perto", lado, fy };
+  }
+
+  private mostraCursor(e: PointerEvent) {
+    const acao = this.zona(e)?.acao;
+    this.o.palco.style.cursor = acao === "perto" ? "zoom-in" : acao ? "pointer" : "";
+  }
 
   private clica = (e: MouseEvent) => {
     if (this.engoleClique) { this.engoleClique = false; e.stopPropagation(); e.preventDefault(); return; }
-    const alvo = e.target as HTMLElement;
-    if (alvo === this.o.palco || alvo.closest("a, button, [data-pagina]")) return;
-    const quadro = this.o.palco.getBoundingClientRect();
-    const x = (e.clientX - quadro.left) / quadro.width;
-    if (this.alvo === 0) this.proxima();
-    else if (this.alvo === this.ultima) this.anterior();
-    else if (x > (this.o.uma ? 0.35 : 0.5)) this.proxima();
-    else this.anterior();
+    const z = this.zona(e);
+    if (z?.acao === "frente") this.proxima();
+    else if (z?.acao === "tras") this.anterior();
+    else if (z?.acao === "lado") this.vai(this.alvo, z.lado);
+    else if (z) this.aproxima(z.lado, z.fy);
   };
 }
 
@@ -436,6 +614,7 @@ class Lado {
   private corteLado: HTMLElement;
   private base: HTMLElement;
   private sombra: HTMLElement;
+  private veu: HTMLElement;
   private numero = -1;
   private dura = false;
 
@@ -447,6 +626,8 @@ class Lado {
     this.base = prancha(this.grupo, L, A, o, b);
     this.capa = prancha(this.grupo, L, A, o, b);
     this.pagina = cria("rv-parada", cena, L, A);
+    this.veu = cria("rv-veu", cena, L, A);
+    if (esquerdo) this.veu.style.left = `${-L}px`;
     this.sombra = cria(`rv-sombra${esquerdo ? " esq" : ""}`, cena, L, A);
   }
 
@@ -477,6 +658,14 @@ class Lado {
     this.capa.style.visibility = tem && this.dura ? "visible" : "hidden";
     this.capa.style.transform = "translateZ(-.6px)";
     this.pagina.style.transform = this.dura ? "translateZ(.6px)" : recuo ? `translateZ(${z}px)` : "none";
+  }
+
+  contem(pagina: HTMLElement) { return pagina === this.pagina; }
+
+  /** Escurece a pagina que nao esta sendo lida. */
+  apaga(forca: number) {
+    this.veu.style.visibility = forca > 0.004 && this.numero > 0 ? "visible" : "hidden";
+    this.veu.style.opacity = `${forca}`;
   }
 
   sombreia(alcance: number, forca: number) {
