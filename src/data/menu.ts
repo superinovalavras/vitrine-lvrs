@@ -135,6 +135,20 @@ export const SECOES: Secao[] = [
       { titulo: "Turismo", slug: "/viva-lavras/turismo", status: "novo" },
     ],
   },
+  {
+    // 16/12/2026: Noticias virou secao com divisoes; a revista e a primeira.
+    // Divisao nova entra nesta lista.
+    id: "noticias",
+    titulo: "Notícias",
+    slug: "/noticias",
+    paginas: [
+      {
+        // Endereco curto, para QR code e WhatsApp.
+        titulo: "Revista", slug: "/revista", status: "pronto",
+        resumo: "Lavras, a capital brasileira do futuro do alimento: folheie a revista da cidade ou baixe em PDF.",
+      },
+    ],
+  },
 ];
 
 /**
@@ -165,8 +179,7 @@ export const FERRAMENTAS: PaginaMenu[] = [
   },
 ];
 
-/** Fora das 5 secoes: aparecem no menu como link direto. */
-export const NOTICIAS = { titulo: "Notícias e agenda", curto: "Notícias", slug: "/noticias" };
+/** Fora das secoes: aparece no menu como link direto. */
 export const ATENDIMENTO = { titulo: "Atendimento ao investidor", curto: "Atendimento", slug: "/atendimento" };
 
 /** Enderecos antigos que continuam funcionando (tambem no vercel.json, como 301). */
@@ -188,4 +201,4 @@ export const REDIRECIONA: Record<string, string> = {
 
 /** A secao a que um caminho pertence (para marcar o menu). */
 export const secaoDe = (caminho: string) =>
-  SECOES.find((s) => caminho === s.slug || caminho.startsWith(`${s.slug}/`));
+  SECOES.find((s) => caminho === s.slug || caminho.startsWith(`${s.slug}/`) || s.paginas.some((p) => p.slug === caminho));

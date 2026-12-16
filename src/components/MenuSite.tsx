@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import SeletorIdioma from "@/components/SeletorIdioma";
 import BotaoAtendimento from "@/components/BotaoAtendimento";
-import { ATENDIMENTO, NOTICIAS, SECOES, secaoDe } from "@/data/menu";
+import { ATENDIMENTO, SECOES, secaoDe } from "@/data/menu";
 
 /**
- * Barra fixa no topo de todas as paginas (repaginacao, 19/11/2026): as 5
- * secoes do site, cada uma com as suas paginas, mais Noticias.
+ * Barra fixa no topo de todas as paginas (repaginacao, 19/11/2026): as
+ * secoes do site, cada uma com as suas paginas.
  *
  * No computador, cada secao abre a sua lista ao passar o mouse ou ao receber
  * foco pelo teclado. No celular, o botao Menu abre todas as secoes de uma vez.
@@ -55,11 +55,6 @@ export default function MenuSite() {
               </div>
             </li>
           ))}
-          <li className="eco-item">
-            <Link to={NOTICIAS.slug} aria-current={pathname === NOTICIAS.slug ? "page" : undefined}>
-              {NOTICIAS.curto}
-            </Link>
-          </li>
         </ul>
         <div className="eco-dir">
           <button type="button" className="eco-btn" aria-expanded={aberto} aria-controls="eco-menu" onClick={() => setAberto((a) => !a)}>
@@ -88,7 +83,6 @@ export default function MenuSite() {
             <div>
               <h5>lvrs.com.br</h5>
               <Link to="/">Início</Link>
-              <Link to={NOTICIAS.slug}>{NOTICIAS.titulo}</Link>
               <Link to={ATENDIMENTO.slug}>{ATENDIMENTO.titulo}</Link>
             </div>
           </div>

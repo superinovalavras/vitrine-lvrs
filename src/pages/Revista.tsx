@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Download, LayoutGrid, Maximize, Minimize, Ty
 import { Leitura } from "@/components/revista/Leitura";
 import { Livro, type LivroRef } from "@/components/revista/Livro";
 import { arquivo, PAGINAS } from "@/components/revista/paginas";
+import { useTitulo } from "@/components/Pagina";
 import "@/styles/revista.css";
 
 const TOTAL = PAGINAS.length;
@@ -14,6 +15,7 @@ const TOTAL = PAGINAS.length;
  * mesa; de perto, uma pagina so (a camera mora em livro3d.ts). ?p=7 abre na pagina 7.
  */
 export default function Revista() {
+  useTitulo("Revista");
   const [busca] = useSearchParams();
   const [pagina, setPagina] = useState(() => Math.min(Math.max(Number(busca.get("p")) || 1, 1), TOTAL));
   const [painel, setPainel] = useState<"" | "paginas" | "texto">("");

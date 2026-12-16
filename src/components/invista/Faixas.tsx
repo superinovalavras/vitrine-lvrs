@@ -76,10 +76,9 @@ export function FaixaRevista() {
             titulo={L("Conheça a revista da cidade.", "Read the city magazine.")}
             enfase={L("revista", "magazine")}
             texto={L("Uma edição por ano.", "One edition a year.")}
-            botao={REVISTA.url ? L("Ler a revista ↗", "Read the magazine ↗") : L("Em breve", "Coming soon")}
+            botao={REVISTA.url ? L("Ler a revista →", "Read the magazine →") : L("Em breve", "Coming soon")}
             href={REVISTA.url || undefined}
-            externo
-            visual={<span className="capa-revista">{REVISTA.titulo}</span>}
+            visual={<img className="capa-revista" src="/revista/folha/01.webp" alt="" loading="lazy" />}
           />
         </Reveal>
       </div>
@@ -112,7 +111,7 @@ export function Agenda() {
         ) : (
           <p className="obra-aviso">{L("Nenhum evento na agenda por enquanto.", "No events scheduled yet.")}</p>
         )}
-        <Link className="inv-agenda-mais" to="/noticias">{L("Notícias e agenda →", "News and calendar →")}</Link>
+        <Link className="inv-agenda-mais" to="/noticias">{L("Notícias →", "News →")}</Link>
       </div>
     </section>
   );

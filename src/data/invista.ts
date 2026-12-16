@@ -388,7 +388,7 @@ export const EMAIL_CONTATO = "superinovalavras@gmail.com";
  * Revista da cidade (uma por ano). Enquanto o link nao chega, o botao aparece
  * como "em breve".
  */
-export const REVISTA = { url: "", titulo: "Revista da cidade" };
+export const REVISTA = { url: "/revista", titulo: "Revista da cidade" };
 
 /** Contato do Atendimento (decisoes de 19/11/2026; a fase 7 completa). */
 export const WHATSAPP = { numero: "5535988638608", exibicao: "+55 35 98863-8608" };

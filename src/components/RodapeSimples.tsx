@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { URL_GESTAO } from "@/data/verticais";
-import { ATENDIMENTO, NOTICIAS, SECOES } from "@/data/menu";
+import { ATENDIMENTO, SECOES } from "@/data/menu";
 import logoGoverno from "@/assets/logo-governo-lavras.svg";
 import logoLvrs from "@/assets/logo-lvrs.svg";
 import logoVale from "@/assets/logo-vale-ipes.svg";
@@ -25,7 +25,6 @@ export default function RodapeSimples({ fontes, comMarcas }: { fontes?: boolean;
         <nav aria-label={L("Rodapé", "Footer")}>
           <Link to="/">Início</Link>
           {SECOES.map((s) => <Link key={s.id} to={s.abre ?? s.slug}>{s.titulo}</Link>)}
-          <Link to={NOTICIAS.slug}>{NOTICIAS.curto}</Link>
           <Link to={ATENDIMENTO.slug}>{ATENDIMENTO.curto}</Link>
           <a href={URL_GESTAO}>{L("Painel de gestão", "Management panel")}</a>
         </nav>

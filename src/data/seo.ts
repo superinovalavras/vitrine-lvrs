@@ -8,7 +8,7 @@
  *
  * Sem import com "@/": o vite.config.ts tambem importa este arquivo.
  */
-import { ATENDIMENTO, FERRAMENTAS, NOTICIAS, REDIRECIONA, SECOES } from "./menu";
+import { ATENDIMENTO, FERRAMENTAS, REDIRECIONA, SECOES } from "./menu";
 
 export const SITE = "https://lvrs.com.br";
 
@@ -21,7 +21,7 @@ export const PADRAO = {
  * Paginas de secao que ja tem conteudo (PRONTAS em App.tsx). As demais paginas
  * de secao mostram "em construcao" e ficam fora do Google ate a fase delas.
  */
-export const PAGINAS_PRONTAS = ["/conexoes/vitrine-vdi", "/empreenda/trilha", "/conexoes/sandbox"];
+export const PAGINAS_PRONTAS = ["/conexoes/vitrine-vdi", "/empreenda/trilha", "/conexoes/sandbox", "/revista"];
 
 const VOCACOES_SEO: Record<string, string> = {
   Agro: "Do Cerrado ao celeiro do mundo: insumos, máquinas, biológicos e agricultura de precisão em Lavras.",
@@ -59,14 +59,6 @@ export function rotas(): MetaRota[] {
   for (const [v, descricao] of Object.entries(VOCACOES_SEO)) {
     lista.push({ caminho: `/por-que-lavras/${v.toLowerCase()}`, titulo: `${v} em Lavras`, descricao, indexar: true });
   }
-  // Revista digital (src/pages/Revista.tsx). Amostra: fora do Google ate a edicao completa.
-  lista.push({
-    caminho: "/revista",
-    titulo: "Revista: a capital brasileira do futuro do alimento",
-    descricao: "Folheie a revista de Lavras sobre o futuro do alimento.",
-    indexar: false,
-  });
-  lista.push({ caminho: NOTICIAS.slug, titulo: NOTICIAS.titulo, descricao: PADRAO.descricao, indexar: false });
   lista.push({
     caminho: ATENDIMENTO.slug,
     titulo: ATENDIMENTO.titulo,

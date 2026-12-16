@@ -6,7 +6,7 @@ import Secao, { EmObra } from "./pages/Secao";
 import NotFound from "./pages/NotFound";
 import RolaAoTrocar from "@/components/RolaAoTrocar";
 import CabecalhoDaRota from "@/components/CabecalhoDaRota";
-import { ATENDIMENTO, FERRAMENTAS, NOTICIAS, REDIRECIONA, SECOES } from "@/data/menu";
+import { ATENDIMENTO, FERRAMENTAS, REDIRECIONA, SECOES } from "@/data/menu";
 
 // A home e as paginas em construcao vem no pacote inicial; as paginas grandes
 // so baixam quando a pessoa entra nelas.
@@ -31,6 +31,7 @@ const PRONTAS: Record<string, ReactNode> = {
   // Fase 5 (estrutura/empreenda.md).
   "/empreenda/trilha": <Programas />,
   "/conexoes/sandbox": <Sandbox />,
+  "/revista": <Revista />,
 };
 
 /** Endereco antigo -> novo, mantendo ?busca e #ancora (a ancora de quem chega vale mais que a do destino). */
@@ -49,8 +50,8 @@ function SaiPara({ url }: { url: string }) {
 }
 
 /**
- * Mapa da repaginacao (19/11/2026): home, 5 secoes com as suas paginas,
- * Noticias e Atendimento. /pacto e /iniciativas viraram paginas de Ecossistema.
+ * Mapa da repaginacao (19/11/2026): home, 6 secoes com as suas paginas
+ * e Atendimento. /pacto e /iniciativas viraram paginas de Ecossistema.
  */
 const App = () => (
   <LanguageProvider>
@@ -73,8 +74,6 @@ const App = () => (
           )),
         )}
         <Route path="/conexoes/vitrine-vdi/:id" element={<ItemVitrine />} />
-        <Route path={NOTICIAS.slug} element={<EmObra pagina={{ titulo: NOTICIAS.titulo }} />} />
-        <Route path="/revista" element={<Revista />} />
         <Route path={ATENDIMENTO.slug} element={<Atendimento />} />
         {Object.entries(REDIRECIONA).map(([de, para]) => (
           <Route key={de} path={de} element={<Redireciona para={para} />} />
