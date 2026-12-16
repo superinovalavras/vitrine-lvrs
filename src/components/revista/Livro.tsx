@@ -1,7 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import { Folha } from "./Folha";
 import { Livro3D } from "./livro3d";
-import { Molde } from "./molde";
 import { PAGINAS } from "./paginas";
 
 export type LivroRef = {
@@ -61,9 +60,7 @@ export const Livro = forwardRef<LivroRef, {
   return (
     <>
       <div ref={molde} hidden>
-        <Molde.Provider value={true}>
-          {PAGINAS.map((p, i) => <div key={p.id} className="rv-pagina"><Folha pagina={p} numero={i + 1} /></div>)}
-        </Molde.Provider>
+        {PAGINAS.map((p, i) => <div key={i} className="rv-pagina"><Folha pagina={p} numero={i + 1} /></div>)}
       </div>
       <div ref={palco} className="rv-livro" />
     </>

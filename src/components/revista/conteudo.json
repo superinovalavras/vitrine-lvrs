@@ -1,0 +1,3312 @@
+[
+ {
+  "titulo": "Capa",
+  "blocos": [
+   [
+    "t",
+    "Lavras"
+   ],
+   [
+    "p",
+    "A Capital Brasileira do Futuro do Alimento"
+   ],
+   [
+    "p",
+    "2026–2040"
+   ]
+  ]
+ },
+ {
+  "titulo": "Verso da capa",
+  "semTexto": true
+ },
+ {
+  "titulo": "Mensagem da prefeita",
+  "blocos": [
+   [
+    "t",
+    "Mensagem da prefeita de Lavras"
+   ],
+   [
+    "p",
+    "Lavras é uma cidade que entende o desenvolvimento como um compromisso de longo prazo, construído com pessoas, conhecimento e colaboração."
+   ],
+   [
+    "p",
+    "Como prefeita, tenho a honra de apresentar uma cidade que escolheu organizar seu futuro com clareza, responsabilidade e abertura para parcerias. Nossa visão de desenvolvimento econômico parte de um princípio simples: o crescimento só é sustentável quando educação, inovação, qualidade de vida e atividade produtiva avançam juntas."
+   ],
+   [
+    "p",
+    "Lavras está no Sul de Minas Gerais, uma das regiões mais dinâmicas e produtivas do Brasil. Ao longo de décadas, a cidade construiu uma base sólida em educação e pesquisa, que forma profissionais e gera conhecimento para a indústria, a inovação e o empreendedorismo. É essa base que permite às empresas encontrar talentos, firmar parcerias produtivas e crescer com confiança."
+   ],
+   [
+    "p",
+    "Somos uma cidade média, com instituições acessíveis. Em Lavras, o diálogo entre poder público, universidades, empresas e sociedade civil é direto e construtivo. Nossa administração trabalha para simplificar procedimentos, dar clareza a quem investe e apoiar projetos que tragam desenvolvimento econômico, emprego e inovação."
+   ],
+   [
+    "p",
+    "Lavras definiu um rumo claro para o futuro. Com a estratégia Lavras+, alinhamos políticas públicas, prioridades de investimento e parcerias em torno de inovação, sustentabilidade, formação de talentos e qualidade de vida. Nosso objetivo é fazer de Lavras uma referência em inteligência e tecnologia aplicadas aos sistemas alimentares e às indústrias ligadas a eles, preservando o que faz da cidade um lugar seguro, acolhedor e equilibrado para viver e trabalhar."
+   ],
+   [
+    "p",
+    "Acreditamos que os melhores resultados nascem da cooperação. Lavras não busca investidores de passagem, e sim parceiros estratégicos, dispostos a construir projetos duradouros com a cidade e com as pessoas que vivem aqui. Oferecemos transparência, apoio institucional e um ambiente de colaboração para as empresas que escolhem se instalar em nosso território."
+   ],
+   [
+    "p",
+    "Convido você a conhecer melhor Lavras, a conversar com nossas instituições e a explorar as oportunidades que a cidade oferece. Estamos preparados para receber investimentos com seriedade, compromisso e uma visão de futuro compartilhada."
+   ],
+   [
+    "p",
+    "Jussara Menicucci<br>Prefeita de Lavras<br>Lavras, Minas Gerais, Brasil"
+   ]
+  ],
+  "fotos": [
+   "Jussara Menicucci – prefeita de Lavras"
+  ]
+ },
+ {
+  "titulo": "Sumário",
+  "blocos": [
+   [
+    "t",
+    "Sumário"
+   ]
+  ],
+  "sumario": [
+   [
+    "Mensagem da prefeita de Lavras",
+    3,
+    8.34
+   ],
+   [
+    "Apresentação",
+    5,
+    9.97
+   ],
+   [
+    "1. O futuro do alimento no mundo",
+    11,
+    14.44
+   ],
+   [
+    "1.1 Da agricultura aos sistemas alimentares",
+    12,
+    16.68
+   ],
+   [
+    "1.2 A Europa e a transição alimentar",
+    12,
+    18.3
+   ],
+   [
+    "1.3 A oportunidade para novas regiões do alimento",
+    13,
+    20.05
+   ],
+   [
+    "2. Brasil: escala, força no alimento e mercados globais",
+    14,
+    24.55
+   ],
+   [
+    "2.1 O Brasil em números",
+    14,
+    26.78
+   ],
+   [
+    "2.2 Liderança em alimentos e agronegócio",
+    15,
+    28.41
+   ],
+   [
+    "2.3 Mercado consumidor e demanda",
+    16,
+    30.04
+   ],
+   [
+    "2.4 Por que o Brasil importa para o futuro do alimento",
+    17,
+    31.69
+   ],
+   [
+    "3. Minas Gerais: diversidade, estabilidade e conhecimento",
+    18,
+    36.13
+   ],
+   [
+    "3.1 Potência em alimentos e agronegócio",
+    19,
+    38.37
+   ],
+   [
+    "3.2 Agroindústria e processamento de alimentos",
+    20,
+    39.99
+   ],
+   [
+    "3.3 Educação, talento e infraestrutura de pesquisa",
+    20,
+    41.62
+   ],
+   [
+    "3.4 Por que Minas Gerais importa",
+    21,
+    43.25
+   ],
+   [
+    "4. Sul de Minas: um Sistema Regional de Inovação (SRI)",
+    22,
+    47.73
+   ],
+   [
+    "4.1 O que faz do Sul de Minas um SRI",
+    22,
+    49.96
+   ],
+   [
+    "4.2 Polos da indústria, do agroalimento e da tecnologia",
+    23,
+    51.59
+   ],
+   [
+    "4.3 Plataforma industrial e logística",
+    24,
+    53.21
+   ],
+   [
+    "4.4 Por que o Sul de Minas importa como SRI",
+    24,
+    54.85
+   ],
+   [
+    "5. Lavras: a capital brasileira do futuro do alimento",
+    25,
+    59.31
+   ],
+   [
+    "5.1 Visão geral e papel no território",
+    25,
+    61.54
+   ],
+   [
+    "5.2 Lavras+: visão, governança e rumo de longo prazo",
+    25,
+    63.17
+   ],
+   [
+    "5.3 Visão de futuro",
+    26,
+    64.79
+   ],
+   [
+    "5.4 Projetos estratégicos",
+    27,
+    66.56
+   ],
+   [
+    "5.5 Governança colaborativa",
+    29,
+    68.16
+   ],
+   [
+    "5.6 Empresas que já deram certo aqui",
+    31,
+    69.7
+   ],
+   [
+    "5.7 Sobre Lavras",
+    37,
+    71.36
+   ],
+   [
+    "5.8 Um ecossistema do alimento consolidado",
+    41,
+    73.14
+   ],
+   [
+    "6. Por que Lavras?",
+    44,
+    77.63
+   ],
+   [
+    "6.1 Chegada assistida e apoio ao investidor",
+    44,
+    79.87
+   ],
+   [
+    "6.2 Apoio institucional de ponta a ponta",
+    45,
+    81.49
+   ],
+   [
+    "6.3 Acesso a talentos e formação de equipes",
+    45,
+    83.12
+   ],
+   [
+    "6.4 Como começar",
+    46,
+    84.75
+   ],
+   [
+    "6.5 Do interesse estratégico à parceria concreta",
+    46,
+    86.38
+   ],
+   [
+    "6.6 Próximos passos para empresas e investidores",
+    47,
+    87.99
+   ],
+   [
+    "6.7 Um convite aberto",
+    48,
+    89.65
+   ],
+   [
+    "6.8 Parceria com visão de longo prazo",
+    48,
+    91.27
+   ],
+   [
+    "Vamos continuar a conversa",
+    49,
+    94.79
+   ]
+  ]
+ },
+ {
+  "titulo": "Apresentação",
+  "blocos": [
+   [
+    "t",
+    "Apresentação"
+   ],
+   [
+    "p",
+    "Lavras é uma cidade de Minas Gerais, no coração de uma das regiões mais dinâmicas e inovadoras do país: o Sul de Minas. Mais do que um município de porte médio, Lavras vem se firmando como plataforma estratégica para o futuro do alimento e para a prosperidade de longo prazo, reunindo ciência, produção, indústria, logística, qualidade de vida e um ambiente institucional voltado a quem investe."
+   ],
+   [
+    "p",
+    "Em um cenário mundial marcado pela transformação dos sistemas alimentares, por desafios de sustentabilidade, por mudanças no consumo e pela busca de cadeias de suprimento resilientes, Lavras oferece condições raras e integradas. A cidade tem uma universidade federal com reconhecimento acadêmico internacional, uma base agroalimentar e industrial consolidada, infraestrutura logística competitiva, estabilidade institucional e uma visão de longo prazo bem definida, construída com governança colaborativa."
+   ],
+   [
+    "p",
+    "A estratégia de Lavras vai além do agronegócio tradicional. Ela abraça toda a cadeia de valor do alimento, da pesquisa e inovação ao processamento, à marca, à logística e ao acesso a mercados, e faz do alimento um motor de diversificação econômica, atração de talentos e desenvolvimento sustentável. Essa visão ganha forma no Lavras+, um modelo de governança que conecta governo, academia, empresas e sociedade em torno de projetos estratégicos e entregas concretas."
+   ],
+   [
+    "p",
+    "Este documento apresenta Lavras como um território pronto para receber empresas, investidores, centros de pesquisa e empreendedores que queiram operar, inovar e crescer no ecossistema global do alimento. Ele reúne as condições estruturais, os fundamentos econômicos, os arranjos institucionais e a qualidade de vida que fazem de Lavras uma das cidades brasileiras mais preparadas para liderar o futuro do alimento e transformar inovação em prosperidade duradoura."
+   ]
+  ],
+  "fotos": [
+   "Vista aérea de Lavras com a Serra da Bocaina ao fundo"
+  ]
+ },
+ {
+  "titulo": "Apresentação",
+  "blocos": [
+   [
+    "p",
+    "Lavras ocupa uma posição estratégica no Sul de Minas Gerais e oferece uma combinação única de capacidade industrial, formação de talentos, acesso às instituições e qualidade de vida. A cidade desponta como plataforma competitiva para empresas e investidores que querem se instalar ou se expandir na América Latina, sobretudo em alimentos, agronegócio, foodtech, biotecnologia e tecnologias aplicadas."
+   ],
+   [
+    "p",
+    "Em vez de competir como grande centro de produção agrícola, Lavras consolidou seu papel como polo de inteligência, tecnologia e criação de valor no ecossistema agroindustrial e do alimento. A cidade conecta conhecimento científico, processos industriais e cadeias produtivas regionais, o que permite às empresas inovar, agregar valor e crescer com consistência."
+   ],
+   [
+    "p",
+    "Lavras se beneficia de estar integrada a uma das regiões mais dinâmicas do Brasil. No Sul de Minas, faz parte de um sistema regional de inovação que inclui cidades industriais e de base tecnológica, com acesso logístico direto aos maiores mercados consumidores do país, entre eles São Paulo, Rio de Janeiro e Belo Horizonte. Com isso, as empresas operam com eficiência em escala nacional e aproveitam os custos menores e a rotina mais simples de uma cidade média."
+   ],
+   [
+    "p",
+    "O perfil econômico da cidade se apoia em uma forte base de ensino e pesquisa. Universidades e instituições técnicas formam continuamente profissionais qualificados em engenharia, ciência dos alimentos, agronomia, biotecnologia, gestão e tecnologia. Esse fluxo de talentos reduz o risco na contratação e fortalece a capacidade de inovação e de crescimento das empresas no longo prazo."
+   ],
+   [
+    "p",
+    "Do ponto de vista institucional, Lavras oferece um ambiente de negócios marcado pela proximidade entre poder público, academia e setor privado. As decisões são mais diretas, os procedimentos administrativos são acessíveis e o governo local apoia ativamente os projetos de investimento alinhados à estratégia de desenvolvimento da cidade."
+   ]
+  ],
+  "fotos": [
+   "Igreja Matriz de Lavras – Paróquia de Sant’Ana"
+  ]
+ },
+ {
+  "titulo": "Lavras+",
+  "blocos": [
+   [
+    "p",
+    "Essa clareza e essa abertura reduzem de forma significativa a percepção de risco para o investidor internacional que chega ao mercado brasileiro."
+   ],
+   [
+    "q",
+    "O Lavras+ é a estratégia que orienta o desenvolvimento da cidade no longo prazo. Alinha políticas públicas, investimentos e parcerias em torno de inovação, sustentabilidade, talentos e qualidade de vida. Com ele, Lavras é parceira confiável para empresas que buscam lugares estáveis, previsíveis e voltados para o futuro."
+   ],
+   [
+    "p",
+    "Em um momento em que empresas do mundo todo repensam cadeias de suprimento, centros regionais e posição de mercado, Lavras é uma opção convincente: uma cidade preparada para receber investimento, capaz de executar e alinhada às agendas globais de sistemas alimentares, sustentabilidade e inovação."
+   ],
+   [
+    "p",
+    "Este Guia de Investimento não apresenta Lavras como uma aposta especulativa, e sim como uma plataforma estruturada, confiável e acessível para gerar valor de longo prazo no Brasil."
+   ]
+  ],
+  "fotos": [
+   "Vista aérea de Lavras com a Serra da Bocaina ao fundo"
+  ]
+ },
+ {
+  "titulo": "O Plano de Investimento",
+  "blocos": [
+   [
+    "h",
+    "O que é o Plano de Investimento e Desenvolvimento de Lavras?"
+   ],
+   [
+    "p",
+    "O Plano de Investimento e Desenvolvimento de Lavras é um documento estratégico oficial, criado para dar orientação clara, transparência e previsibilidade a empresas, investidores e instituições interessados em se instalar ou ampliar suas atividades em Lavras."
+   ],
+   [
+    "p",
+    "Sua principal finalidade é organizar, comunicar e alinhar a visão econômica de longo prazo da cidade, suas prioridades de desenvolvimento e as condições de investimento, servindo de referência confiável para decisões sobre:"
+   ],
+   [
+    "l",
+    [
+     "• Onde instalar o negócio;",
+     "• Investimento industrial e tecnológico;",
+     "• Atividades de inovação;",
+     "• Parcerias com o setor público;",
+     "• Desenvolvimento territorial de longo prazo."
+    ]
+   ],
+   [
+    "p",
+    "Este documento não substitui instrumentos legais, regras de zoneamento nem políticas setoriais. Ele funciona como uma referência estratégica que integra desenvolvimento econômico, inovação, sustentabilidade e governança em uma narrativa de investimento coerente."
+   ],
+   [
+    "h",
+    "Uma visão estratégica de longo prazo"
+   ],
+   [
+    "p",
+    "A exemplo dos planos adotados por grandes cidades do mundo, o Plano olha para longe: alinha as oportunidades imediatas às transformações estruturais em curso na cidade e em todo o Sul de Minas."
+   ],
+   [
+    "p",
+    "O plano reflete:"
+   ],
+   [
+    "l",
+    [
+     "• As condições econômicas atuais;",
+     "• As tendências globais em sistemas alimentares, tecnologia e sustentabilidade;",
+     "• As estratégias de integração regional;",
+     "• O papel de Lavras no cenário brasileiro de inovação e produção, que está em evolução."
+    ]
+   ],
+   [
+    "p",
+    "Ele foi pensado para continuar válido ao longo do tempo, com atualizações periódicas conforme evoluem a economia, as normas e as prioridades de desenvolvimento."
+   ],
+   [
+    "h",
+    "Um instrumento de alinhamento e coordenação"
+   ],
+   [
+    "p",
+    "O Plano serve de ferramenta de coordenação entre:"
+   ],
+   [
+    "l",
+    [
+     "• O governo municipal;",
+     "• As instituições de ensino e pesquisa;",
+     "• O setor privado;",
+     "• A sociedade civil."
+    ]
+   ],
+   [
+    "p",
+    "Ao registrar uma visão compartilhada e prioridades bem definidas, o documento reduz incertezas e facilita a cooperação entre todos os envolvidos na atração de investimentos e no desenvolvimento do território."
+   ],
+   [
+    "p",
+    "Ao investidor internacional, ele oferece:"
+   ],
+   [
+    "l",
+    [
+     "• Uma leitura organizada do contexto local;",
+     "• Um sinal claro de compromisso institucional;",
+     "• Uma visão transparente de como a cidade planeja, apoia e conduz seu desenvolvimento."
+    ]
+   ]
+  ],
+  "fotos": [
+   "Jeito Caseiro – fabricante de panificados congelados"
+  ]
+ },
+ {
+  "titulo": "Governança do Plano",
+  "blocos": [
+   [
+    "h",
+    "Governança e compromisso institucional"
+   ],
+   [
+    "p",
+    "O Plano de Investimento e Desenvolvimento de Lavras se apoia em um modelo de governança colaborativa, com quatro atores principais:"
+   ],
+   [
+    "l",
+    [
+     "• Setor público;",
+     "• Setor privado;",
+     "• Academia;",
+     "• Sociedade."
+    ]
+   ],
+   [
+    "p",
+    "Essa estrutura garante continuidade para além dos ciclos políticos e reforça o compromisso de Lavras com:"
+   ],
+   [
+    "l",
+    [
+     "• A estabilidade institucional;",
+     "• O diálogo com investidores;",
+     "• O desenvolvimento responsável e sustentável."
+    ]
+   ],
+   [
+    "h",
+    "Uma referência para investidores e parceiros"
+   ],
+   [
+    "p",
+    "Para empresas e investidores, este documento deve ser lido como:"
+   ],
+   [
+    "l",
+    [
+     "• Um guia de orientação estratégica;",
+     "• Um instrumento de redução de risco;",
+     "• Um ponto de partida para o diálogo com as instituições locais."
+    ]
+   ],
+   [
+    "p",
+    "Ele mostra onde Lavras está hoje, para onde vai e como parceiros internacionais podem fazer parte desse caminho."
+   ]
+  ],
+  "fotos": [
+   "Minas Verde – área de produção em Lavras"
+  ]
+ },
+ {
+  "titulo": "A cidade",
+  "blocos": [
+   [
+    "h",
+    "Lavras: uma cidade com papel regional"
+   ],
+   [
+    "p",
+    "Lavras fica em Minas Gerais, no coração do Sul de Minas. Mais do que um centro de produção, firmou-se como cidade de conhecimento, talento e articulação na região."
+   ],
+   [
+    "p",
+    "A cidade é reconhecida em todo o país pela excelência em ciências agrárias, pesquisa em alimentos e ensino superior. Universidades e instituições de pesquisa têm papel central na vida local e formam profissionais tecnicamente fortes e próximos dos desafios do mundo real."
+   ],
+   [
+    "p",
+    "Lavras é um lugar onde as ideias são desenvolvidas, testadas e estruturadas antes de chegar a mercados maiores. As empresas que escolhem a cidade ganham proximidade com a produção, acesso a talentos e um ambiente institucional de colaboração."
+   ],
+   [
+    "h",
+    "Estilo de vida, cultura e cotidiano"
+   ],
+   [
+    "p",
+    "O jeito de viver em Lavras reflete os valores de Minas Gerais: simplicidade, qualidade e laços humanos fortes."
+   ],
+   [
+    "p",
+    "O café faz parte do dia a dia, como produto e como cultura. É em volta dele que as conversas acontecem, e o cuidado com o processo e com a qualidade está enraizado no modo de pensar local. O mesmo vale para a comida em geral."
+   ],
+   [
+    "p",
+    "A região é famosa pelos queijos, pelos laticínios, pela cozinha tradicional e pela gastronomia contemporânea. Iniciativas como a Alma Gerais representam esse encontro de tradição e inovação e ligam a identidade local a novos modelos de negócio e novas marcas. O Sul de Minas também é berço dos vinhos de altitude que despontam no Brasil, mais uma camada na cultura gastronômica da região."
+   ],
+   [
+    "p",
+    "As pessoas de Lavras são conhecidas pela simpatia, pela proximidade e pela acolhida. A cidade oferece boas escolas, ambiente seguro, deslocamentos curtos e contato com a natureza. A vida é tranquila, mas intelectualmente ativa: ideal para profissionais, famílias e equipes em busca de equilíbrio."
+   ],
+   [
+    "p",
+    "Lavras não é sobre pressa nem excesso. É sobre consistência, bem-estar e trabalho com propósito."
+   ]
+  ],
+  "fotos": [
+   "Casa da Cultura de Lavras",
+   "Praça Dr. Augusto Silva"
+  ]
+ },
+ {
+  "titulo": "1. O futuro do alimento",
+  "blocos": [
+   [
+    "t",
+    "O futuro do alimento: uma oportunidade de transformação global"
+   ],
+   [
+    "p",
+    "O sistema alimentar mundial passa por uma das transformações mais profundas do século 21. Com o crescimento da população, a pressão do clima, a mudança nos hábitos de consumo e os avanços da tecnologia, o alimento deixou de ser tratado apenas como commodity agrícola. Tornou-se uma indústria estratégica, no encontro entre saúde, sustentabilidade, tecnologia e geopolítica."
+   ],
+   [
+    "p",
+    "Para investidores e empresas, essa transformação é uma necessidade e também uma das maiores oportunidades econômicas das próximas décadas."
+   ],
+   [
+    "h",
+    "Um sistema sob pressão"
+   ],
+   [
+    "p",
+    "Até 2050, a população mundial deve passar de 9,7 bilhões de pessoas. Ao mesmo tempo, os sistemas alimentares enfrentam limites estruturais:"
+   ],
+   [
+    "l",
+    [
+     "• Instabilidade do clima, que afeta a produtividade e a oferta;",
+     "• Escassez de água e degradação do solo;",
+     "• Alta nos custos de energia e logística;",
+     "• Exigências regulatórias e de ESG cada vez maiores;",
+     "• Demanda por alimentos mais saudáveis, seguros e rastreáveis."
+    ]
+   ],
+   [
+    "p",
+    "A Organização das Nações Unidas para a Alimentação e a Agricultura (FAO) estima que a produção mundial de alimentos precisará crescer cerca de 60% até meados do século para atender à demanda, <i>com menos terra, menos água e menor impacto ambiental</i>."
+   ],
+   [
+    "p",
+    "Isso cria uma lacuna estrutural que a expansão agrícola tradicional, sozinha, não resolve."
+   ]
+  ]
+ },
+ {
+  "titulo": "Sistemas alimentares e mercado",
+  "blocos": [
+   [
+    "h",
+    "Da agricultura aos sistemas alimentares"
+   ],
+   [
+    "p",
+    "O futuro do alimento não está em produzir mais commodities. Está em reestruturar cadeias de valor inteiras."
+   ],
+   [
+    "p",
+    "Os sistemas alimentares modernos integram cada vez mais:"
+   ],
+   [
+    "l",
+    [
+     "• Agricultura avançada e de precisão;",
+     "• Processamento de alimentos e ingredientes funcionais;",
+     "• Biotecnologia e proteínas alternativas;",
+     "• Dados, rastreabilidade e plataformas digitais;",
+     "• Economia circular e redução do desperdício;",
+     "• Nutrição, saúde e bem-estar."
+    ]
+   ],
+   [
+    "p",
+    "O alimento se tornou uma indústria movida a tecnologia, em que o valor nasce no campo e também em P&amp;D, processamento, marca, logística e serviços."
+   ],
+   [
+    "h",
+    "Tamanho e ritmo do mercado"
+   ],
+   [
+    "p",
+    "A escala econômica da transição alimentar é expressiva:"
+   ],
+   [
+    "l",
+    [
+     "• Mercado global de alimentos e bebidas: cerca de US$ 9 trilhões",
+     "• Indústria de processamento de alimentos: cerca de US$ 6 trilhões",
+     "• Mercado de proteínas alternativas: projeção de mais de US$ 290 bilhões até 2035",
+     "• Investimentos em foodtech no mundo: mais de US$ 100 bilhões na última década",
+     "• Startups de agtech e inovação em alimentos: crescimento anual de dois dígitos"
+    ]
+   ],
+   [
+    "p",
+    "O crescimento é mais forte em segmentos como:"
+   ],
+   [
+    "l",
+    [
+     "• Alimentos funcionais e voltados à saúde;",
+     "• Proteínas vegetais e alternativas;",
+     "• Laticínios sustentáveis e produtos à base de fermentação;",
+     "• Alimentos rastreáveis, premium e com certificação de origem."
+    ]
+   ],
+   [
+    "h",
+    "A Europa e a transição alimentar"
+   ],
+   [
+    "p",
+    "A Europa tem papel central na definição do futuro do alimento, com iniciativas como:"
+   ],
+   [
+    "l",
+    [
+     "• O Pacto Ecológico Europeu (European Green Deal);",
+     "• A estratégia Do Campo à Mesa (Farm to Fork);",
+     "• As metas de neutralidade de carbono;",
+     "• Padrões rigorosos de segurança e rastreabilidade dos alimentos."
+    ]
+   ],
+   [
+    "p",
+    "As empresas europeias estão sendo cobradas, e também apoiadas, a repensar como o alimento é produzido, processado e distribuído."
+   ],
+   [
+    "p",
+    "Por isso, buscam cada vez mais:"
+   ],
+   [
+    "l",
+    [
+     "• Regiões de fornecimento sustentável;",
+     "• Parceiros confiáveis fora da Europa;",
+     "• Territórios com escala, biodiversidade e capacidade de inovação;",
+     "• Cadeias de suprimento resilientes no longo prazo."
+    ]
+   ],
+   [
+    "p",
+    "Esse movimento acelerou o interesse por regiões estratégicas do alimento em todo o mundo."
+   ]
+  ],
+  "fotos": [
+   "Minas Verde – monitoramento e plantio de precisão",
+   "Rehagro – campo experimental"
+  ]
+ },
+ {
+  "titulo": "Novas regiões do alimento",
+  "blocos": [
+   [
+    "h",
+    "Por que a geografia importa mais do que nunca"
+   ],
+   [
+    "p",
+    "Na economia do alimento que vem aí, escolher o lugar é uma decisão estratégica, não um exercício de corte de custos."
+   ],
+   [
+    "p",
+    "Hoje as empresas avaliam os territórios por:"
+   ],
+   [
+    "l",
+    [
+     "• Clima e condições naturais;",
+     "• Acesso a matérias-primas e insumos;",
+     "• Proximidade de talentos e pesquisa;",
+     "• Infraestrutura industrial e logística;",
+     "• Estabilidade regulatória e alinhamento a ESG;",
+     "• Capacidade de crescer de forma sustentável."
+    ]
+   ],
+   [
+    "p",
+    "Regiões que somam recursos naturais, capacidade industrial e infraestrutura de conhecimento se tornam plataformas de crescimento de longo prazo."
+   ],
+   [
+    "p",
+    "“Da produção de alimentos à inteligência do alimento”"
+   ],
+   [
+    "p",
+    "As regiões do alimento mais competitivas do mundo são as que vão além da produção e investem em inteligência:"
+   ],
+   [
+    "l",
+    [
+     "• Agricultura baseada em ciência;",
+     "• P&amp;D em formulação e processamento de alimentos;",
+     "• Integração entre academia e indústria;",
+     "• Decisões orientadas por dados;",
+     "• Ecossistemas de inovação focados em criar valor."
+    ]
+   ],
+   [
+    "p",
+    "Isso explica por que os polos de inovação em alimentos surgem em territórios específicos: não por acaso, mas onde as condições se alinham."
+   ],
+   [
+    "h",
+    "A oportunidade para novas regiões do alimento"
+   ],
+   [
+    "p",
+    "Enquanto as empresas globais repensam cadeias de suprimento e estratégias de inovação, cresce a oportunidade para que novas regiões se firmem como:"
+   ],
+   [
+    "l",
+    [
+     "• Plataformas de produção sustentável de alimentos;",
+     "• Polos de tecnologia e inovação em alimentos;",
+     "• Pontes entre mercados globais e recursos locais."
+    ]
+   ],
+   [
+    "p",
+    "O que define essas regiões não é só o volume, mas a capacidade de combinar escala, qualidade, conhecimento e governança."
+   ],
+   [
+    "h",
+    "O ponto de partida"
+   ],
+   [
+    "p",
+    "Entender o futuro do alimento é essencial para entender por que certos territórios ganham relevância para o investimento internacional."
+   ],
+   [
+    "p",
+    "O Brasil é um desses territórios."
+   ],
+   [
+    "p",
+    "E, dentro do Brasil, algumas regiões e cidades estão em posição estratégica para ter papel de destaque nesse novo sistema alimentar global."
+   ]
+  ]
+ },
+ {
+  "titulo": "2. Brasil: plataforma global",
+  "blocos": [
+   [
+    "t",
+    "Brasil: plataforma global para o futuro do alimento"
+   ],
+   [
+    "p",
+    "O Brasil ocupa uma posição única no sistema alimentar mundial. Poucos países reúnem, ao mesmo tempo, escala, biodiversidade, capacidade industrial, adoção de tecnologia e relevância de mercado. Na transformação global dos sistemas alimentares, o Brasil não é um fornecedor periférico: é um pilar estrutural."
+   ],
+   [
+    "p",
+    "Para empresas e investidores atentos ao futuro do alimento, o país representa capacidade de produção e também uma plataforma de longo prazo para inovação, resiliência e crescimento."
+   ],
+   [
+    "h",
+    "Uma escala que importa e continua crescendo"
+   ],
+   [
+    "p",
+    "O Brasil é um dos maiores países do mundo em território e em economia. Essa escala não é abstrata: ela se traduz em capacidade, diversificação e resiliência."
+   ],
+   [
+    "h",
+    "O país em números"
+   ],
+   [
+    "l",
+    [
+     "• População: <b>203 milhões de pessoas</b>",
+     "• Território: <b>8,5 milhões de km²</b> (5º maior país)",
+     "• PIB: <b>US$ 2,1 trilhões</b>",
+     "• Posição no ranking do PIB: <b>entre as 10 maiores economias</b>",
+     "• População urbana: <b>85%</b>",
+     "• Classe média: <b>110 milhões de pessoas</b>"
+    ]
+   ],
+   [
+    "p",
+    "Essa escala interna sustenta:"
+   ],
+   [
+    "l",
+    [
+     "• Um grande mercado consumidor doméstico;",
+     "• Economias regionais diversificadas;",
+     "• Cadeias de suprimento nacionais com densidade industrial;",
+     "• Estabilidade da demanda no longo prazo."
+    ]
+   ]
+  ]
+ },
+ {
+  "titulo": "Potência global do alimento",
+  "blocos": [
+   [
+    "h",
+    "Brasil, potência global do alimento"
+   ],
+   [
+    "p",
+    "O Brasil é um dos países produtores de alimentos mais relevantes do mundo, em volume e, cada vez mais, em segmentos de valor agregado."
+   ],
+   [
+    "h",
+    "Alimentos e agronegócio: relevância global"
+   ],
+   [
+    "l",
+    [
+     "• Parcela das exportações: cerca de 48–50%",
+     "• Por ano: cerca de US$ 160–170 bilhões"
+    ]
+   ],
+   [
+    "h",
+    "Posição no mundo"
+   ],
+   [
+    "l",
+    [
+     "• 1º exportador de café",
+     "• 1º exportador de açúcar",
+     "• 1º exportador de suco de laranja",
+     "• 1º ou 2º exportador de soja",
+     "• Top 3 em exportação de carne bovina e de frango",
+     "• Área cultivável: 66 milhões de hectares",
+     "• Processamento: mais de 35.000 empresas"
+    ]
+   ],
+   [
+    "p",
+    "Essa base dá ao Brasil algo que poucos países podem oferecer: segurança alimentar em escala e capacidade de evoluir com inovação."
+   ],
+   [
+    "h",
+    "De fornecedor de commodities a líder em sistemas alimentares"
+   ],
+   [
+    "p",
+    "Historicamente, o setor de alimentos do Brasil foi associado às commodities. Essa realidade vem mudando rápido."
+   ],
+   [
+    "p",
+    "Nas últimas duas décadas, o país ampliou:"
+   ],
+   [
+    "l",
+    [
+     "• O processamento industrial de alimentos;",
+     "• As empresas de alimentos com marca própria;",
+     "• Os produtos funcionais e voltados à saúde;",
+     "• As proteínas alternativas e os alimentos de base vegetal;",
+     "• A inovação em foodtech e agritech."
+    ]
+   ],
+   [
+    "p",
+    "O Brasil captura cada vez mais valor além da porteira, integrando produção, processamento, logística, marca e P&amp;D."
+   ],
+   [
+    "p",
+    "Essa transição se apoia em:"
+   ],
+   [
+    "l",
+    [
+     "• Uma ampla base industrial;",
+     "• Uma demanda interna forte;",
+     "• Um ecossistema crescente de startups e fornecedores de tecnologia."
+    ]
+   ]
+  ],
+  "fotos": [
+   "Alma Gerais – fileiras do vinhedo"
+  ]
+ },
+ {
+  "titulo": "Mercado, ciência e talento",
+  "blocos": [
+   [
+    "h",
+    "Um mercado consumidor continental"
+   ],
+   [
+    "p",
+    "O Brasil é exportador global e também o maior mercado consumidor da América Latina."
+   ],
+   [
+    "h",
+    "Mercado e consumo"
+   ],
+   [
+    "l",
+    [
+     "• Mercado de alimentos e bebidas: mais de US$ 250 bilhões por ano",
+     "• Varejo presente em todo o território nacional",
+     "• Distribuição em vários canais: grandes redes, food service, e-commerce e entrega rápida"
+    ]
+   ],
+   [
+    "p",
+    "Esse mercado interno permite às empresas:"
+   ],
+   [
+    "l",
+    [
+     "• Testar produtos em escala;",
+     "• Validar inovações antes da expansão global;",
+     "• Depender menos de mercados externos nas fases iniciais de crescimento."
+    ]
+   ],
+   [
+    "h",
+    "Inovação, ciência e talento em escala"
+   ],
+   [
+    "p",
+    "O Brasil construiu uma infraestrutura científica e educacional expressiva, que dá suporte ao futuro do alimento."
+   ],
+   [
+    "h",
+    "Inovação e conhecimento"
+   ],
+   [
+    "l",
+    [
+     "• Instituições de ensino superior: mais de 2.600",
+     "• Universidades públicas: cerca de 300",
+     "• Investimento em P&amp;D: cerca de 1,2% do PIB",
+     "• Startups no país: cerca de 14.000",
+     "• Startups de agtech e foodtech: cerca de 1.500"
+    ]
+   ],
+   [
+    "p",
+    "As universidades e instituições de pesquisa brasileiras têm papel decisivo em:"
+   ],
+   [
+    "l",
+    [
+     "• Agronomia e ciência dos alimentos;",
+     "• Biotecnologia;",
+     "• Sustentabilidade e agricultura adaptada ao clima;",
+     "• Nutrição e alimentos funcionais."
+    ]
+   ],
+   [
+    "p",
+    "Esse ecossistema gera um fluxo contínuo de talentos e de pesquisa aplicada."
+   ]
+  ],
+  "fotos": [
+   "Universidade Federal de Lavras – UFLA de Portas Abertas"
+  ]
+ },
+ {
+  "titulo": "Comércio e conexão",
+  "blocos": [
+   [
+    "h",
+    "Comércio e conexão com o mundo"
+   ],
+   [
+    "p",
+    "O Brasil está profundamente integrado às redes globais de comércio."
+   ],
+   [
+    "h",
+    "Comércio e conectividade"
+   ],
+   [
+    "l",
+    [
+     "• Membro do Mercosul (população de cerca de 295 milhões)",
+     "• Portos: mais de 30 de grande porte",
+     "• Aeroportos internacionais: mais de 20",
+     "• Principais parceiros comerciais: China, União Europeia e Estados Unidos"
+    ]
+   ],
+   [
+    "p",
+    "A posição geográfica do Brasil dá acesso eficiente à América do Sul, à América do Norte, à Europa e, cada vez mais, à Ásia."
+   ],
+   [
+    "p",
+    "Para as empresas de alimentos, essa conectividade favorece estratégias de exportação diversificadas e cadeias de suprimento resilientes."
+   ],
+   [
+    "h",
+    "Por que o Brasil importa para o futuro do alimento"
+   ],
+   [
+    "p",
+    "O Brasil oferece uma combinação cada vez mais rara no cenário global do alimento:"
+   ],
+   [
+    "l",
+    [
+     "• Escala sem esgotamento;",
+     "• Biodiversidade com capacidade industrial;",
+     "• Produção integrada à ciência;",
+     "• Um grande mercado interno somado ao alcance global."
+    ]
+   ],
+   [
+    "p",
+    "À medida que os sistemas alimentares ficam mais complexos, as empresas procuram territórios que sustentem estratégias de longo prazo, e não só compras de curto prazo."
+   ],
+   [
+    "p",
+    "O Brasil é um desses territórios."
+   ],
+   [
+    "p",
+    "Mas, dentro do Brasil, nem todas as regiões são iguais."
+   ],
+   [
+    "p",
+    "Algumas se destacam por combinar alimento, tecnologia, indústria, talento e governança de forma mais concentrada e eficiente."
+   ],
+   [
+    "p",
+    "Uma delas fica no Sudeste, no estado de Minas Gerais."
+   ]
+  ],
+  "fotos": [
+   "Alma Gerais – vista aérea do vinhedo"
+  ]
+ },
+ {
+  "titulo": "3. Minas Gerais",
+  "blocos": [
+   [
+    "t",
+    "Minas Gerais: escala, diversidade e estabilidade no coração do Brasil"
+   ],
+   [
+    "p",
+    "Minas Gerais é um dos estados mais estratégicos do Brasil para o investimento de longo prazo, sobretudo em sistemas alimentares, agronegócio, indústria e economia do conhecimento. Sua força não está em uma única especialização, e sim na integração de escala, diversidade, infraestrutura e capacidade institucional."
+   ],
+   [
+    "p",
+    "Para empresas globais, Minas oferece uma combinação rara: peso econômico com equilíbrio operacional, sem concentração excessiva e com acesso direto aos principais mercados do país."
+   ]
+  ],
+  "fotos": [
+   "Represa do Funil"
+  ]
+ },
+ {
+  "titulo": "Minas em números",
+  "blocos": [
+   [
+    "h",
+    "Potência em alimentos e agronegócio"
+   ],
+   [
+    "p",
+    "Minas Gerais é líder nacional em produção de alimentos e agroindustrialização."
+   ],
+   [
+    "h",
+    "Posição no país"
+   ],
+   [
+    "l",
+    [
+     "• <b>1º produtor de café</b>",
+     "• <b>1º produtor de leite</b>",
+     "• <b>1º produtor de queijos e laticínios</b>",
+     "• <b>Top 5 em grãos (milho e soja)</b>",
+     "• <b>Força em carne bovina, suína e de frango</b>"
+    ]
+   ],
+   [
+    "h",
+    "Escala de produção"
+   ],
+   [
+    "l",
+    [
+     "• Valor da produção agropecuária: <b>US$ 25–30 bilhões por ano</b>",
+     "• Produção de leite: <b>9 bilhões de litros por ano</b>",
+     "• Produção de café: <b>50% do total brasileiro</b>",
+     "• Agroindústrias: <b>milhares de unidades, de cooperativas a multinacionais</b>"
+    ]
+   ],
+   [
+    "p",
+    "Minas Gerais não produz apenas commodities. É um polo de processamento, com indústrias focadas em qualidade, marca, rastreabilidade e inovação."
+   ],
+   [
+    "h",
+    "Minas Gerais em números"
+   ],
+   [
+    "h",
+    "Indicadores gerais"
+   ],
+   [
+    "l",
+    [
+     "• População: 21,3 milhões (2º do Brasil)",
+     "• Parcela da população do país: cerca de 10%",
+     "• Território: 586.500 km² (maior que a França)",
+     "• PIB: US$ 180–200 bilhões",
+     "• Participação no PIB nacional: 9%",
+     "• PIB per capita: US$ 8.500–9.000",
+     "• Municípios: 853 (maior número do Brasil)"
+    ]
+   ],
+   [
+    "p",
+    "Minas Gerais tem uma das estruturas econômicas mais diversificadas do país."
+   ],
+   [
+    "h",
+    "Composição do PIB"
+   ],
+   [
+    "l",
+    [
+     "• Serviços: 60%",
+     "• Indústria: 25–27%",
+     "• Agronegócio: 13–15%"
+    ]
+   ],
+   [
+    "p",
+    "Essa diversificação reduz a exposição às oscilações de cada setor e dá mais resiliência em períodos de crise, fator decisivo para investir no longo prazo."
+   ]
+  ],
+  "fotos": [
+   "Café Doce Fruto – secagem do café"
+  ]
+ },
+ {
+  "titulo": "Agroindústria e educação",
+  "blocos": [
+   [
+    "h",
+    "Agroindústria e processamento de alimentos"
+   ],
+   [
+    "p",
+    "O estado abriga um ecossistema agroindustrial denso:"
+   ],
+   [
+    "l",
+    [
+     "• Laticínios (queijos, derivados do leite e ingredientes);",
+     "• Torrefação, cafés especiais e exportação;",
+     "• Processamento de carnes e logística refrigerada;",
+     "• Ingredientes e aditivos alimentares;",
+     "• Embalagens, máquinas e insumos agrícolas."
+    ]
+   ],
+   [
+    "p",
+    "Assim se formam cadeias de valor completas, e as empresas podem ter produção, processamento, P&amp;D e logística no mesmo território."
+   ],
+   [
+    "h",
+    "Principais setores industriais"
+   ],
+   [
+    "l",
+    [
+     "• Automotivo e autopeças",
+     "• Metalurgia e siderurgia",
+     "• Farmacêutico e biotecnologia",
+     "• Eletrônica e manufatura de precisão",
+     "• Energia e renováveis"
+    ]
+   ],
+   [
+    "p",
+    "O PIB industrial passa de US$ 45–50 bilhões por ano, apoiado em corredores logísticos e na proximidade da base industrial de São Paulo."
+   ],
+   [
+    "h",
+    "Educação, ciência e talento"
+   ],
+   [
+    "p",
+    "Minas Gerais tem um dos ecossistemas acadêmicos mais fortes da América Latina."
+   ],
+   [
+    "h",
+    "Educação e pesquisa"
+   ],
+   [
+    "l",
+    [
+     "• <b>Mais de 300</b> instituições de ensino superior",
+     "• <b>11</b> universidades federais",
+     "• Instituições de destaque: <b>UFMG, UFV, UFLA, UFOP e UNIFEI</b>",
+     "• Produção forte em agronomia e ciência dos alimentos, biotecnologia, engenharia, medicina veterinária, dados e ciências aplicadas"
+    ]
+   ],
+   [
+    "p",
+    "Essa densidade educacional garante um fluxo contínuo de talentos e uma colaboração forte entre academia e indústria."
+   ]
+  ],
+  "fotos": [
+   "Verde Campo – fabricante de laticínios saudáveis e naturais"
+  ]
+ },
+ {
+  "titulo": "Inovação e logística",
+  "blocos": [
+   [
+    "h",
+    "Infraestrutura de inovação"
+   ],
+   [
+    "l",
+    [
+     "• Parques tecnológicos e hubs de inovação em todo o estado",
+     "• Forte colaboração entre universidade e indústria",
+     "• Ecossistemas de startups em crescimento em agtech, foodtech, indústria 4.0, saúde e biotecnologia"
+    ]
+   ],
+   [
+    "p",
+    "Minas Gerais une profundidade em pesquisa e inovação aplicada, sobretudo em alimentos, agricultura e processos industriais."
+   ],
+   [
+    "h",
+    "Logística e conectividade"
+   ],
+   [
+    "p",
+    "Minas Gerais tem posição estratégica no Sudeste do Brasil."
+   ],
+   [
+    "h",
+    "Vantagens geográficas"
+   ],
+   [
+    "l",
+    [
+     "• Divisa com São Paulo, Rio de Janeiro e Espírito Santo",
+     "• Acesso direto aos maiores mercados consumidores do país",
+     "• Corredores rodoviários e ferroviários eficientes",
+     "• Proximidade de grandes portos (Santos, Rio de Janeiro e Vitória)",
+     "• Vários aeroportos com capacidade para carga"
+    ]
+   ],
+   [
+    "p",
+    "Com essa posição, as empresas conseguem distribuir para todo o país a partir de um único estado."
+   ],
+   [
+    "h",
+    "Ambiente institucional e clima de investimento"
+   ],
+   [
+    "p",
+    "Minas Gerais é conhecida por:"
+   ],
+   [
+    "l",
+    [
+     "• Estabilidade institucional;",
+     "• Programas estruturados de atração de investimentos;",
+     "• Cooperação entre os setores público e privado;",
+     "• Políticas claras para a indústria e a inovação."
+    ]
+   ],
+   [
+    "p",
+    "Para empresas internacionais, Minas costuma ser uma porta de entrada no Brasil menos complexa e mais previsível do que os grandes estados metropolitanos."
+   ],
+   [
+    "h",
+    "Por que Minas Gerais importa"
+   ],
+   [
+    "p",
+    "Minas Gerais oferece:"
+   ],
+   [
+    "l",
+    [
+     "• Escala sem congestionamento;",
+     "• Diversidade sem fragmentação;",
+     "• Oportunidade com estabilidade."
+    ]
+   ],
+   [
+    "p",
+    "Nesse contexto, o Sul de Minas desponta como uma das regiões mais dinâmicas e inovadoras, reunindo sistemas alimentares, tecnologia, indústria e qualidade de vida."
+   ],
+   [
+    "p",
+    "O próximo capítulo trata dessa região e explica por que ela se tornou um dos territórios mais promissores do Brasil para o futuro do alimento e a inovação agroindustrial."
+   ]
+  ]
+ },
+ {
+  "titulo": "4. Sul de Minas",
+  "blocos": [
+   [
+    "t",
+    "Sul de Minas: um Sistema Regional de Inovação (SRI) para o futuro do alimento"
+   ],
+   [
+    "p",
+    "O Sul de Minas não é apenas uma região produtiva. Ele funciona como um Sistema Regional de Inovação (SRI): um ecossistema territorial articulado, em que empresas, universidades, governos e sociedade colaboram para gerar inovação, competitividade e valor econômico de longo prazo."
+   ],
+   [
+    "p",
+    "Em sistemas alimentares, agronegócio e tecnologias aplicadas, o Sul de Minas é um dos arranjos regionais mais avançados do Brasil, unindo escala de produção, conhecimento científico, capacidade industrial e coordenação institucional."
+   ],
+   [
+    "h",
+    "O que faz do Sul de Minas um SRI?"
+   ],
+   [
+    "p",
+    "Segundo referências internacionais adotadas pela OCDE e pela União Europeia, um Sistema Regional de Inovação se caracteriza por:"
+   ],
+   [
+    "l",
+    [
+     "• Alta concentração de instituições de conhecimento;",
+     "• Interação forte entre academia e indústria;",
+     "• Base econômica diversificada;",
+     "• Mecanismos de coordenação e governança;",
+     "• Capacidade de transformar conhecimento em valor econômico."
+    ]
+   ],
+   [
+    "p",
+    "O Sul de Minas atende a esses critérios de forma consistente e em evolução."
+   ]
+  ]
+ },
+ {
+  "titulo": "Escala e conhecimento",
+  "blocos": [
+   [
+    "h",
+    "Escala e estrutura do território"
+   ],
+   [
+    "p",
+    "O Sul de Minas é formado por uma rede de cidades médias que operam de modo policêntrico e complementar, sem depender de uma única metrópole."
+   ],
+   [
+    "h",
+    "A região em números"
+   ],
+   [
+    "l",
+    [
+     "• População: 2,9 milhões de habitantes",
+     "• Municípios: 155",
+     "• Taxa de urbanização: 82%"
+    ]
+   ],
+   [
+    "h",
+    "No mapa"
+   ],
+   [
+    "p",
+    "Santa Rita do Sapucaí · Pouso Alegre · Varginha · Poços de Caldas · Itajubá · Lavras"
+   ],
+   [
+    "p",
+    "Essa estrutura reduz os riscos de concentração, diminui os custos de operação e aumenta a resiliência."
+   ],
+   [
+    "h",
+    "A base de conhecimento e inovação"
+   ],
+   [
+    "p",
+    "O Sul de Minas tem uma das maiores densidades de universidades e instituições de pesquisa do Brasil fora das grandes capitais."
+   ],
+   [
+    "h",
+    "Ensino e pesquisa"
+   ],
+   [
+    "l",
+    [
+     "• Universidades federais e estaduais",
+     "• UFLA (Lavras): agronomia, ciência dos alimentos e biotecnologia",
+     "• UNIFEI (Itajubá): engenharia, energia e eletrônica",
+     "• UNIFAL, IFSULDEMINAS e outras instituições",
+     "• Rede de ensino técnico (institutos federais e escolas técnicas)",
+     "• Centros de pesquisa em agronomia, sistemas alimentares, engenharia e ciências aplicadas"
+    ]
+   ],
+   [
+    "p",
+    "Essa base acadêmica abastece continuamente a economia regional com talentos e pesquisa."
+   ],
+   [
+    "h",
+    "Polos e especialidades"
+   ],
+   [
+    "p",
+    "O Sul de Minas concentra polos de inovação que se complementam e reforçam sua estrutura de SRI."
+   ]
+  ]
+ },
+ {
+  "titulo": "Por que o Sul de Minas",
+  "blocos": [
+   [
+    "h",
+    "Alimentos, agronegócio e bioeconomia"
+   ],
+   [
+    "l",
+    [
+     "• Produção e pesquisa de café e cafés especiais",
+     "• Laticínios e processamento de alimentos",
+     "• Ingredientes, nutrição e formulação de alimentos",
+     "• Rastreabilidade, sustentabilidade e sistemas de qualidade"
+    ]
+   ],
+   [
+    "h",
+    "Eletrônica, engenharia e tecnologia aplicada"
+   ],
+   [
+    "l",
+    [
+     "• Corredor tecnológico de Santa Rita do Sapucaí e Itajubá",
+     "• Mais de 150 empresas de tecnologia",
+     "• Cerca de 14.000 empregos diretos em eletrônica e TIC",
+     "• Ligação forte entre engenharia, manufatura e P&amp;D aplicada"
+    ]
+   ],
+   [
+    "h",
+    "Plataforma industrial e logística"
+   ],
+   [
+    "l",
+    [
+     "• Parques industriais e centros logísticos ao longo da BR-381",
+     "• Forte presença de empresas nacionais e multinacionais",
+     "• Integração com as cadeias de suprimento da indústria paulista"
+    ]
+   ],
+   [
+    "h",
+    "Da produção ao valor movido a inovação"
+   ],
+   [
+    "p",
+    "O que diferencia o Sul de Minas das regiões produtoras tradicionais é a capacidade de capturar valor além das commodities."
+   ],
+   [
+    "p",
+    "A região se dedica cada vez mais a:"
+   ],
+   [
+    "l",
+    [
+     "• Diferenciação de produtos;",
+     "• Certificação de qualidade e de origem;",
+     "• Pesquisa aplicada e projetos-piloto;",
+     "• Integração de princípios ESG;",
+     "• Transformação da produção agrícola em produtos de marca e de base tecnológica."
+    ]
+   ],
+   [
+    "p",
+    "Essa mudança alinha a região às tendências globais em sistemas alimentares e sustentabilidade."
+   ],
+   [
+    "h",
+    "Governança e coordenação"
+   ],
+   [
+    "p",
+    "Como SRI, o Sul de Minas se caracteriza por uma coordenação crescente entre os atores:"
+   ],
+   [
+    "l",
+    [
+     "• Políticas públicas alinhadas à inovação e ao desenvolvimento;",
+     "• Cooperação entre universidade e indústria;",
+     "• Iniciativas de desenvolvimento regional;",
+     "• Redes de colaboração entre cidades."
+    ]
+   ],
+   [
+    "p",
+    "Essa capacidade de governança é decisiva para a competitividade de longo prazo e para reduzir a incerteza de quem investe."
+   ],
+   [
+    "h",
+    "Posição estratégica no Brasil"
+   ],
+   [
+    "p",
+    "O Sul de Minas se beneficia de:"
+   ],
+   [
+    "l",
+    [
+     "• Proximidade de São Paulo, o maior mercado do país;",
+     "• Acesso aos corredores logísticos nacionais;",
+     "• Integração com a infraestrutura de exportação;",
+     "• Possibilidade de operar em todo o país com custos menores."
+    ]
+   ],
+   [
+    "p",
+    "Para empresas internacionais, isso faz da região uma porta de entrada eficiente para a economia brasileira do alimento e da inovação."
+   ],
+   [
+    "h",
+    "Por que o Sul de Minas importa como SRI"
+   ],
+   [
+    "p",
+    "O Sul de Minas oferece o que investidores globais procuram cada vez mais:"
+   ],
+   [
+    "l",
+    [
+     "• Escala regional suficiente para sustentar o crescimento;",
+     "• Capacidade de inovação ancorada na ciência;",
+     "• Base econômica diversificada;",
+     "• Maturidade institucional."
+    ]
+   ],
+   [
+    "p",
+    "Nesse Sistema Regional de Inovação, algumas cidades cumprem papéis específicos."
+   ],
+   [
+    "p",
+    "Lavras é uma delas. Atua como polo de conhecimento e de coordenação do SRI, sobretudo em sistemas alimentares, agronegócio e inovação aplicada."
+   ]
+  ],
+  "fotos": [
+   "Alma Gerais – dia da colheita da uva (vindima)"
+  ]
+ },
+ {
+  "titulo": "5. Lavras",
+  "blocos": [
+   [
+    "t",
+    "Lavras: capital brasileira do futuro do alimento"
+   ],
+   [
+    "p",
+    "Lavras escolheu se posicionar no encontro entre sistemas alimentares, ciência, talento e desenvolvimento econômico de longo prazo. Mais do que um território produtivo, a cidade funciona como plataforma de conhecimento, inovação e criação de valor na economia brasileira do alimento, que está em evolução."
+   ],
+   [
+    "p",
+    "Esse posicionamento não é acaso. É resultado de ativos estruturais, escolhas institucionais e uma visão clara de futuro, que alinha as forças locais às tendências globais em alimentos, sustentabilidade e tecnologia."
+   ],
+   [
+    "p",
+    "Para empresas de agroalimento, foodtech, biotecnologia e inovação aplicada, Lavras oferece uma combinação rara de credibilidade, potencial de escala e simplicidade de operação."
+   ],
+   [
+    "h",
+    "Lavras em contexto: uma cidade brasileira estratégica"
+   ],
+   [
+    "p",
+    "Lavras é uma cidade média do Sul de Minas, dentro de um dos Sistemas Regionais de Inovação mais dinâmicos do Brasil. Está perto de São Paulo, o maior mercado consumidor e industrial do país, e preserva custos menores, escala humana e acesso fácil às instituições."
+   ],
+   [
+    "h",
+    "Características principais"
+   ],
+   [
+    "l",
+    [
+     "• Forte base acadêmica e de pesquisa",
+     "• Integração às cadeias de valor do alimento, regionais e nacionais",
+     "• Papel central no ecossistema de inovação do Sul de Minas",
+     "• Alta qualidade de vida e capacidade de reter talentos"
+    ]
+   ],
+   [
+    "p",
+    "Lavras não compete com as grandes metrópoles. Ela as complementa, oferecendo o que as grandes cidades têm cada vez mais dificuldade de dar: foco, colaboração e eficiência."
+   ],
+   [
+    "h",
+    "Lavras+: visão, governança e rumo de longo prazo"
+   ],
+   [
+    "p",
+    "O Lavras+ é a estratégia de desenvolvimento de longo prazo da cidade, criada para orientar o crescimento econômico, a inovação e a qualidade de vida até 2040. Ele é uma <b>orientação estratégica</b>, não uma ação de marketing."
+   ]
+  ],
+  "fotos": [
+   "Alma Gerais – restaurante da vinícola"
+  ]
+ },
+ {
+  "titulo": "Visão de futuro e missões",
+  "blocos": [
+   [
+    "h",
+    "Visão de futuro"
+   ],
+   [
+    "h",
+    "A visão de Lavras para 2040"
+   ],
+   [
+    "p",
+    "Lavras quer ser a capital brasileira do futuro do alimento, reconhecida no país e no exterior como território onde ciência, tecnologia, indústria e qualidade de vida geram prosperidade de longo prazo."
+   ],
+   [
+    "p",
+    "Essa visão não posiciona Lavras como produtora de commodities, e sim como plataforma de inovação, criação de valor e soluções globais para o alimento, alinhada aos princípios ESG e ao desenvolvimento orientado por missões."
+   ],
+   [
+    "h",
+    "Uma cidade orientada por missões"
+   ],
+   [
+    "p",
+    "Inspirada na abordagem de missões de Mariana Mazzucato, Lavras organiza sua estratégia de desenvolvimento em quatro missões claras, apoiadas em governança, investimento, inovação e capacidade de execução."
+   ],
+   [
+    "h",
+    "Missão 1: Cidade Agro-FoodTech"
+   ],
+   [
+    "p",
+    "Lavras se firma como polo nacional de inovação em alimentos, biotecnologia e agricultura sustentável, transformando conhecimento acadêmico em soluções de mercado com escala em toda a cadeia do alimento."
+   ],
+   [
+    "h",
+    "Missão 2: Cidade Criativa e Gastronômica"
+   ],
+   [
+    "p",
+    "Alimento, cultura e criatividade movem a economia. Com gastronomia e inovação, Lavras transforma comida em cultura, narrativa e valor."
+   ],
+   [
+    "h",
+    "Missão 3: Cidade Sustentável e Regenerativa"
+   ],
+   [
+    "p",
+    "Lavras assume a sustentabilidade como infraestrutura. Economia circular, gestão de resíduos, urbanismo verde e regeneração ambiental orientam o desenvolvimento econômico e a atração de investimentos."
+   ],
+   [
+    "h",
+    "Missão 4: Cidade Feliz"
+   ],
+   [
+    "p",
+    "Inspirada nas Blue Zones, Lavras promove bem-estar, longevidade e coesão social: a prosperidade de longo prazo depende da qualidade de vida e de uma cidade feita para as pessoas."
+   ]
+  ],
+  "fotos": [
+   "Alma Gerais – colheita da uva (vindima)",
+   "Doce Fruto – secagem do café"
+  ]
+ },
+ {
+  "titulo": "Projetos estratégicos",
+  "blocos": [
+   [
+    "h",
+    "Projetos estratégicos"
+   ],
+   [
+    "h",
+    "1. Capital Brasileira do Futuro do Alimento"
+   ],
+   [
+    "p",
+    "Lavras consolida sua posição como cidade de referência no Brasil para o futuro do alimento, integrando ciência, indústria, inovação, sustentabilidade e gastronomia para atrair empresas, talentos e investimento global."
+   ],
+   [
+    "h",
+    "2. Cluster Agro-Food-Tech"
+   ],
+   [
+    "p",
+    "Conecta universidades, startups, empresas, produtores e governo para transformar ciência em soluções prontas para o mercado, acelerar a inovação e fortalecer cadeias do alimento de alto valor."
+   ],
+   [
+    "h",
+    "3. Hub de Inovação Ipêtech"
+   ],
+   [
+    "p",
+    "O Ipêtech é onde pesquisa, empreendedorismo e indústria se encontram. Uma plataforma viva de incubação, validação e aceleração de soluções AgroFoodTech, com conexões fortes com o mercado e com investidores."
+   ],
+   [
+    "h",
+    "4. Sandbox Regulatório do Futuro do Alimento"
+   ],
+   [
+    "p",
+    "Um ambiente regulatório controlado em que empresas testam novas tecnologias e modelos de negócio em alimentos com segurança, reduzindo o risco regulatório e acelerando a inovação com segurança jurídica."
+   ],
+   [
+    "h",
+    "5. Governo Digital"
+   ],
+   [
+    "p",
+    "O Governo Digital de Lavras simplifica processos, reduz a burocracia e melhora a experiência do investidor com uma gestão pública ágil, transparente e orientada por dados."
+   ],
+   [
+    "h",
+    "6. MBA em AgroFoodTech"
+   ],
+   [
+    "p",
+    "Um programa de formação executiva que prepara lideranças para a economia do futuro do alimento, integrando ciência, tecnologia, empreendedorismo e desafios de mercado, com oferta contínua de talentos."
+   ]
+  ],
+  "fotos": [
+   "Parque Científico e Tecnológico de Lavras – Ipêtech"
+  ]
+ },
+ {
+  "titulo": "Projetos estratégicos",
+  "blocos": [
+   [
+    "h",
+    "7. YouX Lab"
+   ],
+   [
+    "p",
+    "Um programa de talentos digitais que conecta jovens da escola pública às demandas reais do mercado em tecnologia, programação e competências digitais, fortalecendo o ecossistema de inovação com inclusão e diversidade."
+   ],
+   [
+    "h",
+    "8. Usina de Compostagem"
+   ],
+   [
+    "p",
+    "Um projeto de economia circular que transforma resíduos orgânicos em insumos de alto valor, reduz o impacto ambiental e gera negócios verdes ligados aos sistemas alimentares."
+   ],
+   [
+    "h",
+    "9. Estação Férrea: hub criativo e de inovação alimentar"
+   ],
+   [
+    "p",
+    "Um patrimônio histórico reinventado como polo de inovação em alimentos, cultura e economia criativa, que une gastronomia, eventos e regeneração urbana em uma grande vitrine do território."
+   ],
+   [
+    "h",
+    "10. Cinturão do Alimento"
+   ],
+   [
+    "p",
+    "Uma estratégia territorial orientada por dados, que organiza a produção agrícola rumo a mais valor, sustentabilidade e inovação e conecta o campo a mercados e oportunidades de investimento."
+   ],
+   [
+    "h",
+    "11. Blue Zone Lavras"
+   ],
+   [
+    "p",
+    "Um bairro-modelo inspirado nas regiões mais longevas do mundo, que integra alimentação saudável, desenho urbano, vida comunitária e bem-estar como ativos econômicos e sociais."
+   ],
+   [
+    "h",
+    "12. Festival do Futuro do Alimento"
+   ],
+   [
+    "p",
+    "O grande evento da cidade, que conecta ciência, startups, gastronomia, investidores e consumidores e firma Lavras no país como ponto de encontro da inovação e dos negócios do alimento."
+   ]
+  ],
+  "fotos": [
+   "YouX Lab – programa de formação de jovens em tecnologia"
+  ]
+ },
+ {
+  "titulo": "Governança e negócios",
+  "blocos": [
+   [
+    "h",
+    "Governança colaborativa"
+   ],
+   [
+    "p",
+    "A agenda Lavras+ se estrutura na governança em quádrupla hélice, com:"
+   ],
+   [
+    "l",
+    [
+     "• Setor público;",
+     "• Setor privado;",
+     "• Universidades e instituições de pesquisa;",
+     "• Sociedade civil."
+    ]
+   ],
+   [
+    "p",
+    "Esse modelo aumenta a continuidade para além dos ciclos políticos e reduz a incerteza para o investidor de longo prazo."
+   ],
+   [
+    "h",
+    "Desenvolvimento econômico: por que investir em Lavras?"
+   ],
+   [
+    "p",
+    "Lavras oferece uma lógica econômica convincente para empresas que querem se instalar ou crescer no Brasil."
+   ],
+   [
+    "h",
+    "Vantagens competitivas"
+   ],
+   [
+    "l",
+    [
+     "• Proximidade de São Paulo, com custos de operação bem menores",
+     "• Acesso a talentos altamente qualificados em agronomia, engenharia, ciência dos alimentos e biotecnologia",
+     "• Integração ao ecossistema de alimentos e inovação do Sul de Minas",
+     "• Áreas industriais e urbanas disponíveis para expansão",
+     "• Governança local previsível e acessível"
+    ]
+   ],
+   [
+    "h",
+    "Ambiente de negócios"
+   ],
+   [
+    "p",
+    "Lavras se destaca pela facilidade de diálogo com o setor público. As decisões passam por menos etapas, o acesso às instituições é direto e a coordenação entre as secretarias é mais fluida do que em cidades maiores."
+   ],
+   [
+    "p",
+    "Na prática, isso significa:"
+   ],
+   [
+    "l",
+    [
+     "• Processos administrativos mais rápidos;",
+     "• Comunicação mais clara;",
+     "• Mais flexibilidade para atender às necessidades das empresas;",
+     "• Menores custos de transação."
+    ]
+   ],
+   [
+    "p",
+    "Para empresas internacionais, essa proximidade reduz de forma significativa as barreiras de entrada e os atritos na operação."
+   ],
+   [
+    "h",
+    "Ambiente regulatório e apoio do setor público"
+   ],
+   [
+    "p",
+    "Lavras adotou uma abordagem pragmática para o desenvolvimento econômico e a inovação, com:"
+   ],
+   [
+    "l",
+    [
+     "• Ambiente regulatório alinhado à inovação e à atração de empresas;",
+     "• Políticas locais de apoio ao empreendedorismo e ao desenvolvimento industrial;",
+     "• Abertura a parcerias público-privadas;",
+     "• Apoio estruturado às empresas nas fases de instalação e expansão."
+    ]
+   ]
+  ],
+  "fotos": [
+   "Lançamento do Pacto Lavras pela Inovação – Lavras+"
+  ]
+ },
+ {
+  "titulo": "O município facilitador",
+  "blocos": [
+   [
+    "q",
+    "O município atua como facilitador, e não só como regulador: uma distinção decisiva para quem vem investir no Brasil."
+   ]
+  ],
+  "fotos": [
+   "Vista aérea da Serra da Bocaina"
+  ]
+ },
+ {
+  "titulo": "Verde Campo",
+  "blocos": [
+   [
+    "h",
+    "Empresas que já deram certo aqui"
+   ],
+   [
+    "p",
+    "O posicionamento de Lavras é reforçado por empresas que escolheram se instalar na cidade e também crescer a partir dela."
+   ],
+   [
+    "p",
+    "Um dos casos mais emblemáticos é o da Verde Campo."
+   ],
+   [
+    "p",
+    "Depoimento da empresa:"
+   ],
+   [
+    "h",
+    "Por que a Verde Campo escolheu Lavras?"
+   ],
+   [
+    "p",
+    "A Verde Campo, referência nacional em inovação e saudabilidade no setor de laticínios, consolidou sua trajetória em Lavras e transformou a tradição leiteira da região em uma operação industrial de alta tecnologia com alcance nacional."
+   ],
+   [
+    "p",
+    "Segundo a direção da empresa, estes fatores pesaram na decisão de permanecer e crescer em Lavras:"
+   ],
+   [
+    "h",
+    "Eficiência operacional"
+   ],
+   [
+    "p",
+    "Estar fora das grandes regiões metropolitanas reduz custos e complexidade, com acesso direto à infraestrutura e aos corredores logísticos."
+   ],
+   [
+    "h",
+    "Qualidade de vida e retenção de talentos"
+   ],
+   [
+    "p",
+    "A cidade oferece segurança, escolas excelentes e uma rotina equilibrada, o que permite à empresa atrair e manter profissionais de alto nível que querem construir projetos pessoais e profissionais no mesmo lugar."
+   ],
+   [
+    "h",
+    "Ecossistema e pioneirismo"
+   ],
+   [
+    "p",
+    "Pioneira, a Verde Campo mostrou que é possível construir uma potência nacional a partir de Lavras, abrindo caminho para outras empresas e reforçando a confiança no ambiente econômico da cidade."
+   ],
+   [
+    "p",
+    "Para a Verde Campo, Lavras fez da localização uma vantagem competitiva, e não uma limitação, e permitiu à marca levar saúde e inovação do Sul de Minas para todo o Brasil."
+   ]
+  ]
+ },
+ {
+  "titulo": "Plataforma do alimento",
+  "blocos": [
+   [
+    "h",
+    "Lavras como plataforma para o futuro do alimento"
+   ],
+   [
+    "p",
+    "O que diferencia Lavras não é o volume de produção, e sim a inteligência do alimento."
+   ],
+   [
+    "p",
+    "A cidade concentra:"
+   ],
+   [
+    "l",
+    [
+     "• Pesquisa e desenvolvimento;",
+     "• Ciência aplicada;",
+     "• Processamento industrial;",
+     "• Empreendedorismo e inovação;",
+     "• Capacidade de governança."
+    ]
+   ],
+   [
+    "p",
+    "Isso torna Lavras especialmente atraente para:"
+   ],
+   [
+    "l",
+    [
+     "• Empresas de foodtech e agritech;",
+     "• Empresas de biotecnologia e ingredientes;",
+     "• Empresas focadas em sustentabilidade e ESG;",
+     "• Centros de P&amp;D e plantas-piloto;",
+     "• Negócios que buscam posição de longo prazo na economia brasileira do alimento."
+    ]
+   ],
+   [
+    "h",
+    "Startups e inovação em Lavras"
+   ],
+   [
+    "p",
+    "Sem alarde, Lavras construiu um ambiente de inovação de alta qualidade, fortemente ligado a alimentos, agritech, biotecnologia, logística, sustentabilidade e tecnologias aplicadas. Mais do que pela quantidade, a cidade se destaca pela profundidade, pela base científica e pela tração em mercado real."
+   ],
+   [
+    "p",
+    "A maioria das startups de Lavras nasce de:"
+   ],
+   [
+    "l",
+    [
+     "• Pesquisa universitária;",
+     "• Desafios reais do agroalimento e da indústria;",
+     "• Proximidade com produtores, cooperativas e indústrias de alimentos;",
+     "• Cultura de inovação aplicada."
+    ]
+   ],
+   [
+    "p",
+    "Esse ecossistema favorece soluções B2B com potencial de escala e forte alinhamento a ESG, produtividade e eficiência, muito atraentes para empresas internacionais e investidores estratégicos."
+   ]
+  ]
+ },
+ {
+  "titulo": "Foto de página dupla",
+  "semTexto": true
+ },
+ {
+  "titulo": "Startups",
+  "blocos": [
+   [
+    "h",
+    "Gooxxy"
+   ],
+   [
+    "s",
+    [
+     "<b>Fundador:</b> Vinicius Abrahão",
+     "<b>O que faz:</b> Plataforma de inteligência em recommerce que devolve ao mercado alimentos próprios para consumo.",
+     "<b>Por que importa:</b> Combate o desperdício e gera valor econômico, com forte apelo ESG.",
+     "<b>Estágio:</b> Scale-up (expansão nacional)"
+    ]
+   ],
+   [
+    "h",
+    "Tbit"
+   ],
+   [
+    "s",
+    [
+     "<b>Fundador:</b> Igor Chalfoun",
+     "<b>O que faz:</b> Visão computacional e IA para análise automática de grãos, sementes, folhas e mudas.",
+     "<b>Por que importa:</b> Reduz a subjetividade e aumenta a precisão e a escala do controle de qualidade agrícola.",
+     "<b>Estágio:</b> Scale-up / expansão"
+    ]
+   ],
+   [
+    "h",
+    "Biomip Agentes Biológicos"
+   ],
+   [
+    "s",
+    [
+     "<b>Fundador:</b> Fábio Sidnei Corrêa",
+     "<b>O que faz:</b> Soluções de controle biológico para o Manejo Integrado de Pragas (MIP).",
+     "<b>Por que importa:</b> Alinhamento forte à agricultura sustentável e à demanda global por menos químicos.",
+     "<b>Estágio:</b> Scale-up / expansão"
+    ]
+   ],
+   [
+    "h",
+    "AgScan"
+   ],
+   [
+    "s",
+    [
+     "<b>Fundadores:</b> Victor Velloce Ferreira e Custódio Freire (spin-off da Minas Verde)",
+     "<b>O que faz:</b> Tecnologias de monitoramento e sensores para otimizar a lavoura.",
+     "<b>Por que importa:</b> Dados que dão eficiência e escala a várias culturas.",
+     "<b>Estágio:</b> Em operação / inicial"
+    ]
+   ],
+   [
+    "h",
+    "Ceifa"
+   ],
+   [
+    "s",
+    [
+     "<b>Fundador:</b> Prof. Fábio Moreira",
+     "<b>O que faz:</b> Máquinas agrícolas de precisão e soluções de mecanização.",
+     "<b>Por que importa:</b> Aproxima a pesquisa acadêmica da aplicação industrial em mecanização agrícola.",
+     "<b>Estágio:</b> Em operação"
+    ]
+   ]
+  ]
+ },
+ {
+  "titulo": "Startups",
+  "blocos": [
+   [
+    "h",
+    "Árvore"
+   ],
+   [
+    "s",
+    [
+     "<b>Fundadores:</b> Rodrigo Gandia, Bruna Cavazza e Patrick Ederer",
+     "<b>O que faz:</b> Plataforma que conecta pesquisadores e empresas para colaboração científica e estatística.",
+     "<b>Por que importa:</b> Acelera parcerias de P&amp;D e a transferência de conhecimento.",
+     "<b>Estágio:</b> Inicial"
+    ]
+   ],
+   [
+    "h",
+    "Vaca Roxa"
+   ],
+   [
+    "s",
+    [
+     "<b>Fundador:</b> Roberto Valicheski",
+     "<b>O que faz:</b> Tecnologia para monitorar a qualidade do leite e a saúde do rebanho.",
+     "<b>Por que importa:</b> Impacto direto na produtividade leiteira, na rastreabilidade e no bem-estar animal.",
+     "<b>Estágio:</b> Inicial"
+    ]
+   ],
+   [
+    "h",
+    "Gauss Fleet"
+   ],
+   [
+    "s",
+    [
+     "<b>Fundadores:</b> Alan Ribeiro, Alexandre Carvalho e Vinicius Callegari",
+     "<b>O que faz:</b> Telemetria avançada para gestão de frotas pesadas em logística e mineração.",
+     "<b>Por que importa:</b> Redução de custos, eficiência e sustentabilidade em operações de grande escala.",
+     "<b>Estágio:</b> Expansão / Série A"
+    ]
+   ],
+   [
+    "h",
+    "Biominas"
+   ],
+   [
+    "s",
+    [
+     "<b>Fundadora:</b> Karla Teixeira",
+     "<b>O que faz:</b> Soluções biotecnológicas voltadas a métricas ESG e à regeneração ambiental.",
+     "<b>Por que importa:</b> Conecta a inovação em biotecnologia à sustentabilidade e à medição de impacto.",
+     "<b>Estágio:</b> Inicial"
+    ]
+   ],
+   [
+    "h",
+    "Compilart Tecnologia"
+   ],
+   [
+    "s",
+    [
+     "<b>Fundador:</b> Mário Mesquita",
+     "<b>O que faz:</b> Software de gestão e automação para food service (restaurantes e bares).",
+     "<b>Por que importa:</b> Produtividade, controle de custos e transformação digital no setor de alimentação.",
+     "<b>Estágio:</b> Em operação"
+    ]
+   ]
+  ]
+ },
+ {
+  "titulo": "Cenário de startups",
+  "blocos": [
+   [
+    "h",
+    "Por que esse cenário de startups importa"
+   ],
+   [
+    "p",
+    "As startups de Lavras refletem o posicionamento da cidade:"
+   ],
+   [
+    "l",
+    [
+     "• Baseadas em ciência;",
+     "• Voltadas ao mercado;",
+     "• Alinhadas a ESG;",
+     "• Profundamente ligadas ao futuro do alimento e à tecnologia aplicada."
+    ]
+   ],
+   [
+    "p",
+    "Para empresas internacionais, esse ecossistema oferece:"
+   ],
+   [
+    "l",
+    [
+     "• Acesso a parceiros de inovação;",
+     "• Oportunidades de aquisição e de desenvolvimento conjunto;",
+     "• Projetos-piloto em ambiente real;",
+     "• Talentos e tecnologias prontos para ganhar escala."
+    ]
+   ],
+   [
+    "h",
+    "Uma escolha racional para o investidor de longo prazo"
+   ],
+   [
+    "p",
+    "Lavras oferece:"
+   ],
+   [
+    "l",
+    [
+     "• Credibilidade sem excesso;",
+     "• Inovação sem especulação;",
+     "• Potencial de escala sem congestionamento;",
+     "• Qualidade humana sem ineficiência na operação."
+    ]
+   ],
+   [
+    "p",
+    "Para empresas que querem participar da transformação dos sistemas alimentares globais, Lavras é uma escolha estratégica, com os pés no chão e voltada para o futuro."
+   ]
+  ],
+  "fotos": [
+   "Faculdade Adventista de Minas Gerais – Fadminas"
+  ]
+ },
+ {
+  "titulo": "Sobre Lavras",
+  "blocos": [
+   [
+    "t",
+    "Sobre Lavras: a capital brasileira do futuro do alimento"
+   ],
+   [
+    "p",
+    "Lavras é uma cidade de Minas Gerais, em uma das regiões mais dinâmicas e inovadoras do país: o Sul de Minas. Mais do que um município de porte médio, vem se firmando como plataforma estratégica para o futuro do alimento, reunindo ciência, produção, indústria, logística, qualidade de vida e um ambiente institucional favorável ao investidor."
+   ],
+   [
+    "p",
+    "A cidade reúne condições raras na América Latina: uma universidade federal com reconhecimento acadêmico internacional, uma base produtiva consolidada, infraestrutura logística eficiente, estabilidade institucional e uma visão de longo prazo bem definida, construída em conjunto por governo, academia e setor privado."
+   ],
+   [
+    "p",
+    "Este capítulo apresenta Lavras como um território pronto para receber empresas que queiram operar, inovar e crescer no ecossistema global do alimento."
+   ],
+   [
+    "h",
+    "1. Visão geral de Lavras"
+   ],
+   [
+    "l",
+    [
+     "• População (2022): 104.760 habitantes",
+     "• Área territorial: 564,7 km²",
+     "• PIB municipal (2021): R$ 2,94 bilhões",
+     "• PIB per capita (2021): R$ 27.818",
+     "• Índice de Desenvolvimento Humano (IDH): 0,782 (alto)",
+     "• Perfil econômico: polo regional de serviços, ensino superior, indústria e agroalimento"
+    ]
+   ],
+   [
+    "p",
+    "Lavras tem papel central no Sul de Minas, como polo de serviços qualificados, formação de talentos e articulação econômica dos municípios vizinhos."
+   ],
+   [
+    "h",
+    "2. Visão de futuro, governança e estratégia territorial"
+   ],
+   [
+    "p",
+    "Lavras adotou uma visão estratégica clara: tornar-se referência nacional e internacional no futuro do alimento, integrando produção sustentável, ciência aplicada, indústria, inovação e novos modelos de negócio."
+   ],
+   [
+    "p",
+    "Essa visão se concretiza no Lavras+ (Pacto Lavras pela Inovação), uma iniciativa de governança colaborativa que conecta:"
+   ],
+   [
+    "l",
+    [
+     "• O governo municipal;",
+     "• A Universidade Federal de Lavras (UFLA);",
+     "• Empresas locais, nacionais e internacionais;",
+     "• O ecossistema de inovação e startups."
+    ]
+   ],
+   [
+    "p",
+    "Como a governança funciona:"
+   ],
+   [
+    "l",
+    [
+     "• Modelo de quádrupla hélice (governo, academia, empresas e sociedade);",
+     "• Agenda guiada por projetos estratégicos e entregas concretas;",
+     "• Foco em atração de investimentos, inovação aplicada e desenvolvimento econômico sustentável."
+    ]
+   ],
+   [
+    "p",
+    "Esse modelo reduz o risco institucional e aumenta a previsibilidade para as empresas que se instalam na cidade."
+   ]
+  ],
+  "fotos": [
+   "Lavras – Igreja do Rosário"
+  ]
+ },
+ {
+  "titulo": "Economia e talentos",
+  "blocos": [
+   [
+    "h",
+    "3. Desenvolvimento econômico e ambiente de negócios"
+   ],
+   [
+    "p",
+    "Lavras tem uma economia diversificada e resiliente, com forte peso das atividades baseadas em conhecimento."
+   ],
+   [
+    "p",
+    "Composição do PIB (2021):"
+   ],
+   [
+    "l",
+    [
+     "• Comércio e serviços: 76,43%",
+     "• Indústria: 17,99%",
+     "• Agropecuária: 5,58%"
+    ]
+   ],
+   [
+    "p",
+    "Essa estrutura revela uma cidade ancorada em serviços qualificados e indústria, apoiada em educação, pesquisa e inovação, e não apenas na produção primária."
+   ],
+   [
+    "h",
+    "Base industrial instalada"
+   ],
+   [
+    "p",
+    "Lavras abriga indústrias relevantes, sobretudo nos setores automotivo e agroalimentar:"
+   ],
+   [
+    "l",
+    [
+     "• Comau do Brasil: cerca de 4.885 empregos",
+     "• Magneti Marelli Cofap: cerca de 1.900 empregos",
+     "• TRW Automotive: cerca de 738 empregos"
+    ]
+   ],
+   [
+    "h",
+    "Expansão industrial planejada"
+   ],
+   [
+    "l",
+    [
+     "• Três novos distritos industriais em desenvolvimento",
+     "• Cerca de 110 hectares disponíveis ao longo da BR-381",
+     "• Projetos em fase de licenciamento e atração ativa de investidores"
+    ]
+   ],
+   [
+    "p",
+    "Essa expansão reforça a capacidade de Lavras de receber investimentos industriais de médio e grande porte."
+   ],
+   [
+    "h",
+    "4. Educação, ciência e formação de talentos"
+   ],
+   [
+    "h",
+    "Universidade Federal de Lavras (UFLA)"
+   ],
+   [
+    "p",
+    "A UFLA é o principal ativo estratégico de Lavras e uma de suas maiores vantagens competitivas."
+   ],
+   [
+    "l",
+    [
+     "• Entre as melhores universidades do Brasil e da América Latina",
+     "• Excelência internacional em agronomia, ciências agrárias, zootecnia, engenharia de alimentos e biotecnologia"
+    ]
+   ],
+   [
+    "p",
+    "Impacto econômico e estratégico:"
+   ],
+   [
+    "l",
+    [
+     "• Centenas de profissionais altamente qualificados formados a cada ano;",
+     "• Tradição em pesquisa aplicada e transferência de tecnologia;",
+     "• Parcerias ativas com empresas e setores produtivos."
+    ]
+   ],
+   [
+    "p",
+    "A UFLA faz de Lavras uma economia baseada em conhecimento, o que reduz o custo de contratação, aumenta a produtividade e permite inovar continuamente."
+   ]
+  ]
+ },
+ {
+  "titulo": "Infraestrutura e qualidade de vida",
+  "blocos": [
+   [
+    "h",
+    "5. Infraestrutura e logística"
+   ],
+   [
+    "h",
+    "Localização estratégica"
+   ],
+   [
+    "p",
+    "Lavras está no principal eixo logístico do Sudeste, com acesso direto a:"
+   ],
+   [
+    "l",
+    [
+     "• 47% da população brasileira",
+     "• 54% do consumo nacional",
+     "• 60% da produção industrial do país"
+    ]
+   ],
+   [
+    "h",
+    "Distâncias por estrada"
+   ],
+   [
+    "l",
+    [
+     "• Belo Horizonte: 230 km",
+     "• São Paulo: 370 km",
+     "• Rio de Janeiro: 450 km",
+     "• Varginha: 90 km",
+     "• Pouso Alegre: 180 km"
+    ]
+   ],
+   [
+    "h",
+    "Rodovias"
+   ],
+   [
+    "l",
+    [
+     "• BR-381 (Fernão Dias): principal corredor entre Belo Horizonte e São Paulo",
+     "• BR-265: integração regional",
+     "• Custo até 18% menor que o de regiões sem corredores federais (CNT)"
+    ]
+   ],
+   [
+    "h",
+    "Ferrovia"
+   ],
+   [
+    "l",
+    [
+     "• Entroncamento da malha da MRS Logística",
+     "• Potencial para operação intermodal, com redução de custos e de emissões"
+    ]
+   ],
+   [
+    "h",
+    "Aeroportos"
+   ],
+   [
+    "l",
+    [
+     "• Aeroporto de Lavras (SBSL): aviação executiva",
+     "• Varginha (SBVG): 90 km",
+     "• Belo Horizonte, Confins (CNF): 270 km",
+     "• Viracopos (VCP): 380 km",
+     "• Guarulhos (GRU): 400 km"
+    ]
+   ],
+   [
+    "h",
+    "6. Infraestrutura urbana"
+   ],
+   [
+    "l",
+    [
+     "• Abastecimento de água: 99,98% da população",
+     "• Coleta de esgoto: 96,19%",
+     "• Tratamento de esgoto: 74,56%",
+     "• Energia: CEMIG",
+     "• Telecomunicações: fibra óptica e 4G/5G",
+     "• Perdas na distribuição de água: 28,1% (abaixo da média nacional)"
+    ]
+   ],
+   [
+    "p",
+    "Essa infraestrutura dá segurança às empresas e boas condições de vida a quem trabalha nelas."
+   ],
+   [
+    "h",
+    "7. Qualidade de vida, segurança e retenção de talentos"
+   ],
+   [
+    "p",
+    "Lavras une vida urbana em escala humana e serviços públicos estruturados."
+   ],
+   [
+    "h",
+    "Segurança"
+   ],
+   [
+    "l",
+    [
+     "• Entre as cidades mais seguras de Minas Gerais",
+     "• Taxa de homicídios: 6,1 por 100 mil habitantes"
+    ]
+   ],
+   [
+    "h",
+    "Educação básica"
+   ],
+   [
+    "l",
+    [
+     "• IDEB (anos iniciais): 6,5",
+     "• IDEB (anos finais): 5,5"
+    ]
+   ],
+   [
+    "h",
+    "Saúde"
+   ],
+   [
+    "l",
+    [
+     "• Rede estruturada de hospitais, clínicas, pronto atendimento e atenção primária"
+    ]
+   ],
+   [
+    "h",
+    "Indicadores sociais"
+   ],
+   [
+    "l",
+    [
+     "• IDH: 0,782",
+     "• Renda: 0,742",
+     "• Longevidade: 0,854",
+     "• Educação: 0,757"
+    ]
+   ],
+   [
+    "p",
+    "Esses indicadores reduzem a rotatividade e ajudam a atrair e reter profissionais qualificados."
+   ]
+  ]
+ },
+ {
+  "titulo": "Ambiente regulatório",
+  "blocos": [
+   [
+    "h",
+    "8. Ambiente regulatório e acesso ao governo"
+   ],
+   [
+    "p",
+    "Lavras se destaca por um ambiente institucional acessível e funcional."
+   ],
+   [
+    "h",
+    "Incentivos municipais"
+   ],
+   [
+    "l",
+    [
+     "• Lei Municipal de Desenvolvimento Econômico (2023)",
+     "• Possibilidade de:",
+     "&nbsp;&nbsp;&nbsp;– redução ou isenção temporária de IPTU, ITBI e ISS;",
+     "&nbsp;&nbsp;&nbsp;– doação ou concessão de terrenos em distritos industriais;",
+     "&nbsp;&nbsp;&nbsp;– contrapartidas em infraestrutura (terraplanagem, acessos e serviços).",
+     "• Licenciamento e aprovação de projetos com tramitação rápida"
+    ]
+   ],
+   [
+    "h",
+    "Incentivos estaduais"
+   ],
+   [
+    "l",
+    [
+     "• Programas de desenvolvimento de Minas Gerais (SEDE-MG)",
+     "• Regimes especiais de ICMS",
+     "• Apoio a projetos industriais e voltados à exportação"
+    ]
+   ],
+   [
+    "p",
+    "O acesso direto a quem decide e as soluções sob medida reduzem de forma significativa o risco de implantação."
+   ],
+   [
+    "h",
+    "9. Lavras como plataforma do alimento: da produção à inovação"
+   ],
+   [
+    "p",
+    "Lavras não se apresenta como cidade do alimento só no discurso. Sua relevância vem de um ecossistema concreto e em operação, que integra produção, processamento, ciência, logística e acesso a mercados em um território compacto e eficiente."
+   ],
+   [
+    "p",
+    "Em vez de uma cadeia agroalimentar fragmentada, Lavras funciona como uma plataforma do alimento, capaz de apoiar empresas em várias etapas da cadeia de valor: do fornecimento de matéria-prima à fabricação avançada, ao desenvolvimento de produtos, à conformidade regulatória, à marca e à distribuição nacional."
+   ]
+  ],
+  "fotos": [
+   "Café Doce Fruto"
+  ]
+ },
+ {
+  "titulo": "Ecossistema consolidado",
+  "blocos": [
+   [
+    "t",
+    "Um ecossistema consolidado"
+   ],
+   [
+    "p",
+    "O ecossistema do alimento em Lavras se apoia em três pilares complementares."
+   ],
+   [
+    "h",
+    "I. Ciência e pesquisa aplicada"
+   ],
+   [
+    "p",
+    "Puxada principalmente pela Universidade Federal de Lavras (UFLA), a cidade concentra conhecimento profundo em:"
+   ],
+   [
+    "l",
+    [
+     "• Ciência e engenharia de alimentos;",
+     "• Tecnologia de laticínios e fermentação;",
+     "• Produtos de base vegetal e alimentos funcionais;",
+     "• Controle de qualidade, segurança dos alimentos e rastreabilidade;",
+     "• Sistemas agrícolas sustentáveis e regenerativos."
+    ]
+   ],
+   [
+    "p",
+    "Essa base científica permite às empresas operar perto da pesquisa, dos testes e dos talentos, encurtando os ciclos de inovação e reduzindo a dependência de metrópoles distantes."
+   ],
+   [
+    "h",
+    "II. Capacidade industrial em alimentos"
+   ],
+   [
+    "p",
+    "Lavras abriga uma concentração crescente de empresas de alimentos, de portes e níveis de sofisticação variados, sobretudo em:"
+   ],
+   [
+    "l",
+    [
+     "• Laticínios e alimentos funcionais;",
+     "• Produtos de base vegetal e proteínas alternativas;",
+     "• Alimentos prontos e processados."
+    ]
+   ],
+   [
+    "p",
+    "O ambiente industrial local favorece:"
+   ],
+   [
+    "l",
+    [
+     "• A conformidade com as normas sanitárias e regulatórias nacionais;",
+     "• Modelos de produção com escala;",
+     "• A integração às redes logísticas nacionais."
+    ]
+   ],
+   [
+    "p",
+    "Essa base instalada mostra que Lavras não é um ambiente experimental, e sim um lugar comprovado para fabricar alimentos."
+   ],
+   [
+    "h",
+    "III. Acesso a mercados e distribuição"
+   ],
+   [
+    "p",
+    "No principal corredor logístico do Sudeste, Lavras dá acesso eficiente a:"
+   ],
+   [
+    "l",
+    [
+     "• Grandes mercados consumidores (São Paulo, Rio de Janeiro e Belo Horizonte);",
+     "• Redes nacionais de varejo;",
+     "• Food service e mercado institucional."
+    ]
+   ],
+   [
+    "p",
+    "Para as empresas de alimentos, isso se traduz em:"
+   ],
+   [
+    "l",
+    [
+     "• Custos logísticos menores;",
+     "• Entregas mais rápidas;",
+     "• Posição competitiva nos mercados B2C e B2B."
+    ]
+   ],
+   [
+    "p",
+    "A escala de Lavras permite operar perto do consumidor com menos complexidade e custos menores do que nas grandes regiões metropolitanas."
+   ],
+   [
+    "h",
+    "Empresas de alimentos instaladas: a prova de maturidade"
+   ],
+   [
+    "p",
+    "A presença de empresas de alimentos conhecidas em todo o país confirma a capacidade da cidade de receber e sustentar negócios movidos a inovação."
+   ]
+  ],
+  "fotos": [
+   "Jeito Caseiro – fabricante de panificados congelados"
+  ]
+ },
+ {
+  "titulo": "Empresas de alimentos",
+  "blocos": [
+   [
+    "h",
+    "• Verde Campo"
+   ],
+   [
+    "p",
+    "Referência nacional em laticínios funcionais e pioneira em iogurtes e queijos sem lactose, opera com processos industriais avançados e padrões regulatórios rigorosos."
+   ],
+   [
+    "h",
+    "• Vida Veg"
+   ],
+   [
+    "p",
+    "Uma das principais empresas brasileiras de alimentos de base vegetal, especializada em queijos veganos e alternativas aos laticínios, com distribuição nacional e marca forte."
+   ],
+   [
+    "h",
+    "• Jeito Caseiro"
+   ],
+   [
+    "p",
+    "Produtora em grande escala de alimentos prontos e congelados, abastece mercados regionais e nacionais com logística e operação industrial estruturadas."
+   ],
+   [
+    "p",
+    "Juntas, essas empresas mostram que Lavras sustenta:"
+   ],
+   [
+    "l",
+    [
+     "• Desenvolvimento de alimentos voltado à inovação;",
+     "• Escala industrial;",
+     "• Confiabilidade regulatória;",
+     "• Atração e retenção de talentos."
+    ]
+   ],
+   [
+    "p",
+    "Elas também servem de âncora para a chegada de fornecedores, prestadores de serviço, startups e novos negócios do alimento."
+   ]
+  ]
+ },
+ {
+  "titulo": "Vida Veg",
+  "blocos": [
+   [
+    "h",
+    "Da cidade à plataforma"
+   ],
+   [
+    "p",
+    "O que diferencia Lavras não é uma única empresa, setor ou política. É a convergência de:"
+   ],
+   [
+    "l",
+    [
+     "• Ciência e talento;",
+     "• Capacidade industrial;",
+     "• Eficiência logística;",
+     "• Acesso às instituições."
+    ]
+   ],
+   [
+    "p",
+    "Essa convergência permite que Lavras funcione como plataforma de lançamento, teste e expansão para empresas alinhadas à agenda do futuro do alimento."
+   ],
+   [
+    "p",
+    "É nesse contexto que experiências empreendedoras como a da Vida Veg ganham relevância: não como casos isolados, mas como expressão de um ecossistema mais amplo e estruturado."
+   ],
+   [
+    "h",
+    "Depoimento"
+   ],
+   [
+    "q",
+    "“Escolhemos Lavras porque ela oferece algo raro: ciência aplicada, talento qualificado, custos competitivos e uma gestão pública que entende o ritmo dos negócios.”"
+   ],
+   [
+    "p",
+    "Álvaro Gazolla, fundador da Vida Veg"
+   ],
+   [
+    "p",
+    "Essa experiência reflete a maturidade do ecossistema de Lavras para alimentos inovadores."
+   ]
+  ],
+  "fotos": [
+   "Álvaro Gazolla – fundador da Vida Veg"
+  ]
+ },
+ {
+  "titulo": "6. Por que Lavras?",
+  "blocos": [
+   [
+    "t",
+    "Por que Lavras?"
+   ],
+   [
+    "p",
+    "Lavras não compete com as megacidades. Ela oferece algo diferente e cada vez mais valioso:"
+   ],
+   [
+    "p",
+    "Escala suficiente para crescer.<br>Conhecimento para inovar.<br>Infraestrutura para operar.<br>Qualidade de vida para reter talentos.<br>E governança para dar previsibilidade."
+   ],
+   [
+    "p",
+    "Na agenda global do futuro do alimento, Lavras se posiciona como um dos territórios mais preparados do Brasil para empresas comprometidas com a criação de valor de longo prazo."
+   ],
+   [
+    "h",
+    "6.1 Chegada assistida e apoio ao investidor"
+   ],
+   [
+    "h",
+    "Do primeiro contato à operação plena"
+   ],
+   [
+    "p",
+    "Lavras se estruturou para ser mais do que um endereço atraente: é uma parceira ativa em toda a jornada do investimento. A cidade entende que empresas internacionais precisam de clareza, agilidade, coordenação e confiança nas instituições, sobretudo ao entrar em um novo país."
+   ],
+   [
+    "p",
+    "Por isso, adota a chegada assistida (soft landing), com apoio estruturado do setor público desde a primeira conversa até a implantação e a operação."
+   ],
+   [
+    "h",
+    "Uma única porta de entrada para o investidor"
+   ],
+   [
+    "p",
+    "Quem investe em Lavras conta com uma <b>interlocução institucional centralizada</b>, pensada para simplificar decisões e execução."
+   ],
+   [
+    "p",
+    "Esse modelo garante:"
+   ],
+   [
+    "l",
+    [
+     "• Canais de comunicação claros;",
+     "• Respostas coordenadas entre as secretarias municipais;",
+     "• Solução mais rápida de questões administrativas e regulatórias;",
+     "• Menos atrito nas fases de instalação e expansão."
+    ]
+   ],
+   [
+    "p",
+    "Em vez de percorrer estruturas públicas fragmentadas, a empresa lida com um <b>governo local coordenado</b>, alinhado em torno do desenvolvimento econômico e da atração de investimentos."
+   ]
+  ],
+  "fotos": [
+   "Vista aérea de Lavras"
+  ]
+ },
+ {
+  "titulo": "Apoio institucional e talentos",
+  "blocos": [
+   [
+    "h",
+    "6.2 Apoio institucional de ponta a ponta"
+   ],
+   [
+    "p",
+    "O apoio de Lavras ao investidor costuma incluir:"
+   ],
+   [
+    "h",
+    "Antes do investimento"
+   ],
+   [
+    "l",
+    [
+     "• Apresentação do território e do perfil econômico",
+     "• Identificação de locais e áreas industriais adequados",
+     "• Orientação preliminar sobre normas e tributos",
+     "• Conexão com universidades, centros de pesquisa e parceiros locais"
+    ]
+   ],
+   [
+    "h",
+    "Na implantação"
+   ],
+   [
+    "l",
+    [
+     "• Apoio nos processos de licenciamento e autorização",
+     "• Coordenação com as equipes de urbanismo, meio ambiente e infraestrutura",
+     "• Facilitação do acesso a programas estaduais de incentivo",
+     "• Ajuda na contratação e em parcerias de capacitação"
+    ]
+   ],
+   [
+    "h",
+    "Na operação"
+   ],
+   [
+    "l",
+    [
+     "• Relação institucional contínua",
+     "• Apoio à expansão, à diversificação ou a novas linhas de produto",
+     "• Conexão com programas de inovação e pesquisa aplicada",
+     "• Integração ao ecossistema local e regional"
+    ]
+   ],
+   [
+    "p",
+    "Essa continuidade reduz a incerteza e reforça parcerias de longo prazo entre as empresas e o território."
+   ],
+   [
+    "h",
+    "6.3 Acesso a talentos e formação de equipes"
+   ],
+   [
+    "p",
+    "Como talento é fator crítico de sucesso, Lavras apoia ativamente as empresas na conexão com seu ecossistema de ensino e pesquisa."
+   ],
+   [
+    "p",
+    "Isso inclui:"
+   ],
+   [
+    "l",
+    [
+     "• Acesso a formandos e pesquisadores da UFLA e de outras instituições;",
+     "• Parcerias para programas de capacitação sob medida;",
+     "• Colaboração em projetos de pesquisa aplicada e inovação;",
+     "• Apoio à vinda de profissionais e suas famílias para a cidade."
+    ]
+   ],
+   [
+    "p",
+    "A qualidade de vida, a segurança e o sistema educacional da cidade favorecem ainda mais a retenção de talentos, reduzindo a rotatividade e os custos de operação no longo prazo."
+   ],
+   [
+    "h",
+    "Previsibilidade institucional e governança próxima"
+   ],
+   [
+    "p",
+    "Um dos maiores diferenciais de Lavras é o acesso a quem decide."
+   ],
+   [
+    "p",
+    "O investidor conta com:"
+   ],
+   [
+    "l",
+    [
+     "• Diálogo direto com a liderança municipal;",
+     "• Processos de decisão transparentes;",
+     "• Abordagem pragmática na solução de problemas;",
+     "• Soluções sob medida, dentro dos marcos legais e regulatórios."
+    ]
+   ],
+   [
+    "p",
+    "Esse modelo de governança próxima aumenta a previsibilidade, fator crítico para o investidor internacional que avalia compromissos de médio e longo prazo."
+   ]
+  ],
+  "fotos": [
+   "Vista aérea da Represa do Funil"
+  ]
+ },
+ {
+  "titulo": "Como começar",
+  "blocos": [
+   [
+    "h",
+    "6.4 Como começar"
+   ],
+   [
+    "p",
+    "As empresas interessadas em investir em Lavras costumam seguir um caminho simples:"
+   ],
+   [
+    "l",
+    [
+     "1. <b>Primeiro contato e diálogo estratégico:</b> entender as necessidades do negócio, os prazos e o perfil do investimento.",
+     "2. <b>Avaliação do território e da viabilidade:</b> opções de localização, infraestrutura, incentivos e marco regulatório.",
+     "3. <b>Visita e imersão no ecossistema:</b> reuniões com governo, universidades e empresas locais.",
+     "4. <b>Estruturação do projeto e apoio à implantação:</b> licenciamento, incentivos, equipe e montagem da operação.",
+     "5. <b>Parceria de longo prazo e expansão:</b> apoio institucional contínuo e integração ao ecossistema."
+    ]
+   ],
+   [
+    "p",
+    "Lavras não se coloca como facilitadora de uma ocasião só, e sim como parceira estratégica de longo prazo de empresas comprometidas com o crescimento sustentável."
+   ],
+   [
+    "h",
+    "6.5 Do interesse estratégico à parceria concreta"
+   ],
+   [
+    "p",
+    "Lavras está preparada para dialogar com empresas e investidores que buscam uma plataforma estruturada, previsível e de longo prazo para operar no Brasil."
+   ],
+   [
+    "p",
+    "Este documento é um convite. Não a uma oportunidade genérica, mas a um diálogo estratégico baseado em dados, em preparo institucional e em potencial econômico real."
+   ],
+   [
+    "p",
+    "A cidade entende que decisões internacionais de investimento exigem tempo, diligência e confiança. Por isso, Lavras se coloca como parceira na avaliação, e não apenas como um destino a ser promovido."
+   ]
+  ]
+ },
+ {
+  "titulo": "Próximos passos",
+  "blocos": [
+   [
+    "h",
+    "6.6 Próximos passos para empresas e investidores"
+   ],
+   [
+    "p",
+    "Organizações interessadas em investir em Lavras são convidadas a seguir um processo estruturado e transparente."
+   ],
+   [
+    "h",
+    "1. Diálogo estratégico"
+   ],
+   [
+    "p",
+    "Uma primeira conversa para entender:"
+   ],
+   [
+    "l",
+    [
+     "• Modelo de negócio e objetivos de expansão;",
+     "• Foco setorial e perfil tecnológico;",
+     "• Horizonte de investimento e necessidades de operação."
+    ]
+   ],
+   [
+    "p",
+    "Essa etapa permite a Lavras adaptar as informações e o apoio ao contexto de cada empresa."
+   ],
+   [
+    "h",
+    "2. Avaliação de viabilidade e localização"
+   ],
+   [
+    "p",
+    "Havendo interesse, a cidade pode apoiar com:"
+   ],
+   [
+    "l",
+    [
+     "• Identificação de terrenos e áreas industriais adequados;",
+     "• Esclarecimentos preliminares sobre normas e tributos;",
+     "• Análise de infraestrutura e logística;",
+     "• Disponibilidade de mão de obra e caminhos de capacitação."
+    ]
+   ],
+   [
+    "p",
+    "Essa fase existe para reduzir a incerteza e apoiar decisões bem informadas."
+   ],
+   [
+    "h",
+    "3. Visita e imersão no ecossistema"
+   ],
+   [
+    "p",
+    "Lavras incentiva a visita presencial como etapa essencial."
+   ],
+   [
+    "p",
+    "A visita pode incluir:"
+   ],
+   [
+    "l",
+    [
+     "• Reuniões com a liderança municipal;",
+     "• Encontros com universidades e centros de pesquisa;",
+     "• Visitas a áreas industriais e empresas em operação;",
+     "• Diálogo com parceiros locais e atores do ecossistema."
+    ]
+   ],
+   [
+    "p",
+    "Essas visitas dão uma visão realista das condições de operação e da cultura institucional."
+   ]
+  ],
+  "fotos": [
+   "Vista aérea de Lavras"
+  ]
+ },
+ {
+  "titulo": "Um convite aberto",
+  "blocos": [
+   [
+    "h",
+    "4. Estruturação do projeto e apoio à implantação"
+   ],
+   [
+    "p",
+    "Para as empresas que seguem adiante, Lavras oferece:"
+   ],
+   [
+    "l",
+    [
+     "• Coordenação institucional entre as secretarias;",
+     "• Apoio nos processos de licenciamento e implantação;",
+     "• Facilitação do acesso a programas estaduais e federais;",
+     "• Acompanhamento contínuo da relação."
+    ]
+   ],
+   [
+    "p",
+    "O objetivo é garantir uma implantação tranquila e o sucesso da operação no longo prazo."
+   ],
+   [
+    "h",
+    "6.7 Um convite aberto"
+   ],
+   [
+    "p",
+    "Lavras recebe de portas abertas:"
+   ],
+   [
+    "l",
+    [
+     "• Empresas internacionais;",
+     "• Investidores estratégicos;",
+     "• Empresas movidas a inovação;",
+     "• Projetos industriais e tecnológicos de longo prazo."
+    ]
+   ],
+   [
+    "p",
+    "A cidade tem afinidade especial com organizações comprometidas com:"
+   ],
+   [
+    "l",
+    [
+     "• Crescimento sustentável;",
+     "• Inovação aplicada;",
+     "• Desenvolvimento de talentos;",
+     "• Criação de valor nas cadeias do alimento e da tecnologia."
+    ]
+   ],
+   [
+    "h",
+    "6.8 Parceria com visão de longo prazo"
+   ],
+   [
+    "p",
+    "Lavras não vê o investimento como uma transação única."
+   ],
+   [
+    "p",
+    "A cidade busca:"
+   ],
+   [
+    "l",
+    [
+     "• Relações duradouras;",
+     "• Objetivos de desenvolvimento compartilhados;",
+     "• Criação de valor para os dois lados."
+    ]
+   ],
+   [
+    "p",
+    "Para empresas dispostas a se envolver com esse espírito, Lavras oferece um território que reúne conhecimento, infraestrutura, acesso às instituições e qualidade de vida, em uma escala eficiente e fácil de administrar."
+   ]
+  ]
+ },
+ {
+  "titulo": "Contato",
+  "blocos": [
+   [
+    "h",
+    "Vamos continuar a conversa"
+   ],
+   [
+    "p",
+    "Convidamos empresas e investidores interessados a iniciar o diálogo e descobrir como Lavras pode apoiar sua próxima fase de crescimento no Brasil."
+   ],
+   [
+    "p",
+    "Lavras está pronta.<br>A plataforma está montada.<br>O próximo passo é uma conversa."
+   ],
+   [
+    "h",
+    "Contato"
+   ],
+   [
+    "p",
+    "Rodolfo Rosa Alvarenga<br>Secretário de Desenvolvimento Econômico, Urbanismo e Inovação<br>WhatsApp: +55 35 98863-8608<br>E-mail: superinovalavras@gmail.com"
+   ]
+  ]
+ },
+ {
+  "titulo": "Realização e apoio",
+  "blocos": [
+   [
+    "p",
+    "Governo de Lavras, Lavras+ e Vale dos Ipês"
+   ],
+   [
+    "p",
+    "Realização: GovUp"
+   ],
+   [
+    "p",
+    "Apoio: Cidade Inovadora"
+   ]
+  ],
+  "semTexto": true
+ },
+ {
+  "titulo": "Verso da contracapa",
+  "semTexto": true
+ },
+ {
+  "titulo": "Contracapa",
+  "blocos": [
+   [
+    "p",
+    "Governo de Lavras. Trabalho e amor por Lavras."
+   ],
+   [
+    "p",
+    "Fevereiro de 2026"
+   ]
+  ],
+  "semTexto": true
+ }
+]

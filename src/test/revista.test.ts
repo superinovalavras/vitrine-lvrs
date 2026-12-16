@@ -32,8 +32,15 @@ describe("revista: a folha que vira", () => {
     expect(PAGINAS.length % 2).toBe(0);
   });
 
-  it("cada capitulo abre em par: foto na pagina par, titulo na impar", () => {
-    for (let n = 1; n <= 6; n++) expect(PAGINAS.findIndex((p) => p.id === `cap${n}`) % 2).toBe(0);
-    expect(new Set(PAGINAS.map((p) => p.id)).size).toBe(PAGINAS.length);
+  it("tem as 52 paginas da original e o sumario aponta para dentro dela", () => {
+    expect(PAGINAS).toHaveLength(52);
+    const alvos = PAGINAS[3].sumario!.map(([, alvo]) => alvo);
+    expect(Math.min(...alvos)).toBeGreaterThan(1);
+    expect(Math.max(...alvos)).toBeLessThanOrEqual(52);
+    expect(alvos).toEqual([...alvos].sort((a, b) => a - b));
+  });
+
+  it("nao sobra marca de conferencia no texto", () => {
+    expect(JSON.stringify(PAGINAS)).not.toMatch(/CONFIRMAR|¶/);
   });
 });

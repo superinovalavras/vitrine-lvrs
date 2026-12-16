@@ -182,17 +182,25 @@ export class Livro3D {
   private esquerda(v: number) { return this.o.uma ? 0 : 2 * v; }
   private eCapa(n: number) { return n === 1 || n === this.o.moldes.length; }
 
-  private copia(n: number) {
+  /**
+   * Copia da pagina n. `leve` e para a folha no ar: so a imagem unica, porque
+   * ela se repete em cada tira. Parada, a pagina ganha por cima a versao nitida
+   * (foto grande e texto vetorial), que so aparece depois de pronta.
+   */
+  private copia(n: number, leve = false) {
     const molde = this.o.moldes[n - 1];
     if (!molde) return null;
     const c = molde.cloneNode(true) as HTMLElement;
     c.classList.add(n % 2 || this.o.uma ? "lado-dir" : "lado-esq");
-    // No molde a foto nao tem endereco (pecas.tsx); "sync" evita piscar no primeiro quadro.
-    c.querySelectorAll("img").forEach((i) => {
-      i.decoding = "sync";
-      i.loading = "eager";
-      if (i.dataset.src) i.src = i.dataset.src;
-    });
+    const base = c.querySelector<HTMLImageElement>("img[data-src]");
+    if (base) { base.decoding = "sync"; base.src = base.dataset.src!; } // "sync" evita piscar no primeiro quadro
+    const nitidas = Array.from(c.querySelectorAll<HTMLImageElement>("img[data-nitida]"));
+    if (leve) nitidas.forEach((i) => i.remove());
+    else {
+      nitidas.forEach((i) => { i.src = i.dataset.nitida!; });
+      // Se alguma falhar, fica a imagem unica, que ja traz tudo.
+      Promise.all(nitidas.map((i) => i.decode())).then(() => c.classList.add("nitida"), () => {});
+    }
     return c;
   }
 
@@ -449,7 +457,7 @@ export class Livro3D {
         const sobra = j < n - 1 ? 1 : 0;
         const f = cria(`rv-face${atras ? " verso" : ""}`, tira, l + sobra, A);
         if (atras) f.style.transformOrigin = `${l / 2}px 0`;
-        const c = pagina ? this.copia(pagina) : null;
+        const c = pagina ? this.copia(pagina, true) : null;
         if (c) {
           c.style.cssText = `position:absolute;top:0;width:${L}px;height:${A}px;left:${atras ? -(L - cortes[j + 1]) : -x}px`;
           if (atras && sobra) { f.style.left = "-1px"; f.style.transformOrigin = `${l / 2 + 1}px 0`; c.style.left = `${-(L - cortes[j + 1] - 1)}px`; }
@@ -484,7 +492,7 @@ export class Livro3D {
       const f = cria(`rv-face${atras ? " verso" : ""}`, el, L, A);
       if (capa) { f.style.top = `${-o}px`; f.style.width = `${L + o}px`; f.style.height = `${A + o * 2}px`; }
       f.style.transform = atras ? `translate3d(${capa ? L + o : L}px, 0, ${-b - 0.6}px) rotateY(180deg)` : "translateZ(.6px)";
-      const c = this.copia(pagina);
+      const c = this.copia(pagina, true);
       if (c) { c.style.cssText = "position:absolute;inset:0"; f.append(c); }
       const luz = cria("rv-luz", f);
       return luz;

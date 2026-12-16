@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ChevronLeft, ChevronRight, LayoutGrid, Maximize, Minimize, Type, X, ZoomIn, ZoomOut } from "lucide-react";
-import { Folha } from "@/components/revista/Folha";
+import { ChevronLeft, ChevronRight, Download, LayoutGrid, Maximize, Minimize, Type, X, ZoomIn, ZoomOut } from "lucide-react";
+import { Leitura } from "@/components/revista/Leitura";
 import { Livro, type LivroRef } from "@/components/revista/Livro";
-import { PAGINAS } from "@/components/revista/paginas";
+import { arquivo, PAGINAS } from "@/components/revista/paginas";
 import "@/styles/revista.css";
 
 const TOTAL = PAGINAS.length;
@@ -75,6 +75,7 @@ export default function Revista() {
         <div className="rv-acoes">
           <button type="button" onClick={() => setPainel("paginas")}><LayoutGrid aria-hidden="true" /><span>Páginas</span></button>
           <button type="button" onClick={() => setPainel("texto")}><Type aria-hidden="true" /><span>Ler texto</span></button>
+          <a href="/revista/revista-lavras-2026.pdf" download aria-label="Baixar em PDF, 15 MB"><Download aria-hidden="true" /><span>Baixar PDF</span></a>
           {document.fullscreenEnabled && (
             <button type="button" onClick={() => (cheia ? document.exitFullscreen() : raiz.current?.requestFullscreen())}>
               {cheia ? <Minimize aria-hidden="true" /> : <Maximize aria-hidden="true" />}<span>{cheia ? "Sair da tela cheia" : "Tela cheia"}</span>
@@ -114,9 +115,8 @@ export default function Revista() {
           {painel === "paginas" ? (
             <div className="rv-miniaturas">
               {PAGINAS.map((p, i) => (
-                <div key={p.id} className="item" data-atual={aberta.includes(i + 1) || undefined}>
-                  {/* inert: a miniatura e so imagem; quem recebe o clique e o botao, que cobre o item */}
-                  <div className="mini" ref={(n) => n?.setAttribute("inert", "")}><Folha pagina={p} numero={i + 1} /></div>
+                <div key={i} className="item" data-atual={aberta.includes(i + 1) || undefined}>
+                  <img className="mini" loading="lazy" src={arquivo("mini", i + 1)} alt="" width={260} height={368} />
                   <button type="button" onClick={() => ir(i + 1)} aria-current={aberta.includes(i + 1) || undefined}>{i + 1}. {p.titulo}</button>
                 </div>
               ))}
@@ -126,7 +126,7 @@ export default function Revista() {
               const alvo = (e.target as HTMLElement).closest<HTMLElement>("[data-pagina]");
               if (alvo) ir(Number(alvo.dataset.pagina));
             }}>
-              {aberta.map((n) => <Folha key={n} pagina={PAGINAS[n - 1]} numero={n} />)}
+              {aberta.map((n) => <Leitura key={n} pagina={PAGINAS[n - 1]} numero={n} />)}
             </div>
           )}
         </div>
