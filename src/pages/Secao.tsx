@@ -58,7 +58,7 @@ export function Porta({ pagina: p, ordem }: { pagina: PaginaMenu; ordem: number 
         {(p.logo || p.arte) && <h2>{p.titulo}</h2>}
         {p.resumo && <p>{p.resumo}</p>}
         <span className="ir">
-          {p.externo ? <>Ir para o site <span aria-hidden="true">↗</span></> : <>Conhecer <span aria-hidden="true">→</span></>}
+          {p.externo ? <>Ir para o site <span aria-hidden="true">↗</span></> : <>Conhecer <span aria-hidden="true">{p.novaAba ? "↗" : "→"}</span></>}
         </span>
       </div>
     </>
@@ -68,7 +68,7 @@ export function Porta({ pagina: p, ordem }: { pagina: PaginaMenu; ordem: number 
       {miolo}
     </a>
   ) : (
-    <Link to={p.slug} className="sec-porta" style={estilo}>{miolo}</Link>
+    <Link to={p.slug} target={p.novaAba ? "_blank" : undefined} className="sec-porta" style={estilo} aria-label={p.novaAba ? `${p.titulo} (abre em nova aba)` : undefined}>{miolo}</Link>
   );
 }
 

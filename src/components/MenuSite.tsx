@@ -47,7 +47,7 @@ export default function MenuSite() {
                       {p.titulo} <span aria-hidden="true">↗</span>
                     </a>
                   ) : (
-                    <Link key={p.slug} to={p.slug} aria-current={p.slug === pathname ? "page" : undefined}>
+                    <Link key={p.slug} to={p.slug} target={p.novaAba ? "_blank" : undefined} aria-current={p.slug === pathname ? "page" : undefined}>
                       {p.titulo}
                     </Link>
                   ),
@@ -75,7 +75,7 @@ export default function MenuSite() {
                       {p.titulo} <span aria-hidden="true">↗</span>
                     </a>
                   ) : (
-                    <Link key={p.slug} to={p.slug}>{p.titulo}</Link>
+                    <Link key={p.slug} to={p.slug} target={p.novaAba ? "_blank" : undefined}>{p.titulo}</Link>
                   ),
                 )}
               </div>

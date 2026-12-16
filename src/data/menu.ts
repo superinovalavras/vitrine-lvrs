@@ -22,6 +22,8 @@ export type PaginaMenu = {
   siteAtual?: string;
   /** A pagina e outro site: o menu e o card levam direto para la. */
   externo?: string;
+  /** Pagina deste site que abre em nova aba (a revista), para nao perder a aba do site. */
+  novaAba?: boolean;
   /** Logo (versao para fundo escuro) e cor da marca, usados no card da secao. */
   logo?: string;
   cor?: string;
@@ -144,7 +146,7 @@ export const SECOES: Secao[] = [
     paginas: [
       {
         // Endereco curto, para QR code e WhatsApp.
-        titulo: "Revista", slug: "/revista", status: "pronto",
+        titulo: "Revista", slug: "/revista", status: "pronto", novaAba: true,
         resumo: "Lavras, a capital brasileira do futuro do alimento: folheie a revista da cidade ou baixe em PDF.",
       },
     ],
