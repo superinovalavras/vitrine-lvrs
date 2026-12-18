@@ -206,8 +206,16 @@ a.inv-aba-onde:hover .ir span { transform: translate(2px,-2px); }
 .inv-faixa--obs .inv-faixa-visual { place-items: center; min-height: 240px; }
 .inv-faixa--obs .obs-logo { width: 100%; max-width: 440px; max-height: none; height: auto; transition: transform .5s; }
 .inv-faixa--obs:hover .obs-logo { transform: scale(1.04); }
-.inv-faixa-visual .capa-revista { height: auto; width: 100%; max-width: 220px; max-height: none; border-radius: 4px; justify-self: center; align-self: center; box-shadow: 0 24px 50px -20px rgba(0,0,0,.7); transition: transform .5s; }
-.inv-faixa:hover .capa-revista { transform: scale(1.03) rotate(-1deg); }
+/* Revista que abre com a rolagem (components/revista/RevistaAbre.tsx). Fechada, a capa fica
+ * no centro e maior; --abre (0 a 1) leva a lombada para o meio e abre espaco para as duas paginas. */
+.ra { width: 100%; max-width: 540px; justify-self: center; align-self: center; padding: 16px 0; perspective: 1800px; }
+.inv-faixa .ra img { display: block; width: 100%; height: 100%; max-height: none; object-fit: cover; }
+.ra-livro { --abre: 0; position: relative; width: 50%; aspect-ratio: 600/848; margin-left: 50%; transform-style: preserve-3d; transform: translateX(calc((var(--abre) - 1) * 50%)) rotateX(calc(var(--abre) * 8deg)) scale(calc(1.06 - var(--abre) * .06)); }
+.ra-base, .ra-folha { position: absolute; inset: 0; box-shadow: 0 24px 40px -24px rgb(8 38 28 / .6); }
+.ra-folha { transform-origin: left center; transform-style: preserve-3d; }
+.ra-folha img { position: absolute; inset: 0; backface-visibility: hidden; }
+.ra-folha .verso { transform: rotateY(180deg); }
+.sec-larga { grid-column: 1 / -1; }
 /* Agenda */
 .inv-agenda { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(auto-fill,minmax(240px,1fr)); gap: 14px; }
 .inv-agenda li { display: flex; gap: 16px; align-items: flex-start; background: var(--cartao); border: 1px solid var(--borda); border-radius: 16px; padding: 18px; }

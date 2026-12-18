@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import Pagina from "@/components/Pagina";
+import { CartaoRevista } from "@/components/invista/Faixas";
 import GloboBanca from "@/components/GloboBanca";
 import { FogueteAnimado, GraficoAbra } from "@/components/ArtesEmpreenda";
 import type { PaginaMenu, Secao as TSecao } from "@/data/menu";
@@ -20,7 +21,9 @@ export default function Secao({ secao, tag = "Lavras" }: { secao: TSecao; tag?: 
         </div>
       </header>
       <section className="lv-wrap sec-portas">
-        {secao.paginas.map((p, i) => <Porta key={p.slug} pagina={p} ordem={i} />)}
+        {secao.paginas.map((p, i) => p.arte === "revista"
+          ? <div key={p.slug} className="sec-larga"><CartaoRevista /></div>
+          : <Porta key={p.slug} pagina={p} ordem={i} />)}
       </section>
     </Pagina>
   );

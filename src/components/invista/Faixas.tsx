@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Reveal } from "@/hooks/useScrollReveal";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { comEnfase } from "@/i18n/enfase";
+import { RevistaAbre } from "@/components/revista/RevistaAbre";
 import { REVISTA } from "@/data/invista";
 import { EVENTOS } from "@/data/agenda";
 import { localeDe } from "@/i18n/idiomas";
@@ -65,23 +66,28 @@ export function FaixaObservatorio() {
   );
 }
 
-export function FaixaRevista() {
+/** A faixa da revista, na home e em Noticias: a revista abre com a rolagem. */
+export function CartaoRevista() {
   const { L } = useLanguage();
+  return (
+    <Faixa
+      tag={L("Revista da cidade · Edição 2026", "City magazine · 2026 edition")}
+      titulo={L("Conheça a revista da cidade.", "Read the city magazine.")}
+      enfase={L("revista", "magazine")}
+      texto={L("Esta é a primeira edição, de 2026.", "This is the first edition, from 2026.")}
+      botao={REVISTA.url ? L("Ler a edição 2026 ↗", "Read the 2026 edition ↗") : L("Em breve", "Coming soon")}
+      href={REVISTA.url || undefined}
+      externo
+      visual={<RevistaAbre />}
+    />
+  );
+}
+
+export function FaixaRevista() {
   return (
     <section className="lv-sec">
       <div className="lv-wrap">
-        <Reveal>
-          <Faixa
-            tag={L("Revista da cidade · Edição 2026", "City magazine · 2026 edition")}
-            titulo={L("Conheça a revista da cidade.", "Read the city magazine.")}
-            enfase={L("revista", "magazine")}
-            texto={L("Esta é a primeira edição, de 2026.", "This is the first edition, from 2026.")}
-            botao={REVISTA.url ? L("Ler a edição 2026 ↗", "Read the 2026 edition ↗") : L("Em breve", "Coming soon")}
-            href={REVISTA.url || undefined}
-            externo
-            visual={<img className="capa-revista" src="/revista/folha/01.webp" alt="" loading="lazy" />}
-          />
-        </Reveal>
+        <Reveal><CartaoRevista /></Reveal>
       </div>
     </section>
   );

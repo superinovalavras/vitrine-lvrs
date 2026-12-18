@@ -28,7 +28,7 @@ export type PaginaMenu = {
   logo?: string;
   cor?: string;
   /** Animacao propria no lugar do logo (ver Porta em pages/Secao.tsx). */
-  arte?: "globo-banca" | "foguete" | "grafico-abra";
+  arte?: "globo-banca" | "foguete" | "grafico-abra" | "revista";
   /** Logo ou arte centrada na faixa (simbolo sozinho, icone). */
   centro?: boolean;
   /** Fundo e texto do site da marca: o card inteiro veste a identidade dela. */
@@ -146,7 +146,7 @@ export const SECOES: Secao[] = [
     paginas: [
       {
         // Endereco curto, para QR code e WhatsApp.
-        titulo: "Revista · Edição 2026", slug: "/revista", status: "pronto", novaAba: true,
+        titulo: "Revista · Edição 2026", slug: "/revista", status: "pronto", novaAba: true, arte: "revista",
         resumo: "Lavras, a capital brasileira do futuro do alimento: folheie a primeira edição da revista da cidade, de 2026, ou baixe em PDF.",
       },
     ],
