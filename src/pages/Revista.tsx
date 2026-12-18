@@ -15,7 +15,7 @@ const TOTAL = PAGINAS.length;
  * mesa; de perto, uma pagina so (a camera mora em livro3d.ts). ?p=7 abre na pagina 7.
  */
 export default function Revista() {
-  useTitulo("Revista");
+  useTitulo("Revista · Edição 2026");
   const [busca] = useSearchParams();
   const [pagina, setPagina] = useState(() => Math.min(Math.max(Number(busca.get("p")) || 1, 1), TOTAL));
   const [painel, setPainel] = useState<"" | "paginas" | "texto">("");
@@ -74,6 +74,7 @@ export default function Revista() {
     <div className="rv" ref={raiz}>
       <header className="rv-barra">
         <Link to="/" className="rv-marca" aria-label="Voltar ao site de Lavras">Lavras</Link>
+        <h1 className="rv-titulo">Revista da cidade <span>Primeira edição · 2026</span></h1>
         <div className="rv-acoes">
           <button type="button" onClick={() => setPainel("paginas")}><LayoutGrid aria-hidden="true" /><span>Páginas</span></button>
           <button type="button" onClick={() => setPainel("texto")}><Type aria-hidden="true" /><span>Ler texto</span></button>

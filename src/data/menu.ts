@@ -146,8 +146,8 @@ export const SECOES: Secao[] = [
     paginas: [
       {
         // Endereco curto, para QR code e WhatsApp.
-        titulo: "Revista", slug: "/revista", status: "pronto", novaAba: true,
-        resumo: "Lavras, a capital brasileira do futuro do alimento: folheie a revista da cidade ou baixe em PDF.",
+        titulo: "Revista · Edição 2026", slug: "/revista", status: "pronto", novaAba: true,
+        resumo: "Lavras, a capital brasileira do futuro do alimento: folheie a primeira edição da revista da cidade, de 2026, ou baixe em PDF.",
       },
     ],
   },

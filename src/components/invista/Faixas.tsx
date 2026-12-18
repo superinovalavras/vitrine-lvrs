@@ -72,11 +72,11 @@ export function FaixaRevista() {
       <div className="lv-wrap">
         <Reveal>
           <Faixa
-            tag={REVISTA.titulo}
+            tag={L("Revista da cidade · Edição 2026", "City magazine · 2026 edition")}
             titulo={L("Conheça a revista da cidade.", "Read the city magazine.")}
             enfase={L("revista", "magazine")}
-            texto={L("Uma edição por ano.", "One edition a year.")}
-            botao={REVISTA.url ? L("Ler a revista ↗", "Read the magazine ↗") : L("Em breve", "Coming soon")}
+            texto={L("Esta é a primeira edição, de 2026.", "This is the first edition, from 2026.")}
+            botao={REVISTA.url ? L("Ler a edição 2026 ↗", "Read the 2026 edition ↗") : L("Em breve", "Coming soon")}
             href={REVISTA.url || undefined}
             externo
             visual={<img className="capa-revista" src="/revista/folha/01.webp" alt="" loading="lazy" />}
